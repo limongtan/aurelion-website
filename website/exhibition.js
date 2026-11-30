@@ -27,6 +27,10 @@ const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 
 /* ---------- Data ---------- */
 const FUSION = [
+  {slug:'lorong-noir', no:'F-24', name:'Lorong 8 · After Dark', a:'After Dark', b:'Tasting Menu', aud:'sme', c:['#0f0c09','#1c1712','#c9a46a','#f2e8d5'],
+   pitch:{en:'The same Bangsar café after dark: a Bodoni lookbook with live falling sugar, a tasting menu that follows your cursor, and a ticket-style table booking.', zh:'同一家孟沙咖啡馆的夜晚模样：Bodoni 大字杂志风、实时飘落的糖霜、随鼠标浮现的品鉴菜单，以及票根式订位。', ms:'Kafe Bangsar yang sama selepas senja: gaya majalah Bodoni dengan gula yang gugur secara langsung, menu rasa yang mengikut kursor, dan tempahan meja gaya tiket.'}},
+  {slug:'lorong-sunday', no:'F-25', name:'Lorong 8 · Sunday Light', a:'Sunday Light', b:'Order Ahead', aud:'sme', c:['#faf1dc','#2f6b3f','#e8862a','#1f2a1e'],
+   pitch:{en:'The same café in morning sun: an arched shophouse window, a kurang manis order builder with a live RM total, and an open-now clock in Malaysia time.', zh:'同一家咖啡馆的早晨模样：拱形店屋橱窗、可选“少甜”的点单器与即时 RM 总价，还有按马来西亚时间显示的营业状态。', ms:'Kafe yang sama di bawah cahaya pagi: tingkap rumah kedai berbentuk gerbang, pembina pesanan kurang manis dengan jumlah RM langsung, dan status buka ikut waktu Malaysia.'}},
   {slug:'batu-beam', grp:'ind', no:'F-12', name:'Batu & Beam', a:'Blueprint Drafting', b:'Material Swatch Board', aud:'sme', c:['#eef1f4','#1d3a5f','#c08a3e','#14202e'],
    pitch:{en:'A renovation and interior design contractor. Plans draw themselves, an illustrative cost estimator gives a ballpark, and the estimate goes to WhatsApp.', zh:'装修与室内设计公司。平面图自动绘出，示意报价器给出预算范围，再一键发到 WhatsApp。', ms:'Kontraktor ubah suai dan reka bentuk dalaman. Pelan terlukis sendiri, anggaran kos ilustrasi beri julat harga, dan anggaran dihantar ke WhatsApp.'}},
   {slug:'seri-dental', grp:'ind', no:'F-13', name:'Seri Dental', a:'Japanese Wayfinding', b:'Soft Clinical', aud:'sme', c:['#f3f7f5','#1f6f63','#f2b84b','#13302b'],
@@ -227,10 +231,21 @@ const media = (box, src, w = 1440, eager = false) => {
   return liveFrame(box, src, w, eager);
 };
 
-/* ---------- Hero before/after ---------- */
+/* ---------- Hero: one business, two directions ---------- */
+let cmpLang = null;
 const cmp = $('.cmp');
 if (cmp) {
-  media($('.cmp-b', cmp), cmp.dataset.src, 1440, true);
+  const srcs = [cmp.dataset.a, cmp.dataset.src], boxes = [$('.cmp-a', cmp), $('.cmp-b', cmp)];
+  const withL = s => s + '?l=' + lang;
+  const frames = boxes.map((box, k) => {
+    if (lite) { const img = document.createElement('img'); img.className = 'snap-img'; img.alt = ''; img.decoding = 'async'; img.src = 'fusion/thumbs/' + /([\w-]+)\.html$/.exec(srcs[k])[1] + '-hero.webp'; box.appendChild(img); return null; }
+    return liveFrame(box, withL(srcs[k]), 1440, true);
+  });
+  cmpLang = () => frames.forEach((f, k) => f && f.set(withL(srcs[k])));
+  $$('.cmp-tag', cmp).forEach(b => {
+    b.addEventListener('pointerdown', e => e.stopPropagation());
+    b.addEventListener('click', e => { e.stopPropagation(); const list = srcs.map(s => FITEMS.find(it => it.href === s)).filter(Boolean); openViewer(list, +b.dataset.open); });
+  });
   const range = $('input', cmp);
   const setPos = v => cmp.style.setProperty('--pos', v + '%');
   range.addEventListener('input', () => { cmp.dataset.touched = 1; setPos(range.value); });
@@ -667,6 +682,7 @@ function applyLang(l) {
   setTheme(document.documentElement.dataset.theme || 'dark');
   renderFusion(); renderWhy(); showSme(curSme, false); renderPricing(); renderPersonas(); renderIndex(); calcUpd(); tick(); filterDesigns(false);
   if (pal.classList.contains('open')) renderPal();
+  cmpLang?.();
   requestAnimationFrame(sizePin);
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
