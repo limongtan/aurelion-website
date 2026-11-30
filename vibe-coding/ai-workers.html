@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Use the least paid quota by saving the most expensive model, Opus, for thinking and decisions.">
-<title>Opus designs, Codex builds | Vibe Coding Field Guide</title>
+<meta name="description" content="Pick Claude, Codex or both, connect it, then copy one prompt that sets up your AI worker rules.">
+<title>AI worker rules: one prompt | Vibe Coding Field Guide</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='16' text-anchor='middle' dominant-baseline='central' font-size='29' fill='%233358ed'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="alternate" hreflang="en" href="https://www.aurelion-earth.com/vibe-coding/ai-workers.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="style.css?v=9">
 <link rel="stylesheet" href="guide.css?v=2">
 <link rel="stylesheet" href="resources.css">
+<link rel="stylesheet" href="ai-workers.css?v=1">
 <script src="copy.js?v=2" defer></script>
 </head>
 <body class="guide-page resource-page">
@@ -29,181 +30,128 @@
   <a class="out" href="../">← Aurelion Earth</a>
 </header>
 <nav class="guide-context guide-breadcrumb" aria-label="Breadcrumb">
-  <a href="./">All guides</a><span class="separator" aria-hidden="true">/</span><span class="current" aria-current="page">Opus designs, Codex builds</span>
+  <a href="./">All guides</a><span class="separator" aria-hidden="true">/</span><span class="current" aria-current="page">AI worker rules</span>
 </nav>
-<main class="guide-article resource-article" id="guide-main">
+<main class="guide-article resource-article aw" id="guide-main">
 <header class="hero">
-  <h1>Opus designs, Codex builds</h1>
-  <p class="lead">Use the least paid quota by saving the most expensive model, Opus, for thinking and decisions.</p>
-<nav class="resource-actions" aria-label="Download the worker rules">
-  <a class="btn" href="files/ai-worker-rules.md" download>Download Markdown</a>
-  <a class="btn" href="files/ai-worker-rules.pdf" download>Download PDF</a>
-</nav>
+  <h1>AI worker rules, in one prompt</h1>
+  <p class="lead">Let the expensive AI think and the cheap AI type, so your paid quota lasts. Pick what you have, connect it, copy one prompt.</p>
 </header>
 
-<section id="call-order" aria-labelledby="call-order-title">
-  <h2 id="call-order-title">Call order</h2>
-<div class="worker-flow" role="group" aria-label="Worker handoffs">
-  <div class="flow-start">
-    <div class="node"><b>1. Opus designs</b><span>Gather the photos and one design picture. You approve the design, then Opus writes one brief.</span></div>
-    <span class="flow-side" aria-hidden="true"></span>
-    <div class="node"><b>2. Codex builds and checks</b><span>Use <code>gpt-6.2-sol</code> at low effort by default. Use medium for big multi-file builds or to retry a low-effort build that failed its checks.</span></div>
+<section aria-labelledby="pick-title">
+  <h2 id="pick-title"><span class="aw-n">1</span>Which AI do you have?</h2>
+  <div class="aw-pick" role="radiogroup" aria-label="Which AI do you have">
+    <input type="radio" name="aw" id="aw-claude" value="claude"><label for="aw-claude">Claude</label>
+    <input type="radio" name="aw" id="aw-codex" value="codex"><label for="aw-codex">Codex</label>
+    <input type="radio" name="aw" id="aw-both" value="both" checked><label for="aw-both">Both <small>best</small></label>
   </div>
-  <p class="flow-caption">↓ If Codex runs out of quota</p>
-  <div class="flow-branches">
-    <div class="node"><b>3. Can wait → Wait for the reset</b><span>A scheduled task restarts Codex.</span></div>
-    <div class="node"><b>4. Urgent → Use a Claude helper</b><span>Haiku checks. Sonnet builds. Both use the brief and <code>progress.md</code>.</span></div>
+  <p class="aw-note v-claude">Claude only works. Its cheaper models (Sonnet, Haiku) do the building and checking.</p>
+  <p class="aw-note v-codex">Codex only works. It plans with you first, then builds on low effort.</p>
+  <p class="aw-note v-both">Claude designs and reviews. Codex builds and checks, so the work uses Codex quota instead of Claude's.</p>
+</section>
+
+<section aria-labelledby="connect-title">
+  <h2 id="connect-title"><span class="aw-n">2</span>Connect it <small>once per computer</small></h2>
+  <div class="v-claude v-both">
+    <h3 class="aw-sub v-both">Claude</h3>
+    <ol class="aw-steps">
+      <li><b>Get a paid Claude plan</b> (Pro or Max) at <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>.</li>
+      <li><b>Install Claude Code.</b> Easiest: the Claude desktop app, then open the <b>Code</b> tab. Or in a terminal: <code>npm install -g @anthropic-ai/claude-code</code></li>
+      <li><b>Sign in.</b> Desktop app: you're signed in already. Terminal: run <code>claude</code>, then type <code>/login</code>.</li>
+    </ol>
   </div>
-  <p class="flow-caption">↓ When Codex or a helper finishes</p>
-  <div class="flow-end">
-    <div class="node"><b>5. Opus reviews</b><span>Opus reads the short report and one contact sheet.</span></div>
-    <span class="flow-side" aria-hidden="true"></span>
-    <div class="node"><b>You give the final OK</b><span>You decide whether to merge.</span></div>
+  <div class="v-codex v-both">
+    <h3 class="aw-sub v-both">Codex</h3>
+    <ol class="aw-steps">
+      <li><b>Get a ChatGPT plan that includes Codex</b> (Plus or higher) at <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>.</li>
+      <li><b>Install Codex.</b> Install Node.js from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>, then in a terminal: <code>npm install -g @openai/codex</code></li>
+      <li><b>Sign in.</b> Run <code>codex login</code> and choose <b>Sign in with ChatGPT</b>.</li>
+    </ol>
   </div>
-</div>
-<ol>
-  <li><strong>Opus designs.</strong> Collect all photos and one design picture first. You OK it. Then write ONE brief with all related changes grouped.</li>
-  <li><strong>Codex builds and checks</strong> at low effort, model <code>gpt-6.2-sol</code>. Big multi-file builds use medium. If a low-effort build fails its checks, rerun it on medium.</li>
-  <li><strong>Codex out of quota, job can wait:</strong> wait for the reset. A scheduled task restarts Codex then. This costs no Claude quota.</li>
-  <li><strong>Codex out of quota, job is urgent:</strong> a small Claude helper continues from the brief + <code>progress.md</code>. Haiku for checks, Sonnet for builds.</li>
-  <li><strong>Opus reviews</strong> only the short report and one contact sheet, then asks you before merging.</li>
-</ol>
+  <p class="aw-note v-both">That's all. After the prompt below, Claude calls Codex by itself.</p>
 </section>
 
-<section id="roles" aria-labelledby="roles-title">
-  <h2 id="roles-title">Who does what</h2>
-<div class="tablebox">
-  <table class="resource-table" role="table">
-    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Worker</th><th role="columnheader" scope="col">Does</th><th role="columnheader" scope="col">Never does</th></tr></thead>
-    <tbody role="rowgroup">
-    <tr role="row"><th role="rowheader" scope="row"><strong>Claude Opus</strong></th><td role="cell"><span class="cell-label" aria-hidden="true">Does</span>Design choices, the design picture, writing short briefs, reviewing the short report + 1 contact sheet, talking to you, asking for merge OK</td><td role="cell"><span class="cell-label" aria-hidden="true">Never does</span>Reading or editing big code files, running long checks</td></tr>
-    <tr role="row"><th role="rowheader" scope="row"><strong>Codex, low effort</strong> (default)</th><td role="cell"><span class="cell-label" aria-hidden="true">Does</span>Small builds (one or a few files), tests, checks, load times, small fixes</td><td role="cell"><span class="cell-label" aria-hidden="true">Never does</span>Design choices</td></tr>
-    <tr role="row"><th role="rowheader" scope="row"><strong>Codex, medium effort</strong></th><td role="cell"><span class="cell-label" aria-hidden="true">Does</span>Big builds that change many files, or a build that failed its checks on low</td><td role="cell"><span class="cell-label" aria-hidden="true">Never does</span>Design choices</td></tr>
-    <tr role="row"><th role="rowheader" scope="row"><strong>Claude Sonnet</strong> (helper)</th><td role="cell"><span class="cell-label" aria-hidden="true">Does</span>Urgent builds when Codex is out of quota</td><td role="cell"><span class="cell-label" aria-hidden="true">Never does</span>Design choices</td></tr>
-    <tr role="row"><th role="rowheader" scope="row"><strong>Claude Haiku</strong> (helper)</th><td role="cell"><span class="cell-label" aria-hidden="true">Does</span>Urgent checks when Codex is out of quota: runs the check script, reports PASS/FAIL</td><td role="cell"><span class="cell-label" aria-hidden="true">Never does</span>Building</td></tr>
-    </tbody>
-  </table>
-</div>
-<p><strong>Which Codex model (tested 28 Nov 2026, 5 tests):</strong> <code>gpt-6.2-sol</code> on low was right every time and the cheapest or near-cheapest. The cheap <code>gpt-6-luna</code> got a judging check wrong and cost more on builds; medium effort and <code>gpt-6.2-astra</code> gave the same result for more tokens.</p>
+<section aria-labelledby="prompt-title">
+  <h2 id="prompt-title"><span class="aw-n">3</span>Copy, paste, done</h2>
+  <div class="v-claude"><div class="pcard">
+    <div class="phead"><h3>Paste into Claude Code</h3><button class="copy" type="button" aria-label="Copy the prompt">Copy</button></div>
+<pre>Set up my AI worker rules for Claude Code. Do every step yourself and keep anything already in these files.
+
+1. Create ~/.claude/WORKER_RULES.md with these rules:
+   - Use the strongest model (Opus) only for design, plans, reviews and talking to me. Hand builds to a Sonnet helper and checks to a Haiku helper (Agent tool), so only short answers come back.
+   - Before each build or check, write one line: "Worker plan: design = Opus · build = Sonnet · checks = Haiku".
+   - Long chats: a chat is too long once it has been auto-summarised, after about 30 messages, when the topic changes, or after 3+ hours. Then finish the current step, write a 10-15 line note in handover/&lt;topic&gt;.md (goal, done, next step, files, open questions), open a new session from that note, and archive the old chat.
+   - If you can't open a new session yourself, notice it without being asked and end every reply with: "This chat is long: open a new session and paste: Read &lt;path&gt; and continue." Keep doing it until I open one.
+   - Ask me before anything that costs money, deletes things or sends messages to customers.
+2. Add these two lines to ~/.claude/CLAUDE.md (create it if it's missing):
+   # Must follow in every session
+   @WORKER_RULES.md
+3. In ~/.claude/settings.json, add "env": {"CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50"} so chats summarise themselves when half full instead of at about 95%.
+4. Tell me what you changed. I'll test it by opening a new session and asking "What are your worker rules?"</pre>
+  </div></div>
+  <div class="v-codex"><div class="pcard">
+    <div class="phead"><h3>Paste into Codex</h3><button class="copy" type="button" aria-label="Copy the prompt">Copy</button></div>
+<pre>Set up my AI worker rules for Codex. Do every step yourself and keep anything already in these files.
+
+1. In ~/.codex/config.toml, set model_reasoning_effort = "low" (create the file if it's missing).
+2. Add these rules to ~/.codex/AGENTS.md (create it if it's missing). Codex reads it in every session:
+   - Use low effort by default. Switch to medium only for big builds that change many files, or to retry a build that failed its checks.
+   - Before changing code, agree the plan with me in 3-5 short lines. Small tweaks wait for the next build.
+   - After each build, run a check and give me a short report (under 25 lines). On a failure, read only the last ~20 log lines.
+   - Long chats: a chat is too long after about 30 messages, when the topic changes, or after 3+ hours. Then write a 10-15 line note in handover/&lt;topic&gt;.md (goal, done, next step, files, open questions) and end every reply with: "This chat is long: open a new session and paste: Read &lt;path&gt; and continue."
+   - Ask me before anything that costs money, deletes things or sends messages to customers.
+3. Tell me what you changed. I'll test it by starting a new Codex session and asking "What are your worker rules?"</pre>
+  </div></div>
+  <div class="v-both"><div class="pcard">
+    <div class="phead"><h3>Paste into Claude Code</h3><button class="copy" type="button" aria-label="Copy the prompt">Copy</button></div>
+<pre>Set up my AI worker rules: Claude designs, Codex builds. Do every step yourself and keep anything already in these files.
+
+1. Check that Codex works: run codex --version. If it's missing, run npm install -g @openai/codex, then ask me to run codex login once.
+2. Create ~/.claude/WORKER_RULES.md with these rules:
+   - Use Codex quota first. Every build, check, script or data job goes to Codex:
+     codex exec --sandbox danger-full-access --skip-git-repo-check -C &lt;folder&gt; -c model_reasoning_effort="low" "&lt;short brief&gt;" &lt; /dev/null &gt; build.log 2&gt;&amp;1
+     Low effort by default; medium for big builds that change many files, or a build that failed on low.
+   - Claude quota is only for design, short briefs, reviews and talking to me. If Codex is out of quota, wait for the reset. If the job is urgent, use a Sonnet helper for builds or a Haiku helper for checks.
+   - Before each build or check, write one line: "Worker plan: design = Claude · build = Codex low (big = medium) · checks = Codex low". If you edit code yourself, say why.
+   - Codex reports stay short (under 25 lines). On a failure, read only the last ~20 log lines.
+   - Long chats: a chat is too long once it has been auto-summarised, after about 30 messages, when the topic changes, or after 3+ hours. Then finish the current step, write a 10-15 line note in handover/&lt;topic&gt;.md (goal, done, next step, files, open questions), open a new session from that note, and archive the old chat.
+   - If you can't open a new session yourself, notice it without being asked and end every reply with: "This chat is long: open a new session and paste: Read &lt;path&gt; and continue." Keep doing it until I open one.
+   - Ask me before anything that costs money, deletes things or sends messages to customers.
+3. Add these two lines to ~/.claude/CLAUDE.md (create it if it's missing):
+   # Must follow in every session
+   @WORKER_RULES.md
+4. In ~/.claude/settings.json, add "env": {"CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50"} so chats summarise themselves when half full instead of at about 95%.
+5. Tell me what you changed. I'll test it by opening a new session and asking "What are your worker rules?"</pre>
+  </div></div>
+  <p class="aw-note">Test it: open a new session and ask <em>"What are your worker rules?"</em></p>
 </section>
 
-<section id="main-session" aria-labelledby="main-session-title">
-  <h2 id="main-session-title">If the main session isn't Opus</h2>
-<p>At the start, the session checks which model it runs on. A session can't change its own model; only you can, in the model menu. It can start a helper on a stronger model (Agent tool, <code>model: "opus"</code>) for one question.</p>
-<div class="tablebox">
-  <table class="resource-table" role="table">
-    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Main session is…</th><th role="columnheader" scope="col">It may do itself</th><th role="columnheader" scope="col">It must hand off</th></tr></thead>
-    <tbody role="rowgroup">
-    <tr role="row"><th role="rowheader" scope="row"><strong>Opus</strong></th><td role="cell"><span class="cell-label" aria-hidden="true">It may do itself</span>Design, briefs, reviews, talking to you</td><td role="cell"><span class="cell-label" aria-hidden="true">It must hand off</span>Builds and checks → Codex low (medium for big builds or retries after failed low-effort build checks). Checks can also go to a Haiku helper.</td></tr>
-    <tr role="row"><th role="rowheader" scope="row"><strong>Sonnet</strong></th><td role="cell"><span class="cell-label" aria-hidden="true">It may do itself</span>Briefs, reviews, small decisions</td><td role="cell"><span class="cell-label" aria-hidden="true">It must hand off</span>Builds → Codex. Big design choices: ask you to switch to Opus, or ask an Opus helper that one question</td></tr>
-    <tr role="row"><th role="rowheader" scope="row"><strong>Haiku</strong></th><td role="cell"><span class="cell-label" aria-hidden="true">It may do itself</span>Status, running check scripts, reading short reports, simple questions</td><td role="cell"><span class="cell-label" aria-hidden="true">It must hand off</span>Builds → Codex. Any design or judgment call: stop and say "This needs Opus. Switch the model in the menu, or should I ask an Opus helper?"</td></tr>
-    </tbody>
-  </table>
-</div>
-<p><strong>Tip:</strong> start design chats on Opus. Use Haiku chats for status and checks.</p>
-</section>
-
-<section id="every-job" aria-labelledby="every-job-title">
-  <h2 id="every-job-title">Every job</h2>
-<ul>
-  <li>One topic = one job = one owner. Write the owner on the shared board before starting.</li>
-  <li>Design picture + all photos agreed <strong>before</strong> the build. Small tweaks wait for the next build.</li>
-  <li>Keep <code>jobs/&lt;topic&gt;/progress.md</code> current (5–10 lines: done, next, files touched, open problems). If a worker stops, the next one reads only the brief + progress.md and continues.</li>
-  <li>Reports are short (under 25 lines). On a failure, read only the last ~20 log lines.</li>
-  <li>Only one heavy job (headless browser, load test) at a time.</li>
-</ul>
-</section>
-
-<section id="reminder" aria-labelledby="reminder-title">
-  <h2 id="reminder-title">The reminder</h2>
-<p>At the start of every task that builds or checks something, Claude writes one line before starting:</p>
-<blockquote class="lesson"><strong>Worker plan:</strong> design = Opus · build = Codex low (big = medium) · checks = Codex low · if Codex is out: wait, or Haiku/Sonnet if urgent.</blockquote>
-<p>If Claude is about to edit code itself, it must say why (for example, "a 1-line fix, cheaper than a brief") or ask you first.</p>
-</section>
-
-<section id="long-chats" aria-labelledby="long-chats-title">
-  <h2 id="long-chats-title">Long chats</h2>
-<p>A long chat re-reads its whole history with every reply, using more tokens. Start a fresh session when any of these happens:</p>
-<ul>
-  <li>The chat has been auto-summarized once (Claude sees &ldquo;summary of earlier conversation&rdquo; at the top).</li>
-  <li>You have sent about 30 messages.</li>
-  <li>The task is done and the next topic is different.</li>
-  <li>The chat has run for more than about 3 hours of active work.</li>
-</ul>
-<p>Claude then follows these steps:</p>
-<ol>
-  <li>Finish or safely pause the current step.</li>
-  <li>Write a 10&ndash;15-line note in <code>handover/&lt;topic&gt;.md</code> or the job's <code>progress.md</code>. Include the goal, work done, next step, files, branches, open questions, and rules.</li>
-  <li>Tell you in one line that the chat is long and the work is moving to a new session.</li>
-  <li>Open a fresh session with only the handover note and share its link.</li>
-  <li>Once the new session has the note, archive the old chat and tell you. Ask you to archive it if the tool fails.</li>
-</ol>
-<p>If Claude can't open a new session, it gives you the note's path and asks you to open one and paste <code>Read &lt;handover file&gt; and continue.</code> It repeats the request at the end of every reply until you do it or say &ldquo;keep going here&rdquo;.</p>
-</section>
-
-<section id="sending-files" aria-labelledby="sending-files-title">
-  <h2 id="sending-files-title">Sending files</h2>
-<p>Chat attachments may fail to open on your phone or other devices. Claude also copies every file it makes for you to <code>Claude outputs/&lt;YYYY-MM-DD&gt; &lt;topic&gt;/</code> in your synced Google Drive folder.</p>
-<ul>
-  <li>Claude saves pictures as JPG and tells you the folder path.</li>
-  <li>The synced folder is set in <code>~/.claude/CLAUDE.md</code>.</li>
-</ul>
-</section>
-
-<section id="install" aria-labelledby="install-title">
-  <h2 id="install-title">Install the rules</h2>
-<ol class="install-steps">
-  <li>Save this file as <code>~/.claude/WORKER_RULES.md</code>
-    <ul>
-      <li>Windows: <code>C:\Users\&lt;you&gt;\.claude\WORKER_RULES.md</code></li>
-      <li>Mac: <code>/Users/&lt;you&gt;/.claude/WORKER_RULES.md</code></li>
-    </ul>
-  </li>
-  <li>Open <code>~/.claude/CLAUDE.md</code> (create it if it's missing) and add these two lines:
-    <pre class="rule-code"><code># Must follow in every session
-@WORKER_RULES.md</code></pre>
-    <p>Claude loads this file in every session on that computer, in every folder. The <code>@</code> line pulls in the worker rules.</p>
-  </li>
-  <li>Optional but recommended: a start-of-session reminder. In <code>~/.claude/settings.json</code>, add:
-    <pre class="rule-code"><code>"hooks": {
-  "SessionStart": [{ "hooks": [{ "type": "command",
-    "command": "echo 'Reminder: follow ~/.claude/WORKER_RULES.md. Opus designs, Codex (gpt-6.2-sol, low effort; big builds medium) builds and checks, out of quota = wait or Haiku/Sonnet if urgent. Write the Worker plan line first.'" }] }]
-}</code></pre>
-  </li>
-  <li>Install Codex (<code>npm install -g @openai/codex</code>) and log in once with <code>codex login</code>. Log in to the Claude CLI once: run <code>claude</code>, type <code>/login</code>.</li>
-  <li>Test: open a new Claude session and ask <em>"What are your worker rules?"</em> It should repeat the call order.</li>
-</ol>
-<div class="pcard">
-  <div class="phead"><h3>Paste into Claude Code</h3><button class="copy" type="button" aria-label="Copy Paste into Claude Code">Copy</button></div>
-  <pre>Install my AI worker rules. Save the file I attached as ~/.claude/WORKER_RULES.md.
-Add the lines "# Must follow in every session" and "@WORKER_RULES.md" to ~/.claude/CLAUDE.md
-(create the file if it's missing; keep anything already there). Add the SessionStart reminder
-hook from section "Install" step 3 to ~/.claude/settings.json without removing existing settings.
-Then tell me what you changed and how to test it.</pre>
-</div>
-</section>
-
-<section id="commands" aria-labelledby="commands-title">
-  <h2 id="commands-title">Commands</h2>
-<pre class="rule-code"><code># Codex: model gpt-6.2-sol, effort low by default; medium only for big multi-file builds. Always close stdin with &lt; /dev/null.
-# Use --sandbox danger-full-access (read-only blocks file reads on Windows); for a check, say "do not edit" in the brief.
-codex exec --sandbox danger-full-access --skip-git-repo-check -C &lt;folder&gt; -m gpt-6.2-sol -c model_reasoning_effort="low" "Read &lt;rules file&gt; first. &lt;brief&gt;" &lt; /dev/null &gt; build.log 2&gt;&amp;1
-codex exec --sandbox danger-full-access --skip-git-repo-check -C &lt;folder&gt; -m gpt-6.2-sol -c model_reasoning_effort="low" "&lt;check brief&gt;" &lt; /dev/null &gt; check.log 2&gt;&amp;1
-
-# Small Claude helper as a separate run (needs the claude CLI logged in once: run claude, type /login)
-claude -p --model sonnet "Read jobs/&lt;topic&gt;/brief.md and progress.md, continue the job, write a short report." &lt; /dev/null &gt; out.md
-claude -p --model haiku  "Run the check script and report PASS/FAIL in under 10 lines." &lt; /dev/null &gt; check.md</code></pre>
-<p>Inside a chat, Opus can also start a helper with the Agent tool and <code>model: "haiku"</code> or <code>model: "sonnet"</code>. Only the short answer comes back, so the chat stays small.</p>
-</section>
-
-<section id="measure" aria-labelledby="measure-title">
-  <h2 id="measure-title">Measure it</h2>
-<p>Track usage for one week.</p>
-<ul>
-  <li>After each job, add one line to <code>usage_log.csv</code>: date, topic, worker, model, effort, tokens, minutes. Codex prints tokens used at the end of a run. <code>claude -p --output-format json</code> shows usage. Agent helpers report their token count.</li>
-  <li>Once a day, note the usage % on the Claude usage page and Codex's <code>/status</code>.</li>
-  <li>After 7 days, compare with the week before. Keep only what the numbers support.</li>
-</ul>
+<section class="aw-more" aria-labelledby="more-title">
+  <h2 id="more-title">More, if you want it</h2>
+  <details>
+    <summary>Who does what</summary>
+    <div class="tablebox"><table class="resource-table">
+      <thead><tr><th scope="col">Worker</th><th scope="col">Does</th><th scope="col">Never does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Claude Opus</th><td>Design, short briefs, reviews, talking to you</td><td>Long builds and checks</td></tr>
+        <tr><th scope="row">Codex, low effort</th><td>Builds, tests, checks, scripts, data jobs</td><td>Design choices</td></tr>
+        <tr><th scope="row">Codex, medium effort</th><td>Big builds across many files, or a low build that failed</td><td>Design choices</td></tr>
+        <tr><th scope="row">Claude Sonnet / Haiku</th><td>Builds (Sonnet) or checks (Haiku), when Codex is out of quota or you only have Claude</td><td>Design choices</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details>
+    <summary>Why long chats get a handover</summary>
+    <p>A chat re-reads its whole history on every reply, so a long chat burns quota. The prompt makes the AI write a short note and move to a fresh session. With Claude, chats also summarise themselves at 50% full instead of about 95%.</p>
+  </details>
+  <details>
+    <summary>Full rules (download)</summary>
+    <p>The complete version, with the call order, a checklist for every job and how to measure your savings for a week.</p>
+    <nav class="resource-actions" aria-label="Download the worker rules">
+      <a class="btn" href="files/ai-worker-rules.md" download>Download Markdown</a>
+      <a class="btn" href="files/ai-worker-rules.pdf" download>Download PDF</a>
+    </nav>
+  </details>
 </section>
 </main>
 <footer class="guide-footer">
