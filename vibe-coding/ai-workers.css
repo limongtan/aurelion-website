@@ -1,0 +1,27 @@
+/* AI worker rules: pick Claude / Codex / Both, show only that path (CSS only, no JS) */
+.aw h2{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.aw h2 small{font-size:.8rem;font-weight:500;color:var(--muted)}
+.aw-n{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:1rem;flex:none}
+.aw-pick{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1rem}
+.aw-pick input{position:absolute;opacity:0;pointer-events:none}
+.aw-pick label{cursor:pointer;padding:.7rem 1.4rem;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-weight:700;font-size:1.05rem;line-height:1;display:inline-flex;align-items:center;gap:.45rem}
+.aw-pick label small{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.2rem .45rem;border-radius:999px;background:var(--slip);color:var(--ink)}
+.aw-pick input:checked+label{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.aw-pick input:checked+label small{background:var(--accent-ink);color:var(--accent)}
+.aw-pick input:focus-visible+label{outline:3px solid var(--accent);outline-offset:3px}
+.aw-note{color:var(--muted)}
+.aw-sub{margin:1.1rem 0 .35rem;font-size:1.05rem}
+.aw-steps{padding-left:1.3rem}
+.aw-steps li{margin:.45rem 0}
+.aw-steps code{word-break:break-word}
+.aw .pcard pre{white-space:pre-wrap;word-break:break-word;max-height:26rem;overflow:auto}
+.aw-more details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:.75rem 1rem;margin:.6rem 0}
+.aw-more summary{cursor:pointer;font-weight:700}
+.aw-more details[open] summary{margin-bottom:.6rem}
+/* show only the chosen path */
+.aw .v-claude,.aw .v-codex,.aw .v-both{display:none}
+.aw:has(#aw-claude:checked) .v-claude,
+.aw:has(#aw-codex:checked) .v-codex,
+.aw:has(#aw-both:checked) .v-both{display:block}
+/* old browsers without :has: show the "Both" path */
+@supports not selector(:has(*)){.aw .v-both{display:block}.aw-pick{display:none}}
