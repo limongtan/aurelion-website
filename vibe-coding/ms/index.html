@@ -4,29 +4,140 @@
 <meta charset="utf-8"><base href="/vibe-coding/ms/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f5f7"><meta name="description" content="Bina laman web, buat reel, atau cuba sesuatu yang baru. Ikuti panduan praktikal Vibe Coding Aurelion dan jadikan idea anda sesuatu yang boleh dikongsi.">
 <title>Vibe Coding - Jadikan idea kenyataan · Aurelion</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='16' text-anchor='middle' dominant-baseline='central' font-size='29' fill='%233358ed'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="en" href="https://www.aurelion-earth.com/vibe-coding/"><link rel="alternate" hreflang="zh" href="https://www.aurelion-earth.com/vibe-coding/zh/"><link rel="alternate" hreflang="ms" href="https://www.aurelion-earth.com/vibe-coding/ms/">
-<link rel="stylesheet" href="../studio.css?v=4"><script src="../studio.js?v=1" defer></script>
+<link rel="stylesheet" href="../studio.css?v=4"><link rel="stylesheet" href="../home.css?v=2"><script src="../studio.js?v=2" defer></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Langkau ke kandungan</a>
-<header class="nav"><a class="wordmark" href="./" aria-label="Laman utama Vibe Coding"><span class="brand-symbol" aria-hidden="true">✳</span> vibe coding<span class="byline">by AURELION</span></a><nav aria-label="Navigasi utama"><a href="#explore">Terokai panduan <span>↗</span></a><a href="#start">Mula dengan idea <span>↗</span></a></nav><div class="nav-end"><nav class="languages" aria-label="Bahasa"><a href="../" lang="en">EN</a><a href="../zh/" lang="zh">中文</a><a href="./" aria-current="page" lang="ms">BM</a></nav><a class="home-link" href="/" aria-label="Laman utama Aurelion">↗</a></div></header>
+<header class="nav home-nav">
+  <a class="wordmark" href="./" aria-label="Laman utama Vibe Coding"><span class="brand-symbol" aria-hidden="true">✳</span><span class="brand-text">vibe coding<span class="byline">by Aurelion</span></span></a>
+  <nav class="home-menu" aria-label="Navigasi utama"><a href="systems.html">Laman web</a><a href="videos.html">Reels</a><a href="effects.html">Kesan</a><a href="#prompts">Prompt</a><a href="/vibe-coding/course-prompts.html" class="nav-extra">Kursus</a><a href="/vibe-coding/ai-workers.html" class="nav-extra">Pekerja AI</a><a href="#toolkit" class="nav-extra">Alat</a></nav>
+  <div class="nav-end"><nav class="languages" aria-label="Bahasa"><a href="../" lang="en">EN</a><a href="../zh/" lang="zh">中文</a><a href="./" aria-current="page" lang="ms">BM</a></nav><a class="home-link" href="/" aria-label="Laman utama Aurelion">Aurelion <span aria-hidden="true">→</span></a></div>
+</header>
 <main id="main">
-<section class="intro" aria-labelledby="title"><div class="intro-top mobile-secondary"><p class="micro"><span class="dot"></span> PANDUAN UNTUK IDEA ANDA</p><span class="micro issue">TEROKAI. CUBA. CIPTA.</span></div><div class="intro-grid"><h1 id="title">Bayangkan.<br>Kemudian <span class="italic">jadikannya nyata.</span><span class="title-star" aria-hidden="true">✳</span></h1><div class="intro-note"><span class="note-arrow" aria-hidden="true">↘</span><p>Laman web. Reels. Idea anda menjadi nyata.</p><a class="text-link" href="#explore">Lihat apa yang boleh dibuat <span>↓</span></a></div></div></section>
-<section class="showcase" aria-label="Contoh video asal yang dibuat dengan AI"><canvas id="ribbon" aria-hidden="true"></canvas><div class="stage-top mobile-secondary"><span class="micro">DARI BEBERAPA AYAT<br>KE HASIL YANG NYATA.</span><span class="micro stage-index">AURELION / PANDUAN KREATIF</span></div><div class="stage-copy"><p class="micro mobile-secondary">IDEA ANDA. DIBUAT DENGAN AI.</p><h2>Satu prompt ringkas.<br>Satu <em>dunia baru.</em></h2><span class="stage-foot">Ini contoh sebenar daripada panduan kami. Cuba sendiri.</span></div><div class="reel-sculpture" aria-label="Tiga contoh reel asal"><div class="reel-shell reel-a"><video src="../video/recipe/folder.mp4" poster="../video/recipe/folder.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Contoh reel Folder asal"></video><span>01 / FOLDER</span></div><div class="reel-shell reel-b"><video src="../video/recipe/full.mp4" poster="../video/recipe/full.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Contoh reel penuh asal"></video><span>02 / REEL PENUH</span></div><div class="reel-shell reel-c"><video src="../video/spin.mp4" poster="../video/spin.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Contoh kesan putaran asal"></video><span>03 / PUTARAN</span></div></div><div class="stage-bottom"><a href="#explore" class="stage-discover"><span>CARI IDEA SETERUSNYA</span><b>↓</b></a><button id="motion" aria-pressed="false" aria-label="Jeda animasi"><span id="motion-icon">Ⅱ</span><span id="motion-label">Jeda gerakan</span></button></div></section>
-<section class="gallery-section" id="explore" aria-labelledby="explore-title"><div class="section-heading"><div><p class="micro">01 / PELBAGAI PILIHAN</p><h2 id="explore-title">Apa yang<br><em>anda mahu buat?</em><sup>03</sup></h2></div><p class="section-aside">Pilih idea. Bina langkah demi langkah.</p></div><div class="filter-bar"><div role="group" aria-label="Tapis panduan"><button class="filter active" data-filter="all" aria-pressed="true">Semua pilihan <sup>03</sup></button><button class="filter" data-filter="website" aria-pressed="false">Laman web</button><button class="filter" data-filter="reels" aria-pressed="false">Reels</button><button class="filter" data-filter="effects" aria-pressed="false">Kesan video</button></div><span class="micro" id="result-count" aria-live="polite">03 PANDUAN UNTUK BERMULA</span></div>
-<div class="projects">
-<article class="project project-web" data-category="website"><a class="project-image web-image" href="systems.html" aria-label="Terokai panduan bina laman web"><span class="project-number micro">01 / RUANG ANDA DI INTERNET</span><div class="image-orbit" aria-hidden="true"></div><img src="../img/cat-web.webp" alt="Ilustrasi asal pemilik kedai menunjukkan laman web barunya pada laptop dan telefon" width="1200" height="800" fetchpriority="high"><span class="image-caption mobile-secondary">Perniagaan anda. Cerita anda. Laman web anda.</span><span class="project-enter" aria-hidden="true">↗</span></a><div class="project-info"><div><p class="micro mobile-secondary">LAMAN WEB · PROMPT · BINA · LANCAR</p><h3><a href="systems.html">Bina ruang kecil<br>milik anda.</a></h3><p>Ruang untuk perniagaan atau idea anda.</p></div><a class="round-link" href="systems.html" aria-label="Mula bina laman web">↗</a></div><ol class="steps" aria-label="Langkah panduan laman web"><li><a href="systems.html"><b>01</b> Pilih</a></li><li><a href="prompts.html"><b>02</b> Terangkan</a></li><li><a href="setup.html"><b>03</b> Sedia</a></li><li><a href="example.html"><b>04</b> Bina</a></li><li><a href="golive.html"><b>05</b> Lancar</a></li></ol></article>
-<article class="project project-reels" data-category="reels"><a class="project-image reel-image" href="videos.html" aria-label="Terokai panduan buat reels"><span class="project-number micro">02 / SESUATU UNTUK DIKONGSI</span><div class="image-orbit" aria-hidden="true"></div><img src="../img/video/hero.webp" alt="Ilustrasi asal pemilik kedai roti minum teh sambil laptopnya membuat reel" width="1200" height="800" loading="lazy"><span class="image-caption mobile-secondary">Kurang menatap skrin. Lebih banyak mencipta.</span><span class="project-enter" aria-hidden="true">↗</span></a><div class="project-info"><div><p class="micro mobile-secondary">IDEA · PENCERITAAN · VIDEO · PERKONGSIAN</p><h3><a href="videos.html">Idea seterusnya.<br>Dalam gerakan.</a></h3><p>Jadikan idea anda reel yang boleh dikongsi.</p></div><a class="round-link" href="videos.html" aria-label="Mula buat reels">↗</a></div><ol class="steps" aria-label="Langkah panduan reel"><li><a href="videos.html#v1"><b>01</b> Beritahu</a></li><li><a href="videos.html#v2"><b>02</b> Idea</a></li><li><a href="videos.html#v3"><b>03</b> Buat</a></li><li><a href="videos.html#v4"><b>04</b> Siar</a></li><li><a href="videos.html#v5"><b>05</b> Belajar</a></li></ol></article>
-<article class="project project-effects" data-category="effects"><div class="effects-stage"><div class="effects-copy"><p class="micro">03 / SEDIKIT KEAJAIBAN</p><h3>Sekarang, biar<br>ia <em>bergerak.</em></h3><p>Kad berputar. Kedalaman. Gerakan.</p><a class="pill white" href="effects.html">Terokai kesan video <span>↗</span></a></div><div class="effect-video"><video src="../video/spin.mp4" poster="../video/spin.jpg" muted loop playsinline preload="metadata" controls aria-label="Mainkan kesan kad video berputar asal"></video><span class="micro">CONTOH ASAL / TEKAN MAIN</span></div><div class="effects-orbit" aria-hidden="true"></div></div><ol class="steps" aria-label="Langkah panduan kesan video"><li><a href="effects.html#e1"><b>01</b> Sedia</a></li><li><a href="effects.html#e2"><b>02</b> Putar</a></li><li><a href="effects.html#e3"><b>03</b> Gerak</a></li><li><a href="effects.html#e4"><b>04</b> Promo</a></li><li><a href="effects.html#e5"><b>05</b> Semak</a></li><li><a href="/vibe-coding/reel-prompt.html"><b>06</b> Resipi (EN)</a></li></ol></article>
-</div></section>
-<section class="mindset"><span class="mindset-star" aria-hidden="true">✳</span><p class="micro mobile-secondary">ALAT PALING BERGUNA TETAP ANDA.</p><p class="manifesto">Anda bawa idea.<br>AI bantu <em>jadikannya nyata.</em></p><div class="mindset-bottom"><p>Mula kecil. Semak. Jadikannya milik anda.</p><a class="text-link" href="prompts.html#after">Belajar beri maklum balas yang lebih jelas <span>↗</span></a></div></section>
-<section class="prompt-section" id="start" aria-labelledby="prompt-title"><div class="prompt-intro"><p class="micro">02 / AYAT PERTAMA ANDA</p><h2 id="prompt-title">Semuanya bermula<br>dengan <em>"Saya nak."</em></h2><p>Beritahu AI apa yang anda mahu buat dan untuk siapa.</p><a class="text-link" href="prompts.html">Terokai panduan prompt <span>↗</span></a></div><div class="prompt-card"><div class="prompt-meta mobile-secondary"><span class="micro"><span class="dot"></span> SEDIKIT BANTUAN UNTUK BERMULA</span><span aria-hidden="true">✳</span></div><p id="starter">Bantu saya rancang laman web perniagaan yang ringkas. Tanya satu soalan pada satu masa tentang perniagaan, pelanggan dan tindakan yang pelawat perlu ambil.</p><button class="pill blue" id="copy">Salin prompt permulaan <span>↗</span></button><p class="copy-status" id="copy-status" role="status"></p></div></section>
-<section class="tool-strip" aria-label="Lagi daripada panduan ini"><a href="setup.html"><span class="micro">BERSEDIA</span><b>Sediakan alat anda</b><span>↗</span></a><a href="/vibe-coding/reel-prompt.html"><span class="micro">JADIKANNYA BERGERAK</span><b>Resipi kesan video (EN)</b><span>↗</span></a><a href="/vibe-coding/graphify.html"><span class="micro">LIHAT HUBUNGANNYA</span><b>Terokai Graphify (EN)</b><span>↗</span></a></section>
-<section class="outro"><p class="micro">IDEA IALAH PERMULAAN YANG BAIK.</p><a href="systems.html">Jom buat<br><em>sesuatu.</em><span aria-hidden="true">↗</span></a><div class="outro-bottom"><span>Langkah kecil. Hasil nyata. Milik anda.</span><a href="#explore">Atau pilih panduan lain ↑</a></div></section>
+<section class="intro home-intro" aria-labelledby="title">
+  <h1 id="title">Bayangkan.<br>Kemudian <span class="italic">jadikannya nyata.</span><span class="title-star" aria-hidden="true">✳</span></h1>
+  <div class="hero-grid">
+    <p class="hero-sub">Panduan langkah demi langkah dan prompt salin-tampal untuk membina laman web, reel atau kesan video dengan AI.</p>
+    <div class="starter-card" id="starter-card" role="group" aria-labelledby="starter-title">
+      <h2 id="starter-title">Prompt permulaan</h2>
+      <div class="tabs" role="tablist" aria-label="Pilih prompt permulaan"><button type="button" role="tab" id="tab-web" aria-selected="true" aria-controls="panel-web">Laman web</button><button type="button" role="tab" id="tab-reel" aria-selected="false" aria-controls="panel-reel" tabindex="-1">Reel (EN)</button><button type="button" role="tab" id="tab-fx" aria-selected="false" aria-controls="panel-fx" tabindex="-1">Kesan</button></div>
+      <div class="tabpanel" role="tabpanel" id="panel-web" aria-labelledby="tab-web" data-kind="web"><p class="prompt-text">Bantu saya rancang laman web perniagaan yang ringkas. Tanya satu soalan pada satu masa tentang perniagaan, pelanggan dan tindakan yang pelawat perlu ambil.</p></div><div class="tabpanel" role="tabpanel" id="panel-reel" aria-labelledby="tab-reel" data-kind="tool" hidden><p class="prompt-text is-long" tabindex="0">Make a [30-45] second vertical reel (1080x1920) about [topic] for [business].
+Build it as an animated web page and render it to video.
+Script: hook in the first 3 seconds, 3 myths ("First / Second / Third, you might think..."),
+one proof line each, then the offer and ONE call to action. Real numbers only.
+On every scene: a thin code-style header at the top ("// 01 — [section]", "MYTHS 1/3"),
+captions word by word at the top left, a cartoon host at the bottom right that reacts
+on beats, and a small folder icon at the bottom left.
+Look: light scenes warm paper #EFE9DF, dark scenes #161616, end red-orange.
+Accent #E8541C, second accent #E2A020. Heavy, tight headlines. Cards with thick outlines.
+Motion: something changes every 0.6 s, a real move (pop, fly, drop, slam) every 1.5 s,
+no plain fades, every beat timed to the spoken word.
+Build these scenes in this order:
+
+1. Scene: the folder pop. A big folder labelled "[brand] [things]" sits in the centre.
+My real pictures pop out of it one by one: they rise from inside, overshoot a little
+and tilt. Then they fan into an arc over the folder. A terminal bar under it types
+"~/[folder name]". Headline: "[2 words]" with an orange underline.
+Time each picture to a spoken word in "[hook line]".
+
+2. Scene: the myth card. Dark background #161616 with a faint dot grid.
+A white speech-bubble card drops in and bounces: "MYTH 01 · you might think / [doubt]?"
+Behind it, a dim grid of my pictures slowly drifts.
+The card lands on the word "[first word of the doubt]".
+
+3. Scene: proof phone. My best picture ([file]) flies out inside a phone frame.
+A badge counts up to [number] exactly when the voice says it.
+The next pictures pop in beside it with their own badges ([numbers]).
+On "[total word]", all pictures stack into a pile and a big badge "[total]" slams down
+with a small screen shake. Only real numbers from [source].
+
+4. Transition: a halftone dot wipe. On "[word]", round dots in a grid grow from nothing
+until they cover the whole screen, then shrink away to show the next scene.
+Takes about 1 second.
+
+5. Scene: terminal and checklist. On "[type]", a terminal with a keyboard types
+"[one-line request]".
+Then a panel "AI is building" ticks one step on each spoken verb:
+[step 1] on "[verb 1]", [step 2] on "[verb 2]", [step 3] on "[verb 3]".
+A phone beside it fills up with [picture] as the steps finish.
+
+6. Scene: the code panel. A small code-editor window slides in from the side
+with a few lines of code. On "[key word]", a label pops onto it: "[claim]".
+
+7. Scene: card flip. Dark background. 4 face-down cards with "?" sit in a 2x2 grid.
+Each one flips on its word and shows a picture with a label:
+"[label 1]" on "[word 1]", "[label 2]" on "[word 2]", "[label 3]" on "[word 3]", "[label 4]" on "[word 4]".
+
+8. Scene: gallery count. On "[number word]", a window titled "[name] — [number] made"
+fills fast with a grid of my pictures, each one popping in.
+On "[total word]", a badge "[total]" slams onto the corner.
+
+9. Scene: price slam. Light paper background. A price card "[offer]" drops in
+and squashes when it lands. The price "[price]" slams on the word "[price word]".
+
+10. Scene: red end screen. The background turns red-orange #E8541C on "[word]".
+A huge white headline "[headline]" slams in. Under it, a comment-style card:
+"[call to action] → [link]". Hold it for 2 seconds.
+
+Put all the scenes together. Show me a sheet of frames from every scene.
+Score the hook, the pacing and the captions out of 10, fix anything under 8,
+and render again (up to 3 times). Then show me the video with the score.</p></div><div class="tabpanel" role="tabpanel" id="panel-fx" aria-labelledby="tab-fx" data-kind="tool" hidden><p class="prompt-text is-long" tabindex="0">Buat video menegak 5 saat dengan roda kad 3D yang berputar.
+- Kad: [10] kad, satu untuk setiap [jenis video / produk / servis]: [senaraikan nama-namanya].
+  Gambar: guna fail saya dalam [folder]. Kalau saya tiada gambar, minta AI gambar buat satu gambar
+  untuk setiap kad, tanpa teks dalam gambar.
+- 0-1 s: kad meletup keluar dari tengah membentuk roda, dengan bunyi whoosh.
+- 1-4 s: roda berputar perlahan, laju, kemudian perlahan. Pembilang besar naik [01 ke 10]
+  dengan bunyi klik pada setiap nombor, di sebelah tajuk saya "[Kami dah buat 10 jenis video AI]".
+- 4-5 s: roda berhenti pada kad 1 dengan lantunan kecil, nombor menghentak, cop
+  "[Semua dibuat dengan AI]" jatuh dengan bunyi dentum dan skrin bergegar sedikit.
+- Warna saya: [krim #F7EFE2, coklat #3A2A1E, emas #B8761A]. Fon: [Poppins].
+- Buat sendiri bunyi whoosh, klik dan dentum.
+Sebelum tunjuk pada saya, periksa frame setiap 0.5 s dan baiki apa-apa yang menutup
+tajuk atau terkeluar dari skrin.</p></div>
+      <div class="starter-actions"><button class="pill blue" id="copy" type="button"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><span>Salin prompt</span></button><p class="copy-status" id="copy-status" role="status"></p></div>
+    </div>
+  </div>
+  <ul class="facts" aria-label="Perlu tahu"><li>Anda perlukan AI yang boleh berfungsi pada komputer anda, seperti Claude Code (memerlukan pelan Claude berbayar).</li><li>Laman web ringkas siap dalam satu petang dan kosnya sedikit atau tiada untuk dihos.</li><li>Untuk reel, anda tidak perlu tahu mengedit.</li></ul>
+</section>
+<section class="showcase" aria-label="Contoh video asal yang dibuat dengan AI"><canvas id="ribbon" aria-hidden="true"></canvas><div class="stage-copy"><h2>Satu prompt ringkas.<br>Satu <em>dunia baru.</em></h2><span class="stage-foot">Ini contoh sebenar daripada panduan kami. Cuba sendiri.</span></div><div class="reel-sculpture" aria-label="Tiga contoh reel asal"><div class="reel-shell reel-a"><video src="../video/recipe/folder.mp4" poster="../video/recipe/folder-poster.jpg" muted loop playsinline preload="none" aria-label="Contoh reel Folder asal"></video><span>01 / FOLDER</span></div><div class="reel-shell reel-b"><video src="../video/recipe/full.mp4" poster="../video/recipe/full.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Contoh reel penuh asal"></video><span>02 / REEL PENUH</span></div><div class="reel-shell reel-c"><video src="../video/spin.mp4" poster="../video/spin.jpg" muted loop playsinline preload="none" aria-label="Contoh kesan putaran asal"></video><span>03 / PUTARAN</span></div></div><div class="stage-bottom"><a href="#start" class="stage-discover"><span>Cari idea seterusnya</span><b aria-hidden="true">↓</b></a><button id="motion" aria-pressed="false" aria-label="Jeda animasi"><span id="motion-icon" aria-hidden="true">Ⅱ</span><span id="motion-label">Jeda gerakan</span></button></div></section>
+<section class="chooser" id="start" aria-labelledby="start-title">
+  <div class="chooser-head"><h2 id="start-title">Apa yang anda mahu buat?</h2><p>Pilih idea. Bina langkah demi langkah.</p></div>
+  <div class="paths">
+    <article class="path path-web">
+      <a class="project-image web-image" href="systems.html" aria-label="Terokai panduan bina laman web" tabindex="-1"><img src="../img/cat-web.webp" alt="Ilustrasi asal pemilik kedai menunjukkan laman web barunya pada laptop dan telefon" width="1200" height="800" loading="lazy"><span class="project-enter" aria-hidden="true">→</span></a>
+      <div class="path-body"><h3><a href="systems.html">Bina ruang kecil<br>milik anda.</a></h3><p>Ruang untuk perniagaan atau idea anda.</p></div>
+      <ol class="chips" aria-label="Langkah panduan laman web"><li><a href="systems.html"><b>1</b> Pilih</a></li><li><a href="prompts.html"><b>2</b> Terangkan</a></li><li><a href="setup.html"><b>3</b> Sedia</a></li><li><a href="example.html"><b>4</b> Bina</a></li><li><a href="golive.html"><b>5</b> Lancar</a></li></ol>
+    </article>
+    <article class="path path-reels">
+      <a class="project-image reel-image" href="videos.html" aria-label="Terokai panduan buat reels" tabindex="-1"><img src="../img/video/hero.webp" alt="Ilustrasi asal pemilik kedai roti minum teh sambil laptopnya membuat reel" width="1200" height="800" loading="lazy"><span class="project-enter" aria-hidden="true">→</span></a>
+      <div class="path-body"><h3><a href="videos.html">Idea seterusnya.<br>Dalam gerakan.</a></h3><p>Jadikan idea anda reel yang boleh dikongsi.</p></div>
+      <ol class="chips" aria-label="Langkah panduan reel"><li><a href="videos.html#v1"><b>1</b> Beritahu</a></li><li><a href="videos.html#v2"><b>2</b> Idea</a></li><li><a href="videos.html#v3"><b>3</b> Buat</a></li><li><a href="videos.html#v4"><b>4</b> Siar</a></li><li><a href="videos.html#v5"><b>5</b> Belajar</a></li></ol>
+    </article>
+    <article class="path path-effects">
+      <div class="fx-media"><video src="../video/spin.mp4" poster="../video/spin.jpg" muted loop playsinline preload="none" controls aria-label="Mainkan kesan kad video berputar asal"></video></div>
+      <div class="path-body"><h3><a href="effects.html">Sekarang, biar<br>ia bergerak.</a></h3><p>Kad berputar. Kedalaman. Gerakan.</p><p class="fx-cap">Contoh asal · tekan main</p></div>
+      <ol class="chips" aria-label="Langkah panduan kesan video"><li><a href="effects.html#e1"><b>1</b> Sedia</a></li><li><a href="effects.html#e2"><b>2</b> Putar</a></li><li><a href="effects.html#e3"><b>3</b> Gerak</a></li><li><a href="effects.html#e4"><b>4</b> Promo</a></li><li><a href="effects.html#e5"><b>5</b> Semak</a></li><li><a href="/vibe-coding/reel-prompt.html"><b>6</b> Resipi (EN)</a></li></ol>
+    </article>
+  </div>
+</section>
+<section class="resources" id="resources" aria-labelledby="resources-title">
+  <h2 id="resources-title">Sumber</h2>
+  <div class="res-row" id="prompts"><h3>Prompt</h3><div class="res-grid prompts-grid"><a class="resource-card" href="/vibe-coding/course-prompts.html#from-zero-to-app-builder"><span class="prompt-count">13 prompt</span><h3>From Zero to App Builder (EN)</h3><p>Bina, siarkan dan uji aplikasi pertama anda.</p><span class="card-arrow" aria-hidden="true">→</span></a><a class="resource-card" href="/vibe-coding/course-prompts.html#ai-for-professionals"><span class="prompt-count">13 prompt</span><h3>AI for Professionals (EN)</h3><p>Bina alat dalaman untuk pasukan anda.</p><span class="card-arrow" aria-hidden="true">→</span></a><a class="resource-card" href="prompts.html"><span class="prompt-count">13 prompt</span><h3>Panduan prompt</h3><p>Terangkan, perhalusi dan siarkan apa yang anda mahu bina.</p><span class="card-arrow" aria-hidden="true">→</span></a><a class="resource-card" href="/vibe-coding/reel-prompt.html"><span class="prompt-count">13 prompt</span><h3>Resipi kesan (EN)</h3><p>Salin kesan satu persatu, atau seluruh reel.</p><span class="card-arrow" aria-hidden="true">→</span></a><a class="resource-card" href="/vibe-coding/reel-kit-prompt.html"><span class="prompt-count">2 prompt</span><h3>Prompt Reel Kit (EN)</h3><p>Cuba prompt Claude dan ChatGPT untuk membina reel kit.</p><span class="card-arrow" aria-hidden="true">→</span></a><a class="resource-card" href="/vibe-coding/course-prompts.html"><span class="prompt-count">26 prompt</span><h3>Prompt kursus (EN)</h3><p>Untuk pelajar kursus kami.</p><span class="card-arrow" aria-hidden="true">→</span></a></div></div>
+  <div class="res-row" id="toolkit"><h3>Alat</h3><div class="res-grid tools-grid"><a class="resource-card" href="setup.html"><h3>Sediakan alat anda</h3><p>Sediakan ruang kerja anda untuk mula membina.</p><span class="card-arrow" aria-hidden="true">→</span></a><article class="resource-card rules-card"><h3><a href="/vibe-coding/ai-workers.html">Peraturan pekerja AI (EN) <span class="card-arrow" aria-hidden="true">→</span></a></h3><p>Pilih Claude, Codex atau kedua-duanya dan beri setiap satu peranan yang jelas.</p><div class="rule-downloads"><a href="/vibe-coding/files/ai-worker-rules.pdf" download>Muat turun peraturan (PDF)</a><a href="/vibe-coding/files/ai-worker-rules.md" download>Fail teks untuk AI (.md)</a></div></article><a class="resource-card" href="/vibe-coding/graphify.html"><h3>Graphify (EN)</h3><p>Petakan bagaimana projek anda bersambung.</p><span class="card-arrow" aria-hidden="true">→</span></a><a class="resource-card" href="golive.html"><h3>Lancar</h3><p>Siarkan laman web anda dan kongsi pautan.</p><span class="card-arrow" aria-hidden="true">→</span></a></div></div>
+</section>
+<section class="outro home-outro" aria-labelledby="outro-title">
+  <h2 id="outro-title">Anda bawa idea.<br>AI bantu <em>jadikannya nyata.</em></h2>
+  <a class="closing-action pill" href="#start">Pilih apa yang nak dibuat <span aria-hidden="true">↑</span></a>
+  <div class="outro-bottom">
+    <a href="#starter-card">Baru di sini? Salin prompt permulaan <span aria-hidden="true">↑</span></a>
+    <a href="#start">Atau pilih panduan lain <span aria-hidden="true">↑</span></a>
+  </div>
+</section>
 </main>
-<footer><a class="footer-brand" href="/">AURELION <span>EARTH ↗</span></a><p>Panduan praktikal untuk mencipta dengan AI.</p><nav aria-label="Bahasa di pengaki"><a href="../" lang="en">English</a><a href="../zh/" lang="zh">中文</a><a href="./" lang="ms">Bahasa Melayu</a></nav><span>Ilustrasi asal. Contoh sebenar. Idea manusia.</span></footer>
-<div class="cursor-label" aria-hidden="true">TEROKAI ↗</div>
-<p class="sr-only" role="status" id="announcement"></p>
+<footer><a class="footer-brand" href="/">Aurelion <span aria-hidden="true">→</span></a><p>Panduan praktikal untuk mencipta dengan AI.</p><nav aria-label="Bahasa di pengaki"><a href="../" lang="en">English</a><a href="../zh/" lang="zh">中文</a><a href="./" lang="ms">Bahasa Melayu</a></nav><span>Ilustrasi asal. Contoh sebenar. Idea manusia.</span></footer>
+<div class="cursor-label" aria-hidden="true">TEROKAI →</div>
 </body></html>
