@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh" class="sub"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>什么是 MCP？· Vibe Coding 实用指南</title>
+<meta name="description" content="MCP 让你的 AI 连接 Google Drive、Gmail 和 Canva 这类 App，替你在里面查看和办事。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="alternate" hreflang="en" href="https://www.aurelion-earth.com/vibe-coding/mcp.html">
+<link rel="alternate" hreflang="zh" href="https://www.aurelion-earth.com/vibe-coding/zh/mcp.html">
+<link rel="alternate" hreflang="ms" href="https://www.aurelion-earth.com/vibe-coding/ms/mcp.html">
+<link rel="stylesheet" href="../style.css?v=9">
+<link rel="stylesheet" href="../guide.css?v=1">
+<style>
+.mcp-read{max-width:65ch}
+.mcp-read h2{margin-top:0}
+.mcp-ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.mcp-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px;align-content:start;min-width:0}
+.mcp-card h3{margin:0;font-weight:700}
+.mcp-say{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;line-height:1.6}
+.mcp-say small,.mcp-do small{display:block;font:700 .8rem/1.4 var(--body);color:var(--muted);margin-bottom:2px}
+.mcp-do{line-height:1.7}
+.mcp-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.mcp-steps li{display:grid;grid-template-columns:3rem 1fr;gap:12px;align-items:baseline;counter-increment:s}
+.mcp-steps li::before{content:counter(s);font:800 2.6rem/1 var(--display);color:var(--accent)}
+.mcp-good{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.mcp-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);font-weight:700}
+.mcp-end a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:700px){.mcp-ex{grid-template-columns:1fr}.mcp-steps li::before{font-size:2.2rem}}
+</style>
+<script src="../guide.js?v=2" defer></script>
+</head><body class="guide-page" data-guide-group="toolkit" data-guide-page="mcp">
+<div class="wrap">
+<header class="gnav">
+  <a class="brand" href="./">Vibe Coding</a>
+  <nav class="tracks" aria-label="指南"><a class="t-web" href="systems.html">做网站</a><a class="t-vid" href="videos.html">做 Reels</a><a class="t-fx" href="effects.html">视频特效</a></nav>
+  <nav class="langs" aria-label="语言"><a href="../mcp.html" lang="en" hreflang="en">EN</a><a href="../zh/mcp.html" aria-current="true" lang="zh" hreflang="zh">中文</a><a href="../ms/mcp.html" lang="ms" hreflang="ms">BM</a></nav>
+  <a class="out" href="../../">← Aurelion Earth</a>
+</header>
+
+<header class="hero mcp-read">
+  <p class="eyebrow">工具</p>
+  <h1>什么是 MCP？</h1>
+  <p class="lead">AI 本来只知道你在聊天里打的字。<strong>MCP 是一个插头，把它接到你已经在用的 App 上</strong>，它就能替你在里面查看和办事。</p>
+  <p class="muted">可以把它想成 AI 的 USB 插头：一种标准插头，接很多 App。在 Claude 里，这些插头叫<strong>连接器</strong>。</p>
+</header>
+
+<section>
+  <h2>例子</h2>
+  <ul class="mcp-ex"><li class="mcp-card"><h3>Google Drive</h3><div class="mcp-say"><small>你说：</small>“找出上星期的会议记录，给我 5 个重点。”</div><div class="mcp-do"><small>它会：</small>打开你的 Drive，找到文件并总结。</div></li><li class="mcp-card"><h3>Gmail 和日历</h3><div class="mcp-say"><small>你说：</small>“我星期五下午有空吗？帮我草拟回复给 Ann。”</div><div class="mcp-do"><small>它会：</small>查看你的日历，写好电邮让你发送。</div></li><li class="mcp-card"><h3>Canva</h3><div class="mcp-say"><small>你说：</small>“把这段文字做成 3 张 Instagram 帖子。”</div><div class="mcp-do"><small>它会：</small>在你的 Canva 账号里做出设计。</div></li><li class="mcp-card"><h3>你的浏览器</h3><div class="mcp-say"><small>你说：</small>“打开我的网站，检查联系表格能不能用。”</div><div class="mcp-do"><small>它会：</small>打开网页，试用表格，告诉你哪里出了问题。</div></li></ul>
+</section>
+
+<section class="mcp-read">
+  <h2>3 步加上一个</h2>
+  <ol class="mcp-steps"><li><span>在 Claude 里，打开<strong>设置 → 连接器</strong>。</span></li><li><span>选一个 App，登录。</span></li><li><span>问 Claude 一件需要用到那个 App 的事。</span></li></ol>
+  <p class="muted">在用 Claude Code？输入 <code>/mcp</code> 就能看到连接了什么。</p>
+</section>
+
+<section class="mcp-read">
+  <h2>先知道这些</h2>
+  <ul class="mcp-good"><li>只连接你信任的 App。</li><li>AI 只能看到那个 App 允许的内容，你随时可以关掉连接器。</li><li>在它发送、发布或删除任何东西之前，先看清楚它要做什么。</li></ul>
+</section>
+
+<nav class="mcp-end"><a href="./">← 回到 Vibe Coding</a><a href="setup.html">准备好工具 →</a></nav>
+</div>
+</body></html>

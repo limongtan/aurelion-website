@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ms" class="sub"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apa itu MCP? · Panduan Vibe Coding</title>
+<meta name="description" content="MCP membolehkan AI anda bersambung ke aplikasi seperti Google Drive, Gmail dan Canva, supaya ia boleh membaca dan membuat sesuatu di situ untuk anda.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="alternate" hreflang="en" href="https://www.aurelion-earth.com/vibe-coding/mcp.html">
+<link rel="alternate" hreflang="zh" href="https://www.aurelion-earth.com/vibe-coding/zh/mcp.html">
+<link rel="alternate" hreflang="ms" href="https://www.aurelion-earth.com/vibe-coding/ms/mcp.html">
+<link rel="stylesheet" href="../style.css?v=9">
+<link rel="stylesheet" href="../guide.css?v=1">
+<style>
+.mcp-read{max-width:65ch}
+.mcp-read h2{margin-top:0}
+.mcp-ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.mcp-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px;align-content:start;min-width:0}
+.mcp-card h3{margin:0;font-weight:700}
+.mcp-say{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;line-height:1.6}
+.mcp-say small,.mcp-do small{display:block;font:700 .8rem/1.4 var(--body);color:var(--muted);margin-bottom:2px}
+.mcp-do{line-height:1.7}
+.mcp-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.mcp-steps li{display:grid;grid-template-columns:3rem 1fr;gap:12px;align-items:baseline;counter-increment:s}
+.mcp-steps li::before{content:counter(s);font:800 2.6rem/1 var(--display);color:var(--accent)}
+.mcp-good{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.mcp-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);font-weight:700}
+.mcp-end a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:700px){.mcp-ex{grid-template-columns:1fr}.mcp-steps li::before{font-size:2.2rem}}
+</style>
+<script src="../guide.js?v=2" defer></script>
+</head><body class="guide-page" data-guide-group="toolkit" data-guide-page="mcp">
+<div class="wrap">
+<header class="gnav">
+  <a class="brand" href="./">Vibe Coding</a>
+  <nav class="tracks" aria-label="Panduan"><a class="t-web" href="systems.html">Bina laman web</a><a class="t-vid" href="videos.html">Buat reels</a><a class="t-fx" href="effects.html">Kesan video</a></nav>
+  <nav class="langs" aria-label="Bahasa"><a href="../mcp.html" lang="en" hreflang="en">EN</a><a href="../zh/mcp.html" lang="zh" hreflang="zh">中文</a><a href="../ms/mcp.html" aria-current="true" lang="ms" hreflang="ms">BM</a></nav>
+  <a class="out" href="../../">← Aurelion Earth</a>
+</header>
+
+<header class="hero mcp-read">
+  <p class="eyebrow">Alat</p>
+  <h1>Apa itu MCP?</h1>
+  <p class="lead">Dengan sendirinya, AI hanya tahu apa yang anda taip dalam sembang. <strong>MCP ialah palam yang menyambungkannya ke aplikasi yang sudah anda guna</strong>, supaya ia boleh membaca dan membuat sesuatu di situ untuk anda.</p>
+  <p class="muted">Bayangkan seperti palam USB untuk AI: satu palam standard, banyak aplikasi. Dalam Claude, palam ini dipanggil <strong>penyambung</strong> (connectors).</p>
+</header>
+
+<section>
+  <h2>Contoh</h2>
+  <ul class="mcp-ex"><li class="mcp-card"><h3>Google Drive</h3><div class="mcp-say"><small>Anda cakap:</small>“Cari nota mesyuarat minggu lepas dan beri saya 5 perkara penting.”</div><div class="mcp-do"><small>Ia buat:</small>Buka Drive anda, cari fail itu dan ringkaskannya.</div></li><li class="mcp-card"><h3>Gmail dan Kalendar</h3><div class="mcp-say"><small>Anda cakap:</small>“Adakah saya free petang Jumaat? Draf balasan kepada Ann.”</div><div class="mcp-do"><small>Ia buat:</small>Semak kalendar anda dan tulis e-mel untuk anda hantar.</div></li><li class="mcp-card"><h3>Canva</h3><div class="mcp-say"><small>Anda cakap:</small>“Jadikan teks ini 3 pos Instagram.”</div><div class="mcp-do"><small>Ia buat:</small>Buat reka bentuk dalam akaun Canva anda.</div></li><li class="mcp-card"><h3>Pelayar anda</h3><div class="mcp-say"><small>Anda cakap:</small>“Buka laman web saya dan semak borang hubungi berfungsi.”</div><div class="mcp-do"><small>Ia buat:</small>Buka halaman itu, cuba borang dan beritahu apa yang rosak.</div></li></ul>
+</section>
+
+<section class="mcp-read">
+  <h2>Tambah satu dalam 3 langkah</h2>
+  <ol class="mcp-steps"><li><span>Dalam Claude, buka <strong>Settings → Connectors</strong>.</span></li><li><span>Pilih satu aplikasi dan log masuk.</span></li><li><span>Tanya Claude sesuatu yang memerlukan aplikasi itu.</span></li></ol>
+  <p class="muted">Guna Claude Code? Taip <code>/mcp</code> untuk lihat apa yang bersambung.</p>
+</section>
+
+<section class="mcp-read">
+  <h2>Perlu tahu</h2>
+  <ul class="mcp-good"><li>Sambung aplikasi yang anda percayai sahaja.</li><li>AI hanya nampak apa yang aplikasi itu benarkan, dan anda boleh matikan penyambung bila-bila masa.</li><li>Sebelum ia hantar, pos atau padam apa-apa, semak apa yang ia akan buat.</li></ul>
+</section>
+
+<nav class="mcp-end"><a href="./">← Kembali ke vibe coding</a><a href="setup.html">Sediakan alat anda →</a></nav>
+</div>
+</body></html>

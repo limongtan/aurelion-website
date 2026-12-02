@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="sub"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What is MCP? · Vibe coding</title>
+<meta name="description" content="MCP lets your AI connect to apps like Google Drive, Gmail and Canva, so it can read and do things there for you.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="alternate" hreflang="en" href="https://www.aurelion-earth.com/vibe-coding/mcp.html">
+<link rel="alternate" hreflang="zh" href="https://www.aurelion-earth.com/vibe-coding/zh/mcp.html">
+<link rel="alternate" hreflang="ms" href="https://www.aurelion-earth.com/vibe-coding/ms/mcp.html">
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="guide.css?v=2">
+<style>
+.mcp-read{max-width:65ch}
+.mcp-read h2{margin-top:0}
+.mcp-ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.mcp-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px;align-content:start;min-width:0}
+.mcp-card h3{margin:0;font-weight:700}
+.mcp-say{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;line-height:1.6}
+.mcp-say small,.mcp-do small{display:block;font:700 .8rem/1.4 var(--body);color:var(--muted);margin-bottom:2px}
+.mcp-do{line-height:1.7}
+.mcp-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.mcp-steps li{display:grid;grid-template-columns:3rem 1fr;gap:12px;align-items:baseline;counter-increment:s}
+.mcp-steps li::before{content:counter(s);font:800 2.6rem/1 var(--display);color:var(--accent)}
+.mcp-good{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.mcp-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);font-weight:700}
+.mcp-end a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:700px){.mcp-ex{grid-template-columns:1fr}.mcp-steps li::before{font-size:2.2rem}}
+</style>
+<script src="guide.js?v=2" defer></script>
+</head><body class="guide-page" data-guide-group="toolkit" data-guide-page="mcp">
+<div class="wrap">
+<header class="gnav">
+  <a class="brand" href="./">Vibe Coding</a>
+  <nav class="tracks" aria-label="Guides"><a class="t-web" href="systems.html">Build a website</a><a class="t-vid" href="videos.html">Make reels</a><a class="t-fx" href="effects.html">Video effects</a></nav>
+  <nav class="langs" aria-label="Language"><a href="mcp.html" aria-current="true" lang="en" hreflang="en">EN</a><a href="zh/mcp.html" lang="zh" hreflang="zh">中文</a><a href="ms/mcp.html" lang="ms" hreflang="ms">BM</a></nav>
+  <a class="out" href="../">← Aurelion Earth</a>
+</header>
+
+<header class="hero mcp-read">
+  <p class="eyebrow">Toolkit</p>
+  <h1>What is MCP?</h1>
+  <p class="lead">On its own, an AI only knows what you type into the chat. <strong>MCP is a plug that connects it to the apps you already use</strong>, so it can read and do things there for you.</p>
+  <p class="muted">Think of it like a USB plug for AI: one standard plug, many apps. In Claude, these plugs are called <strong>connectors</strong>.</p>
+</header>
+
+<section>
+  <h2>Examples</h2>
+  <ul class="mcp-ex"><li class="mcp-card"><h3>Google Drive</h3><div class="mcp-say"><small>You say:</small>“Find last week’s meeting notes and give me 5 key points.”</div><div class="mcp-do"><small>It does:</small>Opens your Drive, finds the file and sums it up.</div></li><li class="mcp-card"><h3>Gmail and Calendar</h3><div class="mcp-say"><small>You say:</small>“Am I free Friday afternoon? Draft a reply to Ann.”</div><div class="mcp-do"><small>It does:</small>Checks your calendar and writes the email for you to send.</div></li><li class="mcp-card"><h3>Canva</h3><div class="mcp-say"><small>You say:</small>“Turn this text into 3 Instagram posts.”</div><div class="mcp-do"><small>It does:</small>Makes the designs in your Canva account.</div></li><li class="mcp-card"><h3>Your browser</h3><div class="mcp-say"><small>You say:</small>“Open my website and check the contact form works.”</div><div class="mcp-do"><small>It does:</small>Opens the page, tries the form and tells you what broke.</div></li></ul>
+</section>
+
+<section class="mcp-read">
+  <h2>Add one in 3 steps</h2>
+  <ol class="mcp-steps"><li><span>In Claude, open <strong>Settings → Connectors</strong>.</span></li><li><span>Pick an app and sign in.</span></li><li><span>Ask Claude something that needs that app.</span></li></ol>
+  <p class="muted">Using Claude Code? Type <code>/mcp</code> to see what’s connected.</p>
+</section>
+
+<section class="mcp-read">
+  <h2>Good to know</h2>
+  <ul class="mcp-good"><li>Only connect apps you trust.</li><li>The AI sees only what that app allows, and you can turn a connector off any time.</li><li>Before it sends, posts or deletes anything, check what it’s about to do.</li></ul>
+</section>
+
+<nav class="mcp-end"><a href="./">← Back to vibe coding</a><a href="setup.html">Set up your tools →</a></nav>
+</div>
+</body></html>
