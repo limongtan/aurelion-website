@@ -137,8 +137,28 @@
         <tr><th scope="row">Codex, low effort</th><td>Builds, tests, checks, scripts, data jobs</td><td>Design choices</td></tr>
         <tr><th scope="row">Codex, medium effort</th><td>Big builds across many files, or a low build that failed</td><td>Design choices</td></tr>
         <tr><th scope="row">Claude Sonnet / Haiku</th><td>Builds (Sonnet) or checks (Haiku), when Codex is out of quota or you only have Claude</td><td>Design choices</td></tr>
+        <tr><th scope="row">Advisor (Fable)</th><td>A second opinion for the boss before a big decision. Sees the whole chat.</td><td>Building, checking, small questions</td></tr>
       </tbody>
     </table></div>
+  </details>
+  <details>
+    <summary>Add an advisor: a consultant for the boss</summary>
+    <p>Think of it as a small company. The <b>boss</b> is your main chat (Opus): it thinks, decides and talks to you. The <b>workers</b> (Sonnet, Haiku) do the typing. The <b>advisor</b> is an outside consultant, a stronger model such as Fable. Before a big decision, the boss phones the consultant and asks "Am I doing this right?"</p>
+    <p>The consultant reads the whole chat by itself, so nobody has to write a brief. Claude Code calls it on its own, about twice on a big job: once before starting and once before saying it's done. Small questions don't call it.</p>
+    <p><b>How to use it</b> (type these in the Claude Code chat box):</p>
+    <ul>
+      <li><code>/advisor fable</code>: turn it on with Fable as the consultant.</li>
+      <li><code>/advisor off</code>: turn it off. It stays off until you turn it on again.</li>
+      <li><code>/advisor</code>: open a menu to pick the model, or choose "No advisor".</li>
+    </ul>
+    <p><b>Watch the cost.</b> Every call makes the consultant re-read the whole chat, and Fable costs more than Opus. So:</p>
+    <ul>
+      <li>Use it for big decisions: before a big build, and before you merge.</li>
+      <li>Do big jobs in a fresh chat, so each call reads less.</li>
+      <li>Keep it off for everyday chats, and turn it on when the stakes are high.</li>
+      <li>If the consultant is the same model as the boss (Opus asking Opus), it only adds a second look. Use it rarely.</li>
+    </ul>
+    <p>The consultant must be as strong as the boss or stronger. The feature is new: it needs a recent Claude Code, and Fable may ask you to agree to usage credits the first time. Details: <a href="https://code.claude.com/docs/en/advisor" target="_blank" rel="noopener">Claude Code advisor docs</a>.</p>
   </details>
   <details>
     <summary>Why long chats get a handover</summary>
