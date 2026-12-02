@@ -15,9 +15,12 @@
 .aw-steps li{margin:.45rem 0}
 .aw-steps code{word-break:break-word}
 .aw .pcard pre{white-space:pre-wrap;word-break:break-word;max-height:26rem;overflow:auto}
-.aw-more details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:.75rem 1rem;margin:.6rem 0}
-.aw-more summary{cursor:pointer;font-weight:700}
-.aw-more details[open] summary{margin-bottom:.6rem}
+.aw-more details,.aw-adv details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:.75rem 1rem;margin:.6rem 0}
+.aw-more summary,.aw-adv summary{cursor:pointer;font-weight:700}
+.aw-more details[open] summary,.aw-adv details[open] summary{margin-bottom:.6rem}
+.aw .aw-adv h2{margin-bottom:1rem}
+.aw .aw-adv details{margin-top:1.1rem}
+.aw .aw-adv details ul{margin:.5rem 0 .9rem}
 /* show only the chosen path */
 .aw .v-claude,.aw .v-codex,.aw .v-both{display:none}
 .aw:has(#aw-claude:checked) .v-claude,
