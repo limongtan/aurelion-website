@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh" class="sub"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>什么是 CLAUDE.md？· Vibe Coding 实用指南</title>
+<meta name="description" content="CLAUDE.md 是一份写着你的规则的纯文本文件。Claude Code 每次开始时都会先读它，你就不用重复交代。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="alternate" hreflang="en" href="https://www.aurelion-earth.com/vibe-coding/claude-md.html">
+<link rel="alternate" hreflang="zh" href="https://www.aurelion-earth.com/vibe-coding/zh/claude-md.html">
+<link rel="alternate" hreflang="ms" href="https://www.aurelion-earth.com/vibe-coding/ms/claude-md.html">
+<link rel="stylesheet" href="../style.css?v=9">
+<link rel="stylesheet" href="../guide.css?v=2">
+<style>
+.cm-read{max-width:65ch}
+.cm-read h2{margin-top:0}
+.cm-ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.cm-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px;align-content:start;min-width:0}
+.cm-card h3{margin:0;font-weight:700}
+.cm-say{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;line-height:1.6}
+.cm-say small,.cm-do small{display:block;font:700 .8rem/1.4 var(--body);color:var(--muted);margin-bottom:2px}
+.cm-do{line-height:1.7}
+.cm-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.cm-steps li{display:grid;grid-template-columns:3rem 1fr;gap:12px;align-items:baseline;counter-increment:s}
+.cm-steps li::before{content:counter(s);font:800 2.6rem/1 var(--display);color:var(--accent)}
+.cm-good{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.cm-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);font-weight:700}
+.cm-end a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:700px){.cm-ex{grid-template-columns:1fr}.cm-steps li::before{font-size:2.2rem}}
+.cm-read .lead,.cm-read .muted{text-wrap:pretty}
+.cm-note{margin:16px 0 0}
+</style>
+<script src="../guide.js?v=3" defer></script>
+</head><body class="guide-page" data-guide-group="toolkit" data-guide-page="claude-md">
+<div class="wrap">
+<header class="gnav">
+  <a class="brand" href="./">Vibe Coding</a>
+  <nav class="tracks" aria-label="指南"><a class="t-web" href="systems.html">做网站</a><a class="t-vid" href="videos.html">做 Reels</a><a class="t-fx" href="effects.html">视频特效</a></nav>
+  <nav class="langs" aria-label="语言"><a href="../claude-md.html" lang="en" hreflang="en">EN</a><a href="../zh/claude-md.html" aria-current="true" lang="zh" hreflang="zh">中文</a><a href="../ms/claude-md.html" lang="ms" hreflang="ms">BM</a></nav>
+  <a class="out" href="../../">← Aurelion Earth</a>
+</header>
+
+<header class="hero cm-read">
+  <p class="eyebrow">工具</p>
+  <h1>什么是 CLAUDE.md？</h1>
+  <p class="lead">新的对话不记得上一次的内容。<strong>CLAUDE.md 是一份写着你的规则的便条，Claude Code 每次启动都会先读</strong>，你就不用一再重复。</p>
+  <p class="muted">可以把它想成给你的 AI 助手的员工手册。</p>
+</header>
+
+<section>
+  <h2>例子</h2>
+  <ul class="cm-ex"><li class="cm-card"><h3>风格</h3><div class="cm-say"><small>你写：</small>“用简单的中文回答。保持简短。”</div><div class="cm-do"><small>所以 Claude：</small>尽量用简单、简短的回答。</div></li><li class="cm-card"><h3>品牌</h3><div class="cm-say"><small>你写：</small>“我们的主色是绿色。标题用 Poppins 字体。”</div><div class="cm-do"><small>所以 Claude：</small>在新页面上沿用你的风格。</div></li><li class="cm-card"><h3>安全</h3><div class="cm-say"><small>你写：</small>“发布或删除任何东西之前，先问我。”</div><div class="cm-do"><small>所以 Claude：</small>知道要先跟你确认。</div></li><li class="cm-card"><h3>你的项目</h3><div class="cm-say"><small>你写：</small>“这是一个面包店网站。我们的顾客通过 WhatsApp 下单。”</div><div class="cm-do"><small>所以 Claude：</small>以你的生意为出发点来建。</div></li></ul>
+</section>
+
+<section class="cm-read">
+  <h2>试试这个</h2>
+  <div class="pcard"><div class="phead"><h3>CLAUDE.md 示例</h3><button class="copy" type="button">复制</button></div>
+<pre># 我的规则
+- 用简单的中文回答。
+- 这是我面包店的网站。
+- 用我们的绿色和标志。
+- 发布或删除任何东西之前，先问我。</pre></div>
+</section>
+
+<section class="cm-read">
+  <h2>3 步做一个</h2>
+  <ol class="cm-steps"><li><span>在 Claude Code 里打开你的项目文件夹。</span></li><li><span>输入 <code>/init</code>，Claude 会帮你起草这个文件。</span></li><li><span>读一遍，改掉不对的地方，再加上你自己的规则。</span></li></ol>
+  <p class="muted cm-note">在用 Codex？它的版本叫 <code>AGENTS.md</code>。</p>
+</section>
+
+<section class="cm-read">
+  <h2>先知道这些</h2>
+  <ul class="cm-good"><li>保持简短清楚。“发布前先问我”比“要小心”有用。</li><li>删掉旧规则，否则 Claude 可能还会照做。</li><li>它是指引，不是锁。Claude 仍可能漏掉规则，所以重要的工作要检查。</li><li>千万不要在里面放密码或私钥。</li></ul>
+</section>
+
+<nav class="cm-end"><a href="./">← 回到 Vibe Coding</a><a href="mcp.html">什么是 MCP？ →</a></nav>
+</div>
+<script src="../copy.js?v=2"></script>
+</body></html>
