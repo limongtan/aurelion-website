@@ -144,11 +144,11 @@
   <details>
     <summary>Add an advisor: a consultant for the boss</summary>
     <p>Think of it as a small company. The <b>boss</b> is your main chat (Opus): it thinks, decides and talks to you. The <b>workers</b> (Sonnet, Haiku) do the typing. The <b>advisor</b> is an outside consultant, a stronger model such as Fable. Before a big decision, the boss phones the consultant and asks "Am I doing this right?"</p>
-    <p>The consultant reads the whole chat by itself, so nobody has to write a brief. Claude Code calls it on its own, about twice on a big job: once before starting and once before saying it's done. Small questions don't call it.</p>
+    <p>The consultant reads the whole chat by itself, so nobody has to write a brief. Claude Code decides when to call it, often before starting a big job, when the same error keeps coming back, and before saying it's done. It helps less on small questions.</p>
     <p><b>How to use it</b> (type these in the Claude Code chat box):</p>
     <ul>
       <li><code>/advisor fable</code>: turn it on with Fable as the consultant.</li>
-      <li><code>/advisor off</code>: turn it off. It stays off until you turn it on again.</li>
+      <li><code>/advisor off</code>: turn it off.</li>
       <li><code>/advisor</code>: open a menu to pick the model, or choose "No advisor".</li>
     </ul>
     <p><b>Watch the cost.</b> Every call makes the consultant re-read the whole chat, and Fable costs more than Opus. So:</p>
