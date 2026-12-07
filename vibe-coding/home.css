@@ -484,7 +484,11 @@ html[lang="zh"] .hero-sub {
 }
 
 .tools-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tools-grid .rules-card {
+  grid-column: span 2;
 }
 
 .resource-card {
@@ -662,6 +666,7 @@ footer .footer-brand span {
 
   .tools-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: dense;
   }
 }
 
@@ -786,6 +791,10 @@ footer .footer-brand span {
   .tools-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
+  }
+
+  .tools-grid .rules-card {
+    grid-column: auto;
   }
 
   .resource-card {

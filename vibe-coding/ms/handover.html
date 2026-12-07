@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ms" class="sub"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serah tugas ke sesi baharu · Panduan Vibe Coding</title>
+<meta name="description" content="Sembang yang panjang membaca semula segala-galanya pada setiap balasan. Tulis nota serah tugas yang ringkas dan teruskan dalam sesi baharu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="alternate" hreflang="en" href="https://www.aurelion-earth.com/vibe-coding/handover.html">
+<link rel="alternate" hreflang="zh" href="https://www.aurelion-earth.com/vibe-coding/zh/handover.html">
+<link rel="alternate" hreflang="ms" href="https://www.aurelion-earth.com/vibe-coding/ms/handover.html">
+<link rel="stylesheet" href="../style.css?v=9">
+<link rel="stylesheet" href="../guide.css?v=2">
+<style>
+.cm-read{max-width:65ch}
+.cm-read h2{margin-top:0}
+.cm-ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.cm-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px;align-content:start;min-width:0}
+.cm-card h3{margin:0;font-weight:700}
+.cm-say{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;line-height:1.6}
+.cm-say small,.cm-do small{display:block;font:700 .8rem/1.4 var(--body);color:var(--muted);margin-bottom:2px}
+.cm-do{line-height:1.7}
+.cm-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.cm-steps li{display:grid;grid-template-columns:3rem 1fr;gap:12px;align-items:baseline;counter-increment:s}
+.cm-steps li::before{content:counter(s);font:800 2.6rem/1 var(--display);color:var(--accent)}
+.cm-good{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.cm-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);font-weight:700}
+.cm-end a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:700px){.cm-ex{grid-template-columns:1fr}.cm-steps li::before{font-size:2.2rem}}
+.cm-read .lead,.cm-read .muted{text-wrap:pretty}
+.cm-note{margin:16px 0 0}
+</style>
+<script src="../guide.js?v=4" defer></script>
+</head><body class="guide-page" data-guide-group="toolkit" data-guide-page="handover">
+<div class="wrap">
+<header class="gnav">
+  <a class="brand" href="./">Vibe Coding</a>
+  <nav class="tracks" aria-label="Panduan"><a class="t-web" href="systems.html">Bina laman web</a><a class="t-vid" href="videos.html">Buat reels</a><a class="t-fx" href="effects.html">Kesan video</a></nav>
+  <nav class="langs" aria-label="Bahasa"><a href="../handover.html" lang="en" hreflang="en">EN</a><a href="../zh/handover.html" lang="zh" hreflang="zh">中文</a><a href="../ms/handover.html" aria-current="true" lang="ms" hreflang="ms">BM</a></nav>
+  <a class="out" href="../../">← Aurelion Earth</a>
+</header>
+
+<header class="hero cm-read">
+  <p class="eyebrow">Alat</p>
+  <h1>Serah tugas ke sesi baharu</h1>
+  <p class="lead">Setiap kali Claude membalas, ia membaca semula seluruh sembang anda, jadi sembang yang panjang menggunakan lebih banyak pada setiap balasan. <strong>Serah tugas ialah nota ringkas yang membolehkan sesi baharu menyambung dari tempat sesi lama berhenti</strong>, ringan dan fokus.</p>
+  <p class="muted">Bayangkan pertukaran syif jururawat: jururawat seterusnya membaca nota serah tugas yang ringkas, bukan setiap minit syif yang lepas.</p>
+</header>
+
+<section class="cm-read">
+  <h2>Bila perlu bertukar</h2>
+  <ul class="cm-good"><li>Sembang diringkaskan secara automatik untuk memberi ruang. Butiran awal boleh hilang ketika itu.</li><li>Sembang sudah panjang, dengan banyak mesej.</li><li>Satu tugas sudah siap dan yang seterusnya topik baharu.</li><li>Anda sudah bekerja selama berjam-jam.</li></ul>
+</section>
+
+<section>
+  <h2>Contoh</h2>
+  <ul class="cm-ex"><li class="cm-card"><h3>Topik seterusnya</h3><div class="cm-say"><small>Anda cakap:</small>“Halaman menu sudah siap. Seterusnya saya mahu blog.”</div><div class="cm-do"><small>Jadi Claude:</small>Menulis nota ringkas yang boleh anda gunakan untuk memulakan blog dalam sesi baharu.</div></li><li class="cm-card"><h3>Sembang diringkaskan</h3><div class="cm-say"><small>Anda cakap:</small>“Sembang kita baru diringkaskan. Tulis serah tugas dahulu.”</div><div class="cm-do"><small>Jadi Claude:</small>Menyimpan keputusan dan peraturan supaya sesi baharu bermula dengan jelas.</div></li><li class="cm-card"><h3>Hujung hari</h3><div class="cm-say"><small>Anda cakap:</small>“Saya berhenti dahulu hari ini. Tulis serah tugas.”</div><div class="cm-do"><small>Jadi Claude:</small>Mencatat apa yang siap dan langkah seterusnya, supaya esok bermula dengan pantas.</div></li><li class="cm-card"><h3>Berpusing-pusing</h3><div class="cm-say"><small>Anda cakap:</small>“Kita sudah cuba ini tiga kali. Serah tugas dan mula semula.”</div><div class="cm-do"><small>Jadi Claude:</small>Menulis apa yang dicuba dan apa yang gagal, supaya sesi baharu tidak mengulanginya.</div></li></ul>
+</section>
+
+<section class="cm-read">
+  <h2>Salin gesaan serah tugas ini</h2>
+  <div class="pcard"><div class="phead"><h3>Gesaan serah tugas</h3><button class="copy" type="button">Salin</button></div>
+<pre>Sila tulis nota serah tugas ke handover.md, 10 hingga 15 baris:
+- Matlamat: apa yang kita bina
+- Siap: apa yang berfungsi sekarang
+- Langkah seterusnya: perkara paling hampir untuk dibuat
+- Fail: fail mana yang penting
+- Soalan terbuka: apa-apa yang belum diputuskan
+- Peraturan: perkara yang saya minta anda sentiasa atau jangan sekali-kali buat
+Tulis supaya sesi baharu yang hanya membaca nota ini boleh meneruskan.</pre></div>
+</section>
+
+<section class="cm-read">
+  <h2>Mula dalam 3 langkah</h2>
+  <ol class="cm-steps"><li><span>Tampal gesaan di atas. Claude menulis <code>handover.md</code>. Baca dan betulkan apa yang tertinggal.</span></li><li><span>Mula semula: taip <code>/clear</code>, atau buka sesi baharu.</span></li><li><span>Taip “Baca handover.md dan teruskan dari langkah seterusnya.” Kemudian tutup atau arkibkan sembang lama.</span></li></ol>
+</section>
+
+<section class="cm-read">
+  <h2>Perlu tahu</h2>
+  <ul class="cm-good"><li>Sembang lama tidak hilang. <code>/resume</code> membawanya kembali jika perlu.</li><li>Peraturan yang anda mahu dalam setiap sesi patut berada dalam <a href="claude-md.html">CLAUDE.md</a>, bukan dalam nota serah tugas.</li><li>Claude juga meringkaskan sembang panjang sendiri, dan <code>/compact</code> melakukannya sekarang. Nota serah tugas lebih jelas kerana anda boleh membaca dan membetulkannya.</li><li>Sesi baharu hanya tahu apa yang ditulis. Jika tiada dalam nota, katakan sekali lagi.</li></ul>
+</section>
+
+<nav class="cm-end"><a href="./">← Kembali ke vibe coding</a><a href="claude-md.html">Apa itu CLAUDE.md? →</a></nav>
+</div>
+<script src="../copy.js?v=2"></script>
+</body></html>
