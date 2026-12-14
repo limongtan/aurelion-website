@@ -181,9 +181,30 @@ const burger = $('.ex-burger'), menu = $('.ex-menu');
 const setMenu = o => { menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.textContent = t(o ? 'nav.close' : 'nav.menu'); };
 burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
 $$('.ex-menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-const navLinks = $$('.ex-links a');
-const secObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
-navLinks.forEach(a => { const s = $(a.getAttribute('href')); s && secObs.observe(s); });
+/* chapter wayfinding: the section holding the viewport's middle line is current; none inside the hero */
+const navLinks = $$('.ex-links a, .ex-menu > a');
+const CHAPS = ['finder', 'fusion', 'collection', 'smes', 'why', 'pricing'];
+const chapEls = CHAPS.map(id => document.getElementById(id));
+const rail = document.createElement('nav'); rail.className = 'ex-rail off';
+rail.innerHTML = CHAPS.map((id, i) => '<button type="button" data-id="' + id + '"><i></i><span class="n">0' + (i + 1) + '</span><span class="nm"></span></button>').join('');
+document.body.appendChild(rail);
+const renderRail = () => {
+  rail.setAttribute('aria-label', t('rail.label'));
+  $$('button', rail).forEach(b => { const nm = t('nav.' + b.dataset.id); $('.nm', b).textContent = nm; b.setAttribute('aria-label', $('.n', b).textContent + ' · ' + nm); });
+};
+rail.addEventListener('click', e => { const b = e.target.closest('button'); if (b) document.getElementById(b.dataset.id)?.scrollIntoView({behavior: smooth()}); });
+let chapI = -2, chapTick = false;
+const chapUpd = () => {
+  chapTick = false;
+  const mid = innerHeight / 2; let cur = -1;
+  chapEls.forEach((el, i) => { if (!el) return; const r = el.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) cur = i; });
+  if (cur === chapI) return; chapI = cur;
+  navLinks.forEach(l => { const on = cur >= 0 && l.getAttribute('href') === '#' + CHAPS[cur]; l.classList.toggle('on', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+  $$('button', rail).forEach((b, i) => { b.classList.toggle('on', i === cur); if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  rail.classList.toggle('off', cur < 0);
+};
+const chapReq = () => { if (!chapTick) { chapTick = true; requestAnimationFrame(chapUpd); } };
+addEventListener('scroll', chapReq, {passive:true}); addEventListener('resize', chapReq); addEventListener('load', chapReq); chapUpd();
 
 /* ---------- Reveal ---------- */
 const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } }), {threshold:.12});
@@ -274,31 +295,8 @@ if (cmp) {
   }
 }
 
-/* ---------- Zoom reveal ---------- */
-const zoom = $('.ex-zoom');
-if (zoom) {
-  const frame = $('.zm-frame'), copy = $('.zm-copy');
-  media(frame, frame.dataset.src);
-  let ticking = false;
-  const upd = () => {
-    ticking = false;
-    const r = zoom.getBoundingClientRect(), total = r.height - innerHeight;
-    const p = clamp(-r.top / (total * .7), 0, 1), e = 1 - Math.pow(1 - p, 3);
-    const s0 = innerWidth < 800 ? .78 : .5, s = s0 + (1 - s0) * e;
-    frame.style.transform = `scale(${s})`;
-    frame.style.borderRadius = (28 / s) * (1 - e) + 'px';
-    const c = clamp((p - .55) / .3, 0, 1);
-    copy.style.opacity = String(c); copy.style.transform = `translateY(${(1 - c) * 30}px)`;
-    frame.style.setProperty('--shade', String(c));
-  };
-  if (reduce) { frame.style.transform = 'none'; copy.style.opacity = 1; frame.style.setProperty('--shade', '1'); }
-  else { addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, {passive:true}); addEventListener('resize', upd); upd(); }
-  $('.zm-open').addEventListener('click', () => openViewer(FITEMS, FITEMS.findIndex(it => it.href === frame.dataset.src)));
-}
-
 /* ---------- Fusion Lab track ---------- */
-/* signature fusions: on desktop the section pins, scrolling down slides across them, then the page carries on.
-   When the visitor pauses, the row keeps drifting on its own; phones swipe and auto-advance. */
+/* signature fusions: a free horizontal snap rail on every screen (no pinning); arrows, dots, and auto-advance every 3.2 s. */
 const track = $('.fx-track'), pin = $('.fx-pin'), bar = $('.fx-bar i'), fcount = $('.fx-count b'), fxTot = $('.fx-count i');
 const fxList = FUSION.filter(f => f.grp !== 'ind');
 track.innerHTML = fxList.map((f, i) => `
@@ -338,11 +336,9 @@ function fxUpd() {
 }
 const fxGo = i => { const x = fxX(i); if (pinOn) scrollTo({top: pinTop() + x, behavior: reduce ? 'auto' : 'smooth'}); else track.scrollTo({left: x, behavior: reduce ? 'auto' : 'smooth'}); };
 function sizePin() {
-  pinOn = innerWidth > 800 && !reduce;
-  pin.classList.toggle('fx-free', !pinOn);
-  if (!pinOn) { pin.style.height = ''; track.style.transform = ''; travel = 0; fxUpd(); return; }
-  travel = Math.max(0, track.scrollWidth - innerWidth);
-  pin.style.height = (innerHeight + travel) + 'px';
+  /* the signature row never pins: it is always the free horizontal-scroll rail, on every width */
+  pinOn = false; travel = 0;
+  pin.classList.add('fx-free'); pin.style.height = ''; track.style.transform = '';
   fxUpd();
 }
 addEventListener('scroll', () => requestAnimationFrame(fxUpd), {passive: true});
@@ -353,7 +349,7 @@ $('.fx-prev').addEventListener('click', () => fxGo(fxIdx() - 1));
 $('.fx-next').addEventListener('click', () => fxGo(fxIdx() + 1));
 $('.fx-dots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) fxGo(+b.dataset.j); });
 track.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); fxGo(fxIdx() + (e.key === 'ArrowRight' ? 1 : -1)); } });
-/* autoplay: drifts while the row is pinned on screen and the visitor isn't scrolling, hovering a card or reading the viewer */
+/* autoplay: steps on while the row is on screen and the visitor isn't scrolling, hovering a card or reading the viewer */
 let fxLast = 0, fxAcc = 0, fxT = 0, fxSeen = false, fxHover = false, fxStepT = 0;
 ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => { fxLast = performance.now(); }, {passive: true, capture: true}));
 track.addEventListener('pointermove', e => { fxHover = e.pointerType === 'mouse' && !!e.target.closest('.fx, .fx-end'); });
@@ -363,12 +359,7 @@ function fxAuto(now) {
   requestAnimationFrame(fxAuto);
   const dt = Math.min(200, now - (fxT || now)); fxT = now;
   if (reduce || !fxSeen || fxHover || document.hidden || document.body.classList.contains('vw-open') || now - fxLast < 1200) { fxAcc = 0; fxStepT = now; return; }
-  if (pinOn) {
-    const r = pin.getBoundingClientRect();
-    if (r.top > 1 || r.bottom < innerHeight - 1 || -r.top >= travel - 1) return;
-    fxAcc += dt * .06; const s = Math.floor(fxAcc);
-    if (s >= 1) { fxAcc -= s; const sb = document.documentElement.style.scrollBehavior; document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, scrollY + s); document.documentElement.style.scrollBehavior = sb; }
-  } else if (now - fxStepT > 3200) {
+  if (now - fxStepT > 3200) {
     fxStepT = now; if (fxProg() < .995) fxGo(fxIdx() + 1);
   }
 }
@@ -464,44 +455,32 @@ const tick = () => {
 };
 setInterval(tick, 1000);
 
-/* ---------- Personas ---------- */
-const psTabs = $('.ps-tabs'), psChips = $('.ps-chips');
-let psI = 0, psEx = 0, psTimer = null, psFrame = null, psPaused = false, psSeen = false;
-const psList = () => FITEMS.filter(it => it.f.aud === PERSONAS[psI].k);
-const renderPersonas = () => {
-  psTabs.innerHTML = PERSONAS.map((p, i) => `<button type="button" class="ps-tab${i === psI ? ' on' : ''}" data-i="${i}" aria-pressed="${i === psI}"><span class="mono">${esc(L(p.name))}</span><b>${esc(L(p.pain))}</b><p>${esc(L(p.promise))}</p><i></i></button>`).join('');
-  const list = psList();
-  psChips.innerHTML = list.map((it, j) => `<button type="button" class="${j === psEx ? 'on' : ''}" data-j="${j}">${esc(it.name)}</button>`).join('');
-  const src = list[psEx]?.href;
-  if (!psFrame) psFrame = media($('.ps-screen'), src); else psFrame.set(src);
-};
-const psArm = () => { clearTimeout(psTimer); if (!psPaused && !reduce && psSeen) psTimer = setTimeout(() => { psI = (psI + 1) % PERSONAS.length; psEx = 0; renderPersonas(); psArm(); }, 8000); };
-const psPause = () => { psPaused = true; clearTimeout(psTimer); psTabs.classList.add('paused'); };
-psTabs.addEventListener('click', e => { const b = e.target.closest('.ps-tab'); if (b) { psPause(); psI = +b.dataset.i; psEx = 0; renderPersonas(); } });
-psChips.addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (b) { psPause(); psEx = +b.dataset.j; renderPersonas(); } });
-$('.ps-screen').addEventListener('click', () => openViewer(psList(), psEx));
-$('.ps-open').addEventListener('click', () => openViewer(psList(), psEx));
-new IntersectionObserver(([e]) => { psSeen = e.isIntersecting; if (psSeen) psArm(); else clearTimeout(psTimer); }, {threshold:.3}).observe($('.ps'));
-
 /* ---------- Filters ---------- */
 const buttons = $$('.filter[data-category]'), search = $('#design-search'), countEl = $('#gallery-count'), empty = $('.empty-state');
 const match = (card, c) => c === 'all' || card.dataset.category === c || card.dataset.mood === c || card.dataset.style === c;
 buttons.forEach(b => { const n = b.dataset.category === 'all' ? cards.length : cards.filter(c => match(c, b.dataset.category)).length; b.dataset.orig = b.firstChild.textContent.trim(); b.insertAdjacentHTML('beforeend', ` <sup>${n}</sup>`); });
 let category = 'all';
-const visible = () => ITEMS.filter(it => !it.el.hidden);
+const visible = () => ITEMS.filter(it => it.el._m !== false); /* every design that matches, even ones the cap keeps folded */
+const CAP = 12, moreBtn = $('.col-more-btn');
+let expanded = false;
 const filterLabel = b => DICT.en['f.' + b.dataset.category] ? t('f.' + b.dataset.category) : b.dataset.orig;
 function filterDesigns(animate = true) {
   const q = search.value.trim().toLowerCase(); let shown = 0;
+  /* the first CAP cards only while browsing everything with no search; any filter or search shows all matches */
+  const capped = category === 'all' && !q && !expanded;
   for (const card of cards) {
-    const show = match(card, category) && card.dataset.search.includes(q);
+    const m = match(card, category) && card.dataset.search.includes(q);
+    card._m = m; if (m) shown++;
+    const show = m && !(capped && shown > CAP);
     if (card.hidden === show) { card.hidden = !show; if (show && animate) { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = ''; } }
-    if (show) shown++;
   }
   const b = buttons.find(x => x.dataset.category === category);
   const lbl = category === 'all' ? t('col.all') : (b ? filterLabel(b) : category);
   countEl.innerHTML = t('col.count', {n: shown, l: esc(lbl)}) + (q ? ` · “${esc(q)}”` : '');
   empty.hidden = shown > 0;
+  if (moreBtn) { moreBtn.hidden = !(capped && shown > CAP); moreBtn.dataset.n = shown; moreBtn.textContent = t('col.more', {n: shown}); }
 }
+if (moreBtn) moreBtn.addEventListener('click', () => { expanded = true; filterDesigns(false); });
 const setCat = (c, push = true) => {
   category = c;
   buttons.forEach(x => { const on = x.dataset.category === c; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); if (on) x.parentElement.scrollLeft = x.offsetLeft - x.parentElement.clientWidth / 2 + x.offsetWidth / 2; });
@@ -511,25 +490,6 @@ const setCat = (c, push = true) => {
 buttons.forEach(b => b.addEventListener('click', () => setCat(b.dataset.category)));
 search.addEventListener('input', () => filterDesigns(false));
 const goHall = h => { setCat(h); $('#collection').scrollIntoView({behavior:smooth()}); };
-
-/* ---------- Index with hover peek ---------- */
-const ix = $('.ix'), peek = $('.ix-peek');
-const renderIndex = () => {
-  ix.innerHTML = HALLS.map(([h, n, d], i) => `<button class="ix-row" type="button" data-hall="${h}" data-cursor="cur.filter"><span class="mono">${String(i + 1).padStart(2, '0')}</span><b>${esc(L(n))}</b><small>${esc(L(d))}</small><span class="n">${cards.filter(x => match(x, h)).length}</span></button>`).join('');
-};
-ix.addEventListener('click', e => { const r = e.target.closest('.ix-row'); if (r) goHall(r.dataset.hall); });
-if (fine) {
-  ix.addEventListener('pointerover', e => {
-    const row = e.target.closest('.ix-row'); if (!row || row === ix._cur) return; ix._cur = row;
-    const pool = cards.filter(c => match(c, row.dataset.hall)); const c = pool[Math.floor(Math.random() * Math.min(pool.length, 6))]; if (!c) return;
-    peek.replaceChildren(...[...$('.design-preview', c).children].filter(n => !n.classList.contains('preview-link')).map(n => n.cloneNode(true)));
-    peek.classList.add('on');
-  });
-  ix.addEventListener('pointerleave', () => { ix._cur = null; peek.classList.remove('on'); });
-  let px = 0, py = 0, tx = 0, ty = 0;
-  ix.addEventListener('pointermove', e => { tx = e.clientX + 210; ty = e.clientY; if (!px) { px = tx; py = ty; } });
-  (function follow() { px += (tx - px) * .15; py += (ty - py) * .15; peek.style.left = px + 'px'; peek.style.top = py + 'px'; requestAnimationFrame(follow); })();
-}
 
 /* ---------- Custom cursor ---------- */
 const cur = $('.ex-cursor');
@@ -657,6 +617,10 @@ $('.ex-bar button')?.addEventListener('click', () => { document.documentElement.
 const heroEl = $('.ex-hero');
 const mbarUpd = () => document.body.classList.toggle('mbar-on', scrollY > heroEl.offsetHeight * .75 && !document.body.classList.contains('vw-open'));
 addEventListener('scroll', mbarUpd, {passive:true});
+/* the bottom CTA bar would stack under the closing buttons: fade it out while the closing or footer is on screen */
+const endSeen = new Set();
+const endObs = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? endSeen.add(e.target) : endSeen.delete(e.target)); document.body.classList.toggle('mbar-off', endSeen.size > 0); });
+[$('.closing'), $('.ex-foot')].forEach(el => el && endObs.observe(el));
 const exitEl = $('.ex-exit');
 if (exitEl) {
   const openExit = () => { if (exitEl.classList.contains('open') || document.body.classList.contains('vw-open') || store.get('ex-exit') || END <= Date.now()) return; store.set('ex-exit', '1'); $('.exit-box h3').innerHTML = t('exit.h', {d: parts().d}); exitEl.classList.add('open'); exitEl.setAttribute('aria-hidden', 'false'); setTimeout(() => $('.exit-box .ex-btn').focus(), 50); };
@@ -680,7 +644,7 @@ function applyLang(l) {
   buttons.forEach(b => { b.firstChild.textContent = filterLabel(b) + ' '; });
   burger.textContent = t(menu.classList.contains('open') ? 'nav.close' : 'nav.menu');
   setTheme(document.documentElement.dataset.theme || 'dark');
-  renderFusion(); renderWhy(); showSme(curSme, false); renderPricing(); renderPersonas(); renderIndex(); calcUpd(); tick(); filterDesigns(false);
+  renderFusion(); renderWhy(); showSme(curSme, false); renderPricing(); renderRail(); calcUpd(); tick(); filterDesigns(false);
   if (pal.classList.contains('open')) renderPal();
   cmpLang?.();
   requestAnimationFrame(sizePin);
