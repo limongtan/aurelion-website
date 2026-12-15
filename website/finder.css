@@ -126,3 +126,10 @@
 .fd-view.peeking{box-shadow:inset 0 0 0 2px var(--acc)}
 @media(max-width:520px){.fd-back,.fd-reset{height:40px;font-size:13.5px}.fd-goal{gap:12px;padding:12px}.fd-gi{width:38px;height:38px}.fd-goal kbd{display:none}}
 @media(prefers-reduced-motion:reduce){.fd-hint::before{animation:none}.fd-back:hover{transform:none}}
+
+/* phone: every finder target is at least 44px */
+.fd-st{min-height:44px}
+@media(max-width:800px){
+  .fd-back,.fd-reset,.fd-change,.fd-chip,.fd-opt,.fd-copy,.fd-open,.fd-wa,.fd-vibes button,.fd-perso summary{min-height:44px}
+  .fd-full,.fd-match a{display:inline-flex;align-items:center;min-height:44px}
+}

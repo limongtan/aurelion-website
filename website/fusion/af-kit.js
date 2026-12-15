@@ -1,3 +1,5 @@
+/* shared sample bar (Back, Prev, Next) */
+(function(){if(window.__snLoaded||window.__snAdded)return;window.__snAdded=1;var s=document.createElement('script');s.src='/website/sample-nav.js?v=1';(document.head||document.documentElement).appendChild(s);})();
 /* Aurelion sample-site kit: personalises an industry sample from the website finder.
    URL params: n = business name, a = area, l = en|ms|zh, g = enq|book|sell|cred, v = warm|bold|minimal|luxe, embed = 1 (inside the finder frame).
    Load in <head> (no defer) so html attributes are set before first paint:  <script src="/website/fusion/af-kit.js"></script>

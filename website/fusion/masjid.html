@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 46px)}
-body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:hidden;padding-top:36px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:hidden;padding-top:var(--exh,36px)}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -40,7 +40,7 @@ img,svg{display:block}
 @media(max-width:640px){.exh-bar .exh-mid{display:none}}
 
 /* header */
-.hdr{position:sticky;top:36px;z-index:90;height:var(--hdr);transition:background .35s,box-shadow .35s,color .35s;color:var(--ivory)}
+.hdr{position:sticky;top:var(--exh,36px);z-index:90;height:var(--hdr);transition:background .35s,box-shadow .35s,color .35s;color:var(--ivory)}
 .hdr.solid{background:#f6f1e7ee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
 .hdr .wrap{height:100%;display:flex;align-items:center;gap:22px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.01em;flex:none}
@@ -293,7 +293,7 @@ footer a:hover{color:var(--brass2)}
   .nav{display:none}
   .burger{display:inline-flex;align-items:center}
   .lang{margin-left:auto}
-  .mnav{position:fixed;inset:calc(36px + var(--hdr)) 0 auto 0;z-index:89;background:var(--ivory);color:var(--ink);padding:8px 20px 20px;box-shadow:0 20px 40px #0003;flex-direction:column}
+  .mnav{position:fixed;inset:calc(var(--exh,36px) + var(--hdr)) 0 auto 0;z-index:89;background:var(--ivory);color:var(--ink);padding:8px 20px 20px;box-shadow:0 20px 40px #0003;flex-direction:column}
   .mnav.open{display:flex}
   .mnav a{padding:14px 2px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:24px;font-weight:600}
   .hero-copy{grid-column:1/-1}
@@ -336,6 +336,7 @@ footer a:hover{color:var(--brass2)}
   .goal .bar i{transition:none}
 }
 </style>
+<script src="/website/sample-nav.js?v=1" defer></script>
 </head>
 <body>
 <div class="exh-bar"><a href="/website/#fusion">← Aurelion Exhibition</a><span class="exh-mid">EXH F-11 · Islamic Geometry × Contemporary Swiss</span><a class="exh-cta" href="/contact.html">Build one like this →</a></div>

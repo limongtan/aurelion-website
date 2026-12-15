@@ -24,7 +24,7 @@ a{color:inherit}button{font:inherit;color:inherit}
 /* grain */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.18;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
 
-.nav{position:fixed;top:36px;left:0;right:0;z-index:900;display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;border-bottom:2px solid var(--ink);background:rgba(239,230,214,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nav{position:fixed;top:var(--exh,36px);left:0;right:0;z-index:900;display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;border-bottom:2px solid var(--ink);background:rgba(239,230,214,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .logo{display:flex;align-items:center;gap:10px;padding:14px 22px;border-right:2px solid var(--ink);text-decoration:none;font-family:var(--serif);font-size:26px;font-weight:500;font-style:italic;letter-spacing:-.02em}
 .logo svg{width:28px;height:28px}
 .nav-links{display:flex;align-items:stretch;justify-content:flex-end}
@@ -235,6 +235,7 @@ footer{border-top:2px solid var(--ink);background:var(--ink);color:var(--sand);p
  .reveal{opacity:1;transform:none}
 }
 </style>
+<script src="/website/sample-nav.js?v=1" defer></script>
 </head>
 <body>
 <div class="exh-bar"><a href="/website/#fusion">← Aurelion Exhibition</a><span class="exh-mid">EXH F-10 · Biomorphic blobs × Brutalist timetable</span><a class="exh-cta" href="/contact.html">Build one like this →</a></div>
