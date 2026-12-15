@@ -16,6 +16,12 @@ const WA = '601110541499';
 const fmt = n => Math.round(n).toLocaleString('en-MY');
 const WA_SVG = '<svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>';
 
+/* ---------- Small helpers ---------- */
+const ss = {get: k => { try { return sessionStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) {} }, del: k => { try { sessionStorage.removeItem(k); } catch (_) {} }};
+const jump = y => { const h = document.documentElement; h.style.scrollBehavior = 'auto'; scrollTo(0, y); h.style.scrollBehavior = ''; };
+const announce = (el, msg) => { if (!el) return; el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 40); };
+const isMod = e => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button;
+
 /* ---------- i18n ---------- */
 const DICT = window.EX_I18N || {en:{}};
 const LANGS = {en:'en', zh:'zh-Hans', ms:'ms'};
@@ -173,35 +179,81 @@ const setTheme = th => {
 };
 $$('.theme').forEach(b => b.addEventListener('click', () => { const th = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; setTheme(th); store.set('ex-theme', th); }));
 
+/* ---------- Layers: menu, search, viewer and exit offer share one helper ---------- */
+/* opening: everything else in <body> becomes inert, page scroll is locked, focus moves in.
+   closing: the lock is released and focus goes back to the opener (or its fallback). Esc closes the top layer. */
+const Layers = (() => {
+  const stack = [], known = new Set(), root = document.documentElement, HAS_INERT = 'inert' in HTMLElement.prototype;
+  const lock = {y: 0};
+  const shown = el => !el.closest('[inert]') && getComputedStyle(el).visibility !== 'hidden' && !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+  const focusables = el => $$('a[href],button,input,select,textarea,summary,iframe,[tabindex]', el).filter(x => !x.disabled && x.tabIndex >= 0 && shown(x));
+  const sync = () => {
+    const top = stack[stack.length - 1];
+    [...document.body.children].forEach(el => {
+      if (/^(SCRIPT|STYLE|LINK)$/.test(el.tagName)) return;
+      const off = top ? el !== top.el : known.has(el);
+      if (HAS_INERT) el.inert = off;
+      else if (known.has(el)) el.setAttribute('aria-hidden', String(off));
+      else if (off) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden');
+    });
+  };
+  const add = el => { known.add(el); el.setAttribute('aria-hidden', 'true'); sync(); };
+  const open = (el, o = {}) => {
+    if (stack.some(l => l.el === el)) return;
+    if (!stack.length) { lock.y = scrollY; root.style.overflow = 'hidden'; document.body.classList.add('layer-open'); }
+    stack.push({el, opener: o.opener || document.activeElement, fallback: o.fallback, close: o.close});
+    el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); sync();
+    const f = typeof o.focus === 'function' ? o.focus() : o.focus;
+    (f || focusables(el)[0])?.focus({preventScroll: true});
+  };
+  const release = el => {
+    const i = stack.findIndex(l => l.el === el); if (i < 0) return;
+    const [l] = stack.splice(i, 1);
+    el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); sync();
+    if (!stack.length) { root.style.overflow = ''; document.body.classList.remove('layer-open'); if (Math.abs(scrollY - lock.y) > 1) jump(lock.y); }
+    const ok = x => x && x.isConnected && shown(x);
+    [l.opener, l.fallback && l.fallback()].find(ok)?.focus({preventScroll: true});
+  };
+  document.addEventListener('keydown', e => {
+    const top = stack[stack.length - 1]; if (!top) return;
+    if (e.key === 'Escape') { if (e.defaultPrevented || e.isComposing) return; e.preventDefault(); (top.close || (() => release(top.el)))(); }
+    else if (e.key === 'Tab') {
+      const f = focusables(top.el); if (!f.length) { e.preventDefault(); return; }
+      const i = f.indexOf(document.activeElement);
+      /* always step through our own list: some browsers (Safari) skip links on Tab, which would leak focus out of the layer */
+      e.preventDefault(); f[i < 0 ? (e.shiftKey ? f.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  return {add, open, release, sync, count: () => stack.length, isTop: el => stack[stack.length - 1]?.el === el, rescroll: y => { jump(y); lock.y = y; }};
+})();
+
 /* ---------- Nav ---------- */
 const nav = $('.ex-nav');
 const onScroll = () => nav.classList.toggle('scrolled', scrollY > 30);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 const burger = $('.ex-burger'), menu = $('.ex-menu');
-const setMenu = o => { menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.textContent = t(o ? 'nav.close' : 'nav.menu'); };
-burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-$$('.ex-menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-/* chapter wayfinding: the section holding the viewport's middle line is current; none inside the hero */
-const navLinks = $$('.ex-links a, .ex-menu > a');
+Layers.add(menu);
+const setBurger = o => { burger.setAttribute('aria-expanded', o); burger.textContent = t(o ? 'nav.close' : 'nav.menu'); };
+const closeMenu = () => { Layers.release(menu); setBurger(false); };
+const openMenu = () => { Layers.open(menu, {opener: burger, close: closeMenu, focus: $('.menu-x', menu)}); setBurger(true); };
+burger.addEventListener('click', () => menu.classList.contains('open') ? closeMenu() : openMenu());
+$('.menu-x', menu).addEventListener('click', closeMenu);
+$$('.menu-links a, .menu-wa', menu).forEach(a => a.addEventListener('click', closeMenu));
+matchMedia('(min-width:1101px)').addEventListener('change', e => { if (e.matches && menu.classList.contains('open')) closeMenu(); });
+/* wayfinding: the section holding the viewport's middle line is current (none inside the hero).
+   Designs covers the signature row and the collection; Why us covers the SME and comparison sections. */
+const navLinks = $$('.ex-links a, .menu-links a');
 const CHAPS = ['finder', 'fusion', 'collection', 'smes', 'why', 'pricing'];
+const CHAP_LINK = {finder:'#finder', fusion:'#fusion', collection:'#fusion', smes:'#smes', why:'#smes', pricing:'#pricing'};
 const chapEls = CHAPS.map(id => document.getElementById(id));
-const rail = document.createElement('nav'); rail.className = 'ex-rail off';
-rail.innerHTML = CHAPS.map((id, i) => '<button type="button" data-id="' + id + '"><i></i><span class="n">0' + (i + 1) + '</span><span class="nm"></span></button>').join('');
-document.body.appendChild(rail);
-const renderRail = () => {
-  rail.setAttribute('aria-label', t('rail.label'));
-  $$('button', rail).forEach(b => { const nm = t('nav.' + b.dataset.id); $('.nm', b).textContent = nm; b.setAttribute('aria-label', $('.n', b).textContent + ' · ' + nm); });
-};
-rail.addEventListener('click', e => { const b = e.target.closest('button'); if (b) document.getElementById(b.dataset.id)?.scrollIntoView({behavior: smooth()}); });
 let chapI = -2, chapTick = false;
 const chapUpd = () => {
   chapTick = false;
   const mid = innerHeight / 2; let cur = -1;
   chapEls.forEach((el, i) => { if (!el) return; const r = el.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) cur = i; });
   if (cur === chapI) return; chapI = cur;
-  navLinks.forEach(l => { const on = cur >= 0 && l.getAttribute('href') === '#' + CHAPS[cur]; l.classList.toggle('on', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
-  $$('button', rail).forEach((b, i) => { b.classList.toggle('on', i === cur); if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-  rail.classList.toggle('off', cur < 0);
+  const want = cur >= 0 ? CHAP_LINK[CHAPS[cur]] : null;
+  navLinks.forEach(l => { const on = l.getAttribute('href') === want; l.classList.toggle('on', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
 };
 const chapReq = () => { if (!chapTick) { chapTick = true; requestAnimationFrame(chapUpd); } };
 addEventListener('scroll', chapReq, {passive:true}); addEventListener('resize', chapReq); addEventListener('load', chapReq); chapUpd();
@@ -211,19 +263,29 @@ const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersect
 $$('.rv,.how').forEach(el => rvObs.observe(el));
 
 /* ---------- Collection cards ---------- */
+/* every design has one short id: the file name, or the world name for the immersive pages */
+const idOf = h => { const m = /^immersive\.html\?world=(\w+)$/.exec(h); if (m) return m[1]; const n = /([\w-]+)\.html$/.exec(h.split('?')[0]); return n ? n[1] : h; };
 const grid = $('.design-grid');
 const cards = $$('.design-card', grid);
 const ITEMS = cards.map((card, i) => {
-  const a = $('.design-preview', card), mini = $('.mini-design', card);
+  const a = $('.design-preview', card), mini = $('.mini-design', card), href = a.getAttribute('href');
   const no = 'EXH ' + String(i + 1).padStart(3, '0');
   const tag = document.createElement('span'); tag.className = 'exh-no'; tag.textContent = no; card.prepend(tag);
   const sw = mini?.style.getPropertyValue('--paper') || '', acc = mini?.style.getPropertyValue('--accent') || '';
-  return {kind:'card', el:card, href:a.getAttribute('href'), name:$('h3', card).textContent.trim(), type:$('.design-caption p', card)?.textContent.trim() || '',
+  return {kind:'card', el:card, href, id:idOf(href), name:$('h3', card).textContent.trim(), type:$('.design-caption p', card)?.textContent.trim() || '',
           cat:card.dataset.category, no, swatch: sw && acc ? `linear-gradient(135deg,${sw} 50%,${acc} 50%)` : 'linear-gradient(135deg,#2a2a2a,#f7a531)'};
 });
-const FITEMS = FUSION.map(f => ({kind:'fusion', href:'fusion/' + f.slug + '.html', name:f.name, type:`${f.a} × ${f.b}`, cat:'Fusion Lab', no:'EXH ' + f.no, f, swatch:`linear-gradient(135deg,${f.c[0]} 50%,${f.c[2]} 50%)`}));
+const FITEMS = [...FUSION.filter(f => f.grp !== 'ind'), ...FUSION.filter(f => f.grp === 'ind')].map(f => ({kind:'fusion', href:'fusion/' + f.slug + '.html', id:f.slug, name:f.name, type:`${f.a} × ${f.b}`, cat:'Fusion Lab', no:'EXH ' + f.no, f, swatch:`linear-gradient(135deg,${f.c[0]} 50%,${f.c[2]} 50%)`}));
 const ALL = [...FITEMS, ...ITEMS];
+/* collection cards use the Signature pattern: name first, then "type · category"; the whole card is one link, one Tab stop */
+ITEMS.forEach(it => {
+  const cap = $('.design-caption', it.el), box = cap && cap.firstElementChild, p = box && $('p', box), h = box && $('h3', box), lab = $('.category-label', cap), pv = $('.design-preview', it.el);
+  if (!p || !h) return;
+  p.textContent = [it.type, it.cat].filter(Boolean).join(' · '); box.prepend(h); lab?.remove();
+  pv.tabIndex = -1; pv.setAttribute('aria-hidden', 'true'); pv.removeAttribute('aria-label');
+});
 const byHref = h => ALL.find(it => it.href === h);
+const byId = id => ALL.find(it => it.id === id);
 $$('.mini-design>img').forEach(img => img.addEventListener('error', () => { img.hidden = true; img.parentElement.classList.add('image-unavailable'); }));
 
 /* live, scaled iframe */
@@ -231,7 +293,7 @@ const liveFrame = (box, src, w = 1440, eager = false) => {
   const f = document.createElement('iframe');
   f.className = 'live'; f.setAttribute('tabindex', '-1'); f.setAttribute('aria-hidden', 'true'); f.setAttribute('scrolling', 'no'); f.title = '';
   f.style.width = w + 'px';
-  const fit = () => { const s = box.clientWidth / w; if (!s) return; f.style.transform = `scale(${s}) translateY(-36px)`; f.style.height = Math.ceil(box.clientHeight / s + 36) + 'px'; };
+  const fit = () => { const s = box.clientWidth / w; if (!s) return; f.style.transform = `scale(${s})`; f.style.height = Math.ceil(box.clientHeight / s) + 'px'; };
   f.addEventListener('load', () => { if (f.src && !f.src.endsWith('about:blank')) f.classList.add('ready'); });
   box.appendChild(f); new ResizeObserver(fit).observe(box);
   let want = src, started = false;
@@ -265,7 +327,7 @@ if (cmp) {
   cmpLang = () => frames.forEach((f, k) => f && f.set(withL(srcs[k])));
   $$('.cmp-tag', cmp).forEach(b => {
     b.addEventListener('pointerdown', e => e.stopPropagation());
-    b.addEventListener('click', e => { e.stopPropagation(); const list = srcs.map(s => FITEMS.find(it => it.href === s)).filter(Boolean); openViewer(list, +b.dataset.open); });
+    b.addEventListener('click', e => { e.stopPropagation(); const list = srcs.map(s => FITEMS.find(it => it.href === s)).filter(Boolean); openViewer(list, +b.dataset.open, {opener: b}); });
   });
   const range = $('input', cmp);
   const setPos = v => cmp.style.setProperty('--pos', v + '%');
@@ -295,76 +357,110 @@ if (cmp) {
   }
 }
 
-/* ---------- Fusion Lab track ---------- */
-/* signature fusions: a free horizontal snap rail on every screen (no pinning); arrows, dots, and auto-advance every 3.2 s. */
-const track = $('.fx-track'), pin = $('.fx-pin'), bar = $('.fx-bar i'), fcount = $('.fx-count b'), fxTot = $('.fx-count i');
+/* ---------- Signature: one screen, tabs + a snap row. It never moves by itself. ---------- */
+const FXM = {
+  'lorong-noir': ['Lorong 8, After Dark', {en: 'Café', ms: 'Kafe', zh: '咖啡馆'}],
+  'lorong-sunday': ['Lorong 8, Sunday Light', {en: 'Café', ms: 'Kafe', zh: '咖啡馆'}],
+  'harbour-lane': ['Harbour Lane', {en: 'Property', ms: 'Hartanah', zh: '房地产'}],
+  'forge-field': ['Forge & Field', {en: 'Coffee roaster', ms: 'Pemanggang kopi', zh: '咖啡烘焙'}],
+  'masjid': ['Masjid Al-Ihsan', {en: 'Mosque', ms: 'Masjid', zh: '清真寺'}],
+  'northbeam': ['Northbeam', {en: 'Logistics', ms: 'Logistik', zh: '物流'}],
+  'cohort': ['Cohort', {en: 'Learning studio', ms: 'Studio pembelajaran', zh: '学习工作室'}],
+  'facilitators-table': ['The Facilitator’s Table', {en: 'Trainer', ms: 'Jurulatih', zh: '培训师'}],
+  'nova-cut': ['NOVA/CUT', {en: 'Video creator', ms: 'Pencipta video', zh: '视频创作者'}],
+  'low-frequency': ['Low Frequency', {en: 'Podcast', ms: 'Podcast', zh: '播客'}],
+  'sabai': ['Sabai', {en: 'Yoga', ms: 'Yoga', zh: '瑜伽'}],
+  'mira-os': ['MIRA.OS', {en: 'Designer', ms: 'Pereka', zh: '设计师'}],
+  'kai-dev': ['kai@dev', {en: 'Developer', ms: 'Pembangun perisian', zh: '软件开发者'}]
+};
+const row = $('.fx-row'), tabsEl = $('.fx-tabs'), fcount = $('.fx-count b'), fxTot = $('.fx-count i'), fxLive = $('.fx-live');
+const fxPrevs = $$('.fx-prev'), fxNexts = $$('.fx-next');
 const fxList = FUSION.filter(f => f.grp !== 'ind');
-track.innerHTML = fxList.map((f, i) => `
-  <article class="fx" tabindex="0" role="button" data-i="${i}" data-cursor="cur.step" aria-label="${esc(f.name)}" style="--c1:${f.c[0]};--c4:${f.c[3]}">
-    <div class="fx-screen"><div class="fx-inner"><div class="fx-poster snap" style="background-image:url(fusion/thumbs/${f.slug}.webp)">${esc(f.name)}</div></div></div>
-    <div class="fx-cap"><span class="mono">${f.no}</span><h3>${esc(f.name)}</h3><span class="mono formula">${esc(f.a)} × ${esc(f.b)}</span><p></p></div>
-  </article>`).join('') + `<div class="fx-end"><span class="mono" style="color:var(--acc-t)">F-${String(FUSION.length + 1).padStart(2, '0')} · <span data-i18n="fx.reserved">${esc(t('fx.reserved'))}</span></span><h3><span data-i18n-html="fx.endH">${t('fx.endH')}</span><span class="dot"></span></h3><a class="ex-btn solid" data-wa="wa.msg" href="${waLink(t('wa.msg'))}" target="_blank" rel="noopener"><span data-i18n="fx.endBtn">${esc(t('fx.endBtn'))}</span> <span class="arr">→</span></a></div>`;
-const fxEls = $$('.fx', track);
-fxEls.forEach(el => {
-  const f = fxList[+el.dataset.i];
-  if (!lite) liveFrame($('.fx-inner', el), 'fusion/' + f.slug + '.html');
-  const open = () => openViewer(fxList.map(x => FITEMS.find(it => it.f === x)), +el.dataset.i);
-  el.addEventListener('click', open);
-  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+const fxItems = fxList.map(x => FITEMS.find(it => it.f === x));
+const FXN = fxList.length;
+tabsEl.innerHTML = fxList.map((f, i) => `<button type="button" role="tab" class="fx-tab" id="fx-tab-${i}" data-i="${i}" aria-controls="fx-row" aria-selected="false" tabindex="-1"><b></b> <span></span></button>`).join('')
+  + `<button type="button" role="tab" class="fx-tab fx-tab-all" id="fx-tab-${FXN}" data-i="${FXN}" aria-controls="fx-row" aria-selected="false" tabindex="-1"><span data-i18n="fx.all">All designs</span></button>`;
+row.innerHTML = fxList.map((f, i) => `
+  <article class="fx" data-i="${i}" style="--c1:${f.c[0]};--c4:${f.c[3]}">
+    <div class="fx-screen" aria-hidden="true"><img src="fusion/thumbs/${f.slug}.webp" alt="" width="1200" height="750" draggable="false" ${i < 3 ? '' : 'loading="lazy"'}></div>
+    <div class="fx-cap"><div class="fx-who"><h3></h3><p></p></div><a class="fx-open ex-btn" href="fusion/${f.slug}.html" tabindex="-1"><span data-i18n="fx.open">Open this design</span></a></div>
+  </article>`).join('') + `<article class="fx fx-end" data-i="${FXN}"><div class="fx-screen"><div class="fx-allbox"><span class="mono" data-i18n="fx.allKick">Collection</span><strong></strong></div></div><div class="fx-cap"><div class="fx-who"><h3 data-i18n="fx.all">All designs</h3></div><a class="fx-open ex-btn" href="#collection" tabindex="-1"><span></span></a></div></article>`;
+const fxEls = $$('.fx', row);
+fxTot.textContent = String(FXN).padStart(2, '0');
+let fxCur = 0;
+function renderFusion() {
+  const total = ITEMS.length;
+  fxList.forEach((f, i) => {
+    const m = FXM[f.slug], ty = L(m[1]), el = fxEls[i];
+    const tb = tabsEl.children[i]; $('b', tb).textContent = ty; $('span', tb).textContent = m[0];
+    $('h3', el).textContent = f.name; $('p', el).textContent = `${ty} · ${f.a} × ${f.b}`;
+    $('.fx-open', el).setAttribute('aria-label', `${t('fx.open')}: ${f.name}`);
+  });
+  const end = fxEls[FXN];
+  $('.fx-allbox strong', end).textContent = t('fx.seeAll', {n: total}); $('.fx-open span', end).textContent = t('fx.seeAll', {n: total});
+  $$('.fx-skip [data-n]').forEach(e => { e.dataset.n = total; e.textContent = t('fx.skip', {n: total}); });
+  fxUpd(true);
+}
+const fxMax = () => Math.max(0, row.scrollWidth - row.clientWidth);
+const fxX = i => { const el = fxEls[clamp(i, 0, FXN)]; return el ? clamp(el.offsetLeft + el.offsetWidth / 2 - row.clientWidth / 2, 0, fxMax()) : 0; };
+const fxNearest = () => { const x = row.scrollLeft; let best = 0, bd = 1e9; fxEls.forEach((el, k) => { const d = Math.abs(fxX(k) - x); if (d < bd) { bd = d; best = k; } }); return best; };
+function fxUpd(force) {
+  const i = fxNearest(); const changed = i !== fxCur; fxCur = i;
+  fxEls.forEach((el, k) => { const on = k === i; el.classList.toggle('on', on); const a = $('.fx-open', el); if (a) a.tabIndex = on ? 0 : -1; });
+  $$('.fx-tab', tabsEl).forEach((tb, k) => { const on = k === i; tb.setAttribute('aria-selected', on); tb.tabIndex = on ? 0 : -1; tb.classList.toggle('on', on); });
+  row.setAttribute('aria-labelledby', 'fx-tab-' + i);
+  fcount.textContent = String(Math.min(i, FXN - 1) + 1).padStart(2, '0');
+  fxPrevs.forEach(b => b.setAttribute('aria-disabled', i <= 0)); fxNexts.forEach(b => b.setAttribute('aria-disabled', i >= FXN));
+  if (changed || force) { /* the current tab slides into view inside its own row only: the page never moves */
+    const tb = tabsEl.children[i]; if (tb) { const w = tabsEl.clientWidth; tabsEl.scrollTo({left: clamp(tb.offsetLeft + tb.offsetWidth / 2 - w / 2, 0, tabsEl.scrollWidth - w), behavior: force ? 'auto' : smooth()}); }
+  }
+}
+const fxName = i => i >= FXN ? t('fx.all') : fxList[i].name;
+const fxGo = (i, o = {}) => { i = clamp(i, 0, FXN); row.scrollTo({left: fxX(i), behavior: o.instant ? 'auto' : smooth()}); if (o.say) announce(fxLive, i >= FXN ? fxName(i) : t('fx.live', {n: i + 1, total: FXN, name: fxName(i)})); };
+const fxStep = d => { const i = clamp(fxCur + d, 0, FXN); if (i === fxCur) return; fxGo(i, {say: true}); };
+let fxRaf = 0; const fxReq = () => { if (!fxRaf) fxRaf = requestAnimationFrame(() => { fxRaf = 0; fxUpd(); }); };
+row.addEventListener('scroll', fxReq, {passive: true}); addEventListener('resize', () => { fxReq(); }); addEventListener('load', () => fxUpd(true));
+fxPrevs.forEach(b => b.addEventListener('click', () => fxStep(-1))); fxNexts.forEach(b => b.addEventListener('click', () => fxStep(1)));
+tabsEl.addEventListener('click', e => { const b = e.target.closest('.fx-tab'); if (b) fxGo(+b.dataset.i, {say: true}); });
+/* keys: arrows in the tabs and the row; Home and End in the tabs */
+$('.fx-wrap').addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const inTabs = !!e.target.closest('.fx-tabs'), inRow = !!e.target.closest('.fx-stage');
+  if (!inTabs && !inRow) return;
+  let d = 0, abs = null;
+  if (e.key === 'ArrowRight') d = 1; else if (e.key === 'ArrowLeft') d = -1; else if (inTabs && e.key === 'Home') abs = 0; else if (inTabs && e.key === 'End') abs = FXN; else return;
+  e.preventDefault(); const to = abs != null ? abs : clamp(fxCur + d, 0, FXN); if (to === fxCur) return;
+  fxGo(to, {say: true}); if (inTabs) tabsEl.children[to]?.focus({preventScroll: true});
 });
-$('.fx-dots').innerHTML = fxList.map((f, i) => `<button type="button" data-j="${i}" aria-label="${esc(f.name)}"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${esc(f.name)}</button>`).join('');
-if (fxTot) fxTot.textContent = String(fxList.length).padStart(2, '0');
-function renderFusion() { fxEls.forEach(el => { $('.fx-cap p', el).textContent = L(fxList[+el.dataset.i].pitch); }); }
-let pinOn = false, travel = 0;
-const pinTop = () => pin.getBoundingClientRect().top + scrollY;
-const fxMax = () => pinOn ? travel : Math.max(1, track.scrollWidth - track.clientWidth);
-const fxProg = () => pinOn ? clamp(-pin.getBoundingClientRect().top / Math.max(1, travel), 0, 1) : clamp(track.scrollLeft / fxMax(), 0, 1);
-const fxX = i => { const el = fxEls[clamp(i, 0, fxEls.length - 1)]; return el ? Math.min(fxMax(), el.offsetLeft - (parseFloat(getComputedStyle(track).paddingLeft) || 0)) : 0; };
-const fxIdx = () => { const x = fxProg() * fxMax(); let best = 0; fxEls.forEach((el, k) => { if (Math.abs(fxX(k) - x) < Math.abs(fxX(best) - x)) best = k; }); return best; };
-let fxLastI = -1;
-function fxUpd() {
-  const p = fxProg(), i = fxIdx();
-  if (pinOn) track.style.transform = `translate3d(${(-p * travel).toFixed(1)}px,0,0)`;
-  bar.style.transform = `scaleX(${Math.max(.03, p)})`;
-  fcount.textContent = String(i + 1).padStart(2, '0');
-  if (i !== fxLastI) {
-    fxLastI = i;
-    $$('.fx-dots button').forEach((b, k) => b.setAttribute('aria-current', k === i));
-    const on = $('.fx-dots button[aria-current="true"]'); if (on) { const r = on.parentElement; r.scrollLeft = on.offsetLeft - r.clientWidth / 2 + on.offsetWidth / 2; }
+/* open: the caption button is a real link (plain click opens the viewer; modifier or middle click is native) */
+row.addEventListener('click', e => {
+  if (fxDragged) { e.preventDefault(); e.stopPropagation(); return; }
+  const a = e.target.closest('a.fx-open'); const el = e.target.closest('.fx'); if (!el) return;
+  const i = +el.dataset.i;
+  if (a) {
+    if (isMod(e) || i >= FXN) { if (i >= FXN && !isMod(e)) { e.preventDefault(); $('#collection').scrollIntoView({behavior: smooth()}); } return; }
+    e.preventDefault(); openViewer(ALL, i, {opener: a}); return;
   }
-  $('.fx-prev').disabled = p < .002; $('.fx-next').disabled = p > .998;
-}
-const fxGo = i => { const x = fxX(i); if (pinOn) scrollTo({top: pinTop() + x, behavior: reduce ? 'auto' : 'smooth'}); else track.scrollTo({left: x, behavior: reduce ? 'auto' : 'smooth'}); };
-function sizePin() {
-  /* the signature row never pins: it is always the free horizontal-scroll rail, on every width */
-  pinOn = false; travel = 0;
-  pin.classList.add('fx-free'); pin.style.height = ''; track.style.transform = '';
-  fxUpd();
-}
-addEventListener('scroll', () => requestAnimationFrame(fxUpd), {passive: true});
-track.addEventListener('scroll', () => requestAnimationFrame(fxUpd), {passive: true});
-addEventListener('resize', () => { clearTimeout(sizePin._t); sizePin._t = setTimeout(sizePin, 120); });
-addEventListener('load', sizePin);
-$('.fx-prev').addEventListener('click', () => fxGo(fxIdx() - 1));
-$('.fx-next').addEventListener('click', () => fxGo(fxIdx() + 1));
-$('.fx-dots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) fxGo(+b.dataset.j); });
-track.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); fxGo(fxIdx() + (e.key === 'ArrowRight' ? 1 : -1)); } });
-/* autoplay: steps on while the row is on screen and the visitor isn't scrolling, hovering a card or reading the viewer */
-let fxLast = 0, fxAcc = 0, fxT = 0, fxSeen = false, fxHover = false, fxStepT = 0;
-['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => { fxLast = performance.now(); }, {passive: true, capture: true}));
-track.addEventListener('pointermove', e => { fxHover = e.pointerType === 'mouse' && !!e.target.closest('.fx, .fx-end'); });
-track.addEventListener('pointerleave', () => { fxHover = false; });
-new IntersectionObserver(([e]) => { fxSeen = e.isIntersecting; }, {threshold: .3}).observe(track);
-function fxAuto(now) {
-  requestAnimationFrame(fxAuto);
-  const dt = Math.min(200, now - (fxT || now)); fxT = now;
-  if (reduce || !fxSeen || fxHover || document.hidden || document.body.classList.contains('vw-open') || now - fxLast < 1200) { fxAcc = 0; fxStepT = now; return; }
-  if (now - fxStepT > 3200) {
-    fxStepT = now; if (fxProg() < .995) fxGo(fxIdx() + 1);
-  }
-}
-requestAnimationFrame(fxAuto);
-sizePin(); renderFusion();
+  if (e.target.closest('.fx-screen')) { if (i !== fxCur) fxGo(i, {say: true}); else if (i < FXN) openViewer(ALL, i, {opener: $('.fx-open', el)}); else $('#collection').scrollIntoView({behavior: smooth()}); }
+});
+/* mouse drag: 6px threshold, a drag never opens anything, a quick flick moves one design */
+let fxDragged = false;
+row.addEventListener('dragstart', e => e.preventDefault());
+row.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  const x0 = e.clientX, s0 = row.scrollLeft, t0 = performance.now(); let on = false;
+  const mv = ev => { const dx = ev.clientX - x0; if (!on && Math.abs(dx) > 6) { on = true; fxDragged = true; row.classList.add('drag'); } if (on) row.scrollLeft = s0 - dx; };
+  const up = ev => {
+    removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+    if (!on) return;
+    const dx = ev.clientX - x0, dt = performance.now() - t0; let i = fxNearest(); const start = fxNearestAt(s0);
+    if (i === start && (Math.abs(dx) > 80 || (Math.abs(dx) > 40 && dt < 300))) i = clamp(start + (dx < 0 ? 1 : -1), 0, FXN);
+    row.classList.remove('drag'); fxGo(i, {say: true}); setTimeout(() => { fxDragged = false; }, 60);
+  };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+});
+const fxNearestAt = x => { let best = 0, bd = 1e9; fxEls.forEach((el, k) => { const d = Math.abs(fxX(k) - x); if (d < bd) { bd = d; best = k; } }); return best; };
+renderFusion();
 
 /* ---------- FAQ card spotlight ---------- */
 if (fine) $$('.faq-c').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
@@ -427,8 +523,8 @@ const showSme = (k, anim = true) => {
   $$('.sme-ex button', panel).forEach(b => thumbFor($('.sme-thumb', b), b.dataset.href));
   if (anim) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
 };
-chips.addEventListener('click', e => { const c = e.target.closest('.sme-chip'); if (c) showSme(c.dataset.k); });
-panel.addEventListener('click', e => { const b = e.target.closest('[data-href]'); if (!b) return; const list = $$('[data-href]', panel).map(x => byHref(x.dataset.href)).filter(Boolean); openViewer(list, list.findIndex(it => it.href === b.dataset.href)); });
+chips.addEventListener('click', e => { const c = e.target.closest('.sme-chip'); if (c) { showSme(c.dataset.k); rewatch(); } });
+panel.addEventListener('click', e => { const b = e.target.closest('[data-href]'); if (!b) return; const list = $$('[data-href]', panel).map(x => byHref(x.dataset.href)).filter(Boolean); openViewer(list, list.findIndex(it => it.href === b.dataset.href), {opener: b}); });
 
 /* ---------- Pricing ---------- */
 const tiersEl = $('.tiers');
@@ -455,42 +551,66 @@ const tick = () => {
 };
 setInterval(tick, 1000);
 
-/* ---------- Filters ---------- */
-const buttons = $$('.filter[data-category]'), search = $('#design-search'), countEl = $('#gallery-count'), empty = $('.empty-state');
+/* ---------- Filters: the address bar always says what you see ---------- */
+/* choosing a chip pushes ?category=X#collection; "Show all" replaces the entry with ?show=all; Back and Forward re-apply both. */
+const buttons = $$('.filter[data-category]'), countEl = $('#gallery-count'), empty = $('.empty-state');
 const match = (card, c) => c === 'all' || card.dataset.category === c || card.dataset.mood === c || card.dataset.style === c;
 buttons.forEach(b => { const n = b.dataset.category === 'all' ? cards.length : cards.filter(c => match(c, b.dataset.category)).length; b.dataset.orig = b.firstChild.textContent.trim(); b.insertAdjacentHTML('beforeend', ` <sup>${n}</sup>`); });
-let category = 'all';
+let category = 'all', expanded = false;
 const visible = () => ITEMS.filter(it => it.el._m !== false); /* every design that matches, even ones the cap keeps folded */
 const CAP = 12, moreBtn = $('.col-more-btn');
-let expanded = false;
 const filterLabel = b => DICT.en['f.' + b.dataset.category] ? t('f.' + b.dataset.category) : b.dataset.orig;
 function filterDesigns(animate = true) {
-  const q = search.value.trim().toLowerCase(); let shown = 0;
-  /* the first CAP cards only while browsing everything with no search; any filter or search shows all matches */
-  const capped = category === 'all' && !q && !expanded;
+  let shown = 0;
+  /* the first CAP cards only while browsing everything; any filter shows all matches */
+  const capped = category === 'all' && !expanded;
   for (const card of cards) {
-    const m = match(card, category) && card.dataset.search.includes(q);
+    const m = match(card, category);
     card._m = m; if (m) shown++;
     const show = m && !(capped && shown > CAP);
     if (card.hidden === show) { card.hidden = !show; if (show && animate) { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = ''; } }
   }
   const b = buttons.find(x => x.dataset.category === category);
   const lbl = category === 'all' ? t('col.all') : (b ? filterLabel(b) : category);
-  countEl.innerHTML = t('col.count', {n: shown, l: esc(lbl)}) + (q ? ` · “${esc(q)}”` : '');
+  countEl.innerHTML = t('col.count', {n: shown, l: esc(lbl)});
   empty.hidden = shown > 0;
   if (moreBtn) { moreBtn.hidden = !(capped && shown > CAP); moreBtn.dataset.n = shown; moreBtn.textContent = t('col.more', {n: shown}); }
 }
-if (moreBtn) moreBtn.addEventListener('click', () => { expanded = true; filterDesigns(false); });
-const setCat = (c, push = true) => {
-  category = c;
-  buttons.forEach(x => { const on = x.dataset.category === c; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); if (on) x.parentElement.scrollLeft = x.offsetLeft - x.parentElement.clientWidth / 2 + x.offsetWidth / 2; });
-  filterDesigns();
-  if (push) { const u = new URL(location.href); c === 'all' ? u.searchParams.delete('category') : u.searchParams.set('category', c); history.replaceState(null, '', u.pathname + u.search + '#collection'); }
+const canonCat = c => { const b = c && buttons.find(x => x.dataset.category.toLowerCase() === String(c).toLowerCase()); return b ? b.dataset.category : 'all'; };
+const paintCat = () => buttons.forEach(x => { const on = x.dataset.category === category; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); if (on) x.parentElement.scrollLeft = x.offsetLeft - x.parentElement.clientWidth / 2 + x.offsetWidth / 2; });
+/* the address for what is on screen (never carries lang: that lives in saved settings and in copied links only) */
+const stateUrl = (o = {}) => {
+  const q = [];
+  if (category !== 'all') q.push('category=' + encodeURIComponent(category)); else if (expanded) q.push('show=all');
+  if (o.design) q.push('design=' + encodeURIComponent(o.design));
+  return location.pathname + (q.length ? '?' + q.join('&') : '');
 };
-buttons.forEach(b => b.addEventListener('click', () => setCat(b.dataset.category)));
-search.addEventListener('input', () => filterDesigns(false));
-const goHall = h => { setCat(h); $('#collection').scrollIntoView({behavior:smooth()}); };
-
+const hstate = () => (history.state && typeof history.state === 'object') ? history.state : {};
+const saveY = () => { try { history.replaceState({...hstate(), y: Math.round(scrollY)}, '', location.href); } catch (_) {} };
+const pushUrl = (url, extra = {}) => { saveY(); try { history.pushState({...hstate(), ...extra, y: Math.round(scrollY)}, '', url); } catch (_) {} };
+const replaceUrl = (url, drop = []) => { const s = {...hstate(), y: Math.round(scrollY)}; drop.forEach(k => delete s[k]); try { history.replaceState(s, '', url); } catch (_) {} };
+let yT = 0; addEventListener('scroll', () => { clearTimeout(yT); yT = setTimeout(() => { if (!Layers.count()) saveY(); }, 200); }, {passive: true});
+addEventListener('pagehide', () => { if (!Layers.count()) saveY(); });
+buttons.forEach(b => b.addEventListener('click', () => {
+  const c = b.dataset.category; if (c === category) return;
+  category = c; expanded = false; paintCat(); filterDesigns();
+  pushUrl(stateUrl() + '#collection');
+}));
+if (moreBtn) moreBtn.addEventListener('click', () => { expanded = true; filterDesigns(false); replaceUrl(stateUrl() + location.hash); });
+/* copy / share the link of the current filter set */
+const withLang = u => lang === 'en' ? u : u + (u.includes('?') ? '&' : '?') + 'lang=' + lang;
+const toastEl = document.createElement('div'); toastEl.className = 'ex-toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite'); document.body.appendChild(toastEl);
+const flash = (el, msg) => { announce(el, msg); el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2400); };
+const copyText = async (text, host = document.body) => {
+  try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+  const prev = document.activeElement;
+  try { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; host.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); prev?.focus?.({preventScroll: true}); return ok; } catch (_) { return false; }
+};
+const shareLink = async (link, title, el, host) => {
+  if (!fine && navigator.share) { try { await navigator.share({url: link, title}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  flash(el, t((await copyText(link, host)) ? 'link.copied' : 'link.fail'));
+};
+$('.tb-copy').addEventListener('click', () => shareLink(location.origin + withLang(stateUrl()) + '#collection', document.title, toastEl));
 /* ---------- Custom cursor ---------- */
 const cur = $('.ex-cursor');
 if (fine && !reduce) {
@@ -509,126 +629,229 @@ $$('.ex-viewset button').forEach(b => b.addEventListener('click', () => {
   grid.classList.toggle('compact', b.dataset.view === 'compact'); store.set('ex-view', b.dataset.view);
 }));
 if (store.get('ex-view') === 'compact') $('.ex-viewset [data-view="compact"]').click();
-$('.ex-surprise').addEventListener('click', () => { const v = visible(); if (v.length) openViewer(v, Math.floor(Math.random() * v.length)); });
+$('.ex-surprise').addEventListener('click', e => { const v = visible(); if (v.length) openViewer(v, Math.floor(Math.random() * v.length), {opener: e.currentTarget}); });
 grid.addEventListener('click', e => {
-  const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  const a = e.target.closest('a'); if (!a || isMod(e)) return;
   const card = a.closest('.design-card'); if (!card) return;
-  e.preventDefault(); const v = visible(); openViewer(v, v.findIndex(it => it.el === card));
+  e.preventDefault(); const v = visible(); openViewer(v, v.findIndex(it => it.el === card), {opener: a});
 });
 
 /* ---------- Viewer ---------- */
-const vw = $('.ex-viewer'), vFrame = $('.vw-frame'), vIfr = $('.vw-frame iframe'), vStage = $('.vw-stage');
-let vList = [], vI = 0, lastFocus = null;
-function openViewer(list, i) {
-  if (!list.length || i < 0) return;
-  vList = list; lastFocus = document.activeElement;
-  vw.classList.add('open'); vw.setAttribute('aria-hidden', 'false'); document.documentElement.style.overflow = 'hidden'; document.body.classList.add('vw-open'); document.body.classList.remove('mbar-on');
+/* open = ONE pushState to ?design=<id>; Next / Previous replace it. Back, Esc, the close button and a click outside all end on the entry before it.
+   Samples load with location.replace so the sample itself never adds Back steps. */
+const vw = $('.ex-viewer'), vFrame = $('.vw-frame'), vStage = $('.vw-stage'), vLive = $('.vw-live'), vToast = $('.vw-toast');
+Layers.add(vw);
+let vList = [], vI = 0, vIfr = null, closeT = 0, pendingNav = null;
+const vOpen = () => vw.classList.contains('open');
+const absUrl = h => new URL(h, document.baseURI).href;
+const vUrl = it => stateUrl({design: it.id}) + location.hash;
+const listFor = it => (it.kind === 'card' && category !== 'all' && visible().includes(it)) ? visible() : ALL;
+const focusFor = it => !it ? null : it.kind === 'card' ? ($('h3 a', it.el) || $('.design-preview', it.el)) : fxItems.includes(it) ? $('.fx-open', fxEls[fxItems.indexOf(it)]) : null;
+const listLabel = () => vList === ALL ? 'All' : (vList.every(x => x.kind === 'card') ? (category === 'all' ? 'Collection' : category) : 'Samples');
+function openViewer(list, i, o = {}) {
+  if (!list.length || i < 0 || i >= list.length) return;
+  if (vOpen()) { vList = list; showV(i); return; }
+  vList = list;
+  if (!o.fromUrl) pushUrl(vUrl(list[i]), {vw: 1});
   if (cur?.isConnected) cur.classList.remove('on');
-  showV(i); setTimeout(() => $('.vw-close').focus(), 50);
+  vFrame.textContent = ''; vIfr = null; vStage.classList.add('busy'); vFrame.classList.add('loading');
+  Layers.open(vw, {opener: o.opener, close: requestCloseViewer, fallback: () => focusFor(vList[vI]), focus: $('.vw-close', vw)});
+  showV(i, {noHistory: true});
 }
-function showV(i) {
-  vI = (i + vList.length) % vList.length; const it = vList[vI];
+function showV(i, o = {}) {
+  if (i < 0 || i >= vList.length) return;
+  vI = i; const it = vList[vI];
+  $$('.vw-prev').forEach(b => b.setAttribute('aria-disabled', vI <= 0)); $$('.vw-next').forEach(b => b.setAttribute('aria-disabled', vI >= vList.length - 1));
   $('.vw-meta .mono').textContent = `${it.no} · ${it.cat}${it.type ? ' · ' + it.type : ''}`;
   $('.vw-meta b').textContent = it.name;
-  $('.vw-open').href = it.href; $('.vw-count').textContent = `${vI + 1} / ${vList.length}`;
+  const of = t('vw.of', {n: vI + 1, total: vList.length});
+  $('.vw-count').textContent = of; $('.vw-count2').textContent = of;
+  $$('.vw-go').forEach(a => { a.href = absUrl(it.href); });
   vStage.classList.add('busy'); vFrame.classList.add('loading');
-  vIfr.src = it.href;
-  history.replaceState(null, '', location.pathname + location.search + '#view=' + encodeURIComponent(it.href));
+  loadFrame(absUrl(it.href));
+  if (!o.noHistory) replaceUrl(vUrl(it));
+  announce(vLive, t('vw.live', {name: it.name, n: vI + 1, total: vList.length}));
 }
-vIfr.addEventListener('load', () => {
+function loadFrame(u) {
+  if (!vIfr || !vIfr.isConnected) {
+    vIfr = document.createElement('iframe'); vIfr.title = t('vw.frame');
+    vIfr.addEventListener('load', onFrameLoad); vFrame.appendChild(vIfr); vIfr.src = u; return;
+  }
+  try { vIfr.contentWindow.location.replace(u); } catch (_) { vIfr.src = u; }
+}
+function onFrameLoad() {
   vStage.classList.remove('busy'); vFrame.classList.remove('loading');
-  let doc; try { doc = vIfr.contentDocument; } catch (_) { return; }
-  if (!doc || !vw.classList.contains('open')) return;
+  let doc, win; try { win = vIfr.contentWindow; doc = vIfr.contentDocument; } catch (_) { return; }
+  if (!doc || !vOpen()) return;
   const isShowcase = u => u.origin === location.origin && /^\/website\/?(index\.html)?$/.test(u.pathname);
-  if (isShowcase(new URL(doc.location.href))) { closeViewer(); return; }
+  if (isShowcase(new URL(doc.location.href))) { requestCloseViewer(); return; }
+  /* a sample that pushes history (the immersive worlds) must not add Back steps inside the viewer */
+  try { win.history.pushState = function (s, ti, u) { return win.history.replaceState(s, ti, u); }; } catch (_) {}
   doc.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
-    const u = new URL(a.getAttribute('href'), doc.baseURI);
-    if (isShowcase(u)) { e.preventDefault(); closeViewer(); if (u.search) location.href = u.pathname + u.search + u.hash; else if (u.hash) document.querySelector(u.hash)?.scrollIntoView({behavior: 'smooth'}); }
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented) return;
+    const raw = a.getAttribute('href'), u = new URL(raw, doc.baseURI), here = doc.location;
+    if (u.origin === here.origin && u.pathname === here.pathname && u.search === here.search && u.hash !== undefined && raw.includes('#')) {
+      /* same-page anchor: scroll, do not add a history entry */
+      e.preventDefault(); const id = decodeURIComponent(u.hash.slice(1)); const tgt = id ? doc.getElementById(id) || doc.getElementsByName(id)[0] : null;
+      if (tgt) tgt.scrollIntoView({behavior: smooth()}); else if (!id) win.scrollTo({top: 0, behavior: smooth()});
+    } else if (isShowcase(u)) { e.preventDefault(); if (u.search) location.href = u.pathname + u.search + u.hash; else { requestCloseViewer(); if (u.hash) setTimeout(() => document.querySelector(u.hash)?.scrollIntoView({behavior: smooth()}), 120); } }
     else if (u.origin === location.origin && /^\/contact(\.html)?$/.test(u.pathname)) { e.preventDefault(); window.open(waLink(t('vw.like', {n: vList[vI]?.name || ''})), '_blank', 'noopener'); }
   }, true);
-});
-function closeViewer() {
-  vw.classList.remove('open'); vw.setAttribute('aria-hidden', 'true'); document.documentElement.style.overflow = ''; document.body.classList.remove('vw-open');
-  setTimeout(() => { if (!vw.classList.contains('open')) vIfr.src = 'about:blank'; }, 400);
-  history.replaceState(null, '', location.pathname + location.search);
-  lastFocus?.focus?.({preventScroll:true});
+  doc.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing) return;
+    if (doc.querySelector('dialog[open], .region-nav.is-open, .site-nav nav.open')) return; /* the sample is closing its own menu or dialog */
+    requestCloseViewer();
+  });
 }
-$('.vw-close').addEventListener('click', closeViewer);
-$('.vw-prev').addEventListener('click', () => showV(vI - 1));
-$('.vw-next').addEventListener('click', () => showV(vI + 1));
+const replaceClosed = () => replaceUrl(stateUrl() + location.hash, ['vw']);
+function closeViewerUI() {
+  if (!vOpen()) return;
+  clearTimeout(closeT);
+  const f = vIfr; vIfr = null; Layers.release(vw);
+  const last = vList[vI], fi = fxItems.indexOf(last);
+  if (fi >= 0) { /* centre the design last shown and put focus on its button (re-applied once the page has settled: the browser drops focus while the scroll position is restored) */
+    const back = () => { fxGo(fi, {instant: true}); fxUpd(); $('.fx-open', fxEls[fi])?.focus({preventScroll: true}); };
+    back(); setTimeout(() => { if (!vOpen() && !Layers.count() && document.activeElement !== $('.fx-open', fxEls[fi])) back(); }, 120);
+  }
+  setTimeout(() => { f?.remove(); }, 380);
+}
+function requestCloseViewer() {
+  if (!vOpen()) return;
+  if (hstate().vw) { history.back(); clearTimeout(closeT); closeT = setTimeout(() => { if (vOpen()) { replaceClosed(); closeViewerUI(); } }, 800); }
+  else { replaceClosed(); closeViewerUI(); }
+}
+/* "Open full site": same tab, with a way back (ex-return) and the list the visitor was browsing (ex-list) */
+function leaveToSample(href) {
+  const it = vList[vI];
+  const y = Math.round(scrollY);
+  ss.set('ex-return', JSON.stringify({url: stateUrl(), y, id: it.id}));
+  ss.set('ex-list', JSON.stringify({ids: vList.map(x => x.id), label: listLabel()}));
+  if (hstate().vw) {
+    /* step back onto the closed entry first, so Back from the sample lands on the showcase with no extra press */
+    pendingNav = href; history.back();
+    setTimeout(() => { if (pendingNav) { const h = pendingNav; pendingNav = null; location.href = h; } }, 900);
+  } else { replaceClosed(); location.href = href; }
+}
+$$('.vw-go').forEach(a => a.addEventListener('click', e => { if (isMod(e)) return; e.preventDefault(); leaveToSample(a.href); }));
+$('.vw-close').addEventListener('click', requestCloseViewer);
+$$('.vw-prev').forEach(b => b.addEventListener('click', () => showV(vI - 1)));
+$$('.vw-next').forEach(b => b.addEventListener('click', () => showV(vI + 1)));
+$('.vw-copy').addEventListener('click', () => { const it = vList[vI]; if (it) shareLink(location.origin + withLang(stateUrl({design: it.id})), it.name, vToast, vw); });
 $$('.vw-dev button').forEach(b => b.addEventListener('click', () => {
   $$('.vw-dev button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
   vFrame.className = 'vw-frame ' + (b.dataset.dev === 'desktop' ? '' : b.dataset.dev);
 }));
-let sx = null; vStage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive:true});
+let sx = null; const vFoot = $('.vw-foot');
+vFoot.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive: true});
+vFoot.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) showV(vI + (dx < 0 ? 1 : -1)); });
 /* click the dark area around the site to close */
-vStage.addEventListener('click', e => { if (e.target === vStage || e.target.classList.contains('vw-hint')) closeViewer(); });
-vw.addEventListener('click', e => { if (e.target === vw) closeViewer(); });
-vStage.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 70) showV(vI + (dx < 0 ? 1 : -1)); sx = null; });
+vStage.addEventListener('click', e => { if (e.target === vStage || e.target.classList.contains('vw-hint')) requestCloseViewer(); });
+vw.addEventListener('click', e => { if (e.target === vw) requestCloseViewer(); });
 
-/* ---------- Command palette ---------- */
-const pal = $('.ex-pal'), pIn = $('.pal-box input'), pList = $('.pal-list');
-let pRes = [], pSel = 0;
-const renderPal = () => {
-  const q = pIn.value.trim().toLowerCase();
-  pRes = (q ? ALL.filter(it => (it.name + ' ' + it.type + ' ' + it.cat + ' ' + (it.el?.dataset.search || '') + ' ' + (it.f ? Object.values(it.f.pitch).join(' ') : '')).toLowerCase().includes(q)) : ALL).slice(0, 40);
-  pSel = Math.min(pSel, Math.max(0, pRes.length - 1));
-  pList.innerHTML = pRes.length ? pRes.map((it, i) => `<button class="pal-item${i === pSel ? ' on' : ''}" data-i="${i}" role="option" aria-selected="${i === pSel}"><i style="--pc:${it.swatch}"></i><span><b>${esc(it.name)}</b><small>${esc(it.cat)}${it.type ? ' · ' + esc(it.type) : ''}</small></span><span class="mono">${esc(it.no)}</span></button>`).join('')
-    : `<p style="padding:24px;color:var(--mut);margin:0">${esc(t('pal.none'))} <a href="${waLink(t('wa.msg'))}" target="_blank" rel="noopener" style="color:var(--acc)">WhatsApp →</a></p>`;
-  $('.pal-item.on', pList)?.scrollIntoView({block:'nearest'});
+/* ---------- Search: one dialog for every design, the page sections and actions ---------- */
+const pal = $('.ex-pal'), pIn = $('#pal-in'), pList = $('#pal-list'), pCount = $('.pal-count'), pEmpty = $('.pal-empty');
+Layers.add(pal);
+let pRes = [], pSel = 0, palOpener = null;
+const SECT = [
+  {k:'finder', id:'finder', lab:'nav.finder', kw:'find my site finder quiz match recommend start cari laman saya pencari padan 找我的网站 找网站 网站找寻器 推荐 开始'},
+  {k:'designs', id:'fusion', lab:'nav.designs', kw:'designs samples signature live samples reka bentuk sampel istimewa 设计 样本 样本网站 招牌 作品'},
+  {k:'collection', id:'collection', lab:'nav.collection', kw:'collection gallery all designs browse filter koleksi galeri semua reka bentuk 全部作品 作品集 全部设计 浏览 筛选'},
+  {k:'why', id:'smes', lab:'nav.why', kw:'why us for smes sme builder freelancer compare faq calculator kenapa kami untuk pks bandingkan 为什么选我们 为什么 中小企业 对比 常见问题 计算器'},
+  {k:'prices', id:'pricing', lab:'nav.prices', kw:'price prices pricing cost package packages how much rm fee harga kos pakej berapa bayaran 价格 价钱 套餐 配套 费用 多少钱 报价'},
+  {k:'wa', wa: true, lab:'nav.cta', kw:'whatsapp contact chat message quote talk hubungi hubungan mesej sebut harga bual 联系 联络 微信 报价 咨询 聊天'},
+];
+const PAL_IC = {finder:'<path d="M5 5h14v14H5z"/><path d="M9 12l2 2 4-4"/>', designs:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/>', collection:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>', why:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>', prices:'<path d="M4 12V4h8l8 8-8 8z"/><circle cx="8.5" cy="8.5" r="1.2"/>', wa:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-5 4v-4.2A1.5 1.5 0 0 1 4 14.5z"/>'};
+const hay = it => it._hay || (it._hay = (it.name + ' ' + it.type + ' ' + it.cat + ' ' + it.id + ' ' + (it.el?.dataset.search || '') + ' ' + (it.f ? Object.values(it.f.pitch).join(' ') : '')).toLowerCase());
+const palSearch = q => {
+  const toks = q.toLowerCase().split(/\s+/).filter(Boolean), hit = h => toks.every(x => h.includes(x));
+  const secs = SECT.map(s => ({...s, sect: true, label: t(s.lab)})).filter(s => !toks.length || hit((s.label + ' ' + s.kw).toLowerCase()));
+  return [...secs, ...(toks.length ? ALL.filter(it => hit(hay(it))) : ALL)].slice(0, 48);
 };
-const openPal = () => { pal.classList.add('open'); pal.setAttribute('aria-hidden', 'false'); pIn.value = ''; pSel = 0; renderPal(); setTimeout(() => pIn.focus(), 30); };
-const closePal = () => { pal.classList.remove('open'); pal.setAttribute('aria-hidden', 'true'); };
-const pickPal = i => { if (!pRes[i]) return; closePal(); openViewer(pRes, i); };
-$$('[data-open-pal]').forEach(b => b.addEventListener('click', openPal));
+const setSel = i => {
+  pSel = clamp(i, 0, Math.max(0, pRes.length - 1));
+  $$('.pal-item', pList).forEach((el, k) => { el.classList.toggle('on', k === pSel); el.setAttribute('aria-selected', k === pSel); });
+  pIn.setAttribute('aria-activedescendant', pRes.length ? 'pal-o-' + pSel : '');
+  $('#pal-o-' + pSel, pList)?.scrollIntoView({block: 'nearest'});
+};
+const renderPal = () => {
+  pRes = palSearch(pIn.value.trim());
+  pSel = Math.min(pSel, Math.max(0, pRes.length - 1));
+  pList.innerHTML = pRes.map((r, i) => r.sect
+    ? `<div class="pal-item pal-sect" id="pal-o-${i}" role="option" aria-selected="${i === pSel}" data-i="${i}"><i class="pal-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PAL_IC[r.k]}</svg></i><span><b>${esc(r.label)}</b><small>${esc(t(r.wa ? 'pal.action' : 'pal.section'))}</small></span></div>`
+    : `<div class="pal-item" id="pal-o-${i}" role="option" aria-selected="${i === pSel}" data-i="${i}"><i style="--pc:${r.swatch}"></i><span><b>${esc(r.name)}</b><small>${esc(r.cat)}${r.type ? ' · ' + esc(r.type) : ''}</small></span><span class="mono">${esc(r.no)}</span></div>`).join('');
+  $$('.pal-item', pList).forEach((el, k) => el.classList.toggle('on', k === pSel));
+  pEmpty.hidden = pRes.length > 0; pList.hidden = !pRes.length;
+  pEmpty.innerHTML = `${esc(t('pal.none'))} <a href="${waLink(t('wa.msg'))}" target="_blank" rel="noopener">WhatsApp →</a>`;
+  pIn.setAttribute('aria-activedescendant', pRes.length ? 'pal-o-' + pSel : '');
+  announce(pCount, pRes.length ? t('pal.count', {n: pRes.length}) : t('pal.none'));
+  $('#pal-o-' + pSel, pList)?.scrollIntoView({block: 'nearest'});
+};
+const closePal = () => { Layers.release(pal); pIn.setAttribute('aria-expanded', 'false'); };
+const openPal = opener => {
+  if (pal.classList.contains('open')) return;
+  if (menu.classList.contains('open')) { closeMenu(); opener = burger; }
+  palOpener = opener || document.activeElement; pIn.value = ''; pSel = 0;
+  Layers.open(pal, {opener: palOpener, close: closePal, focus: pIn}); pIn.setAttribute('aria-expanded', 'true'); renderPal();
+};
+const pickPal = i => {
+  const r = pRes[i]; if (!r) return;
+  closePal();
+  if (r.sect) { if (r.wa) window.open(waLink(t('wa.msg')), '_blank', 'noopener'); else location.hash = '#' + r.id; }
+  else { openViewer(ALL, ALL.indexOf(r), {opener: palOpener}); }
+};
+$$('[data-open-pal]').forEach(b => b.addEventListener('click', e => openPal(e.currentTarget)));
 pIn.addEventListener('input', () => { pSel = 0; renderPal(); });
+pIn.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); setSel(pSel + 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); setSel(pSel - 1); }
+  else if (e.key === 'Home' && pRes.length) { e.preventDefault(); setSel(0); }
+  else if (e.key === 'End' && pRes.length) { e.preventDefault(); setSel(pRes.length - 1); }
+  else if (e.key === 'Enter') { e.preventDefault(); pickPal(pSel); }
+});
 pList.addEventListener('click', e => { const b = e.target.closest('.pal-item'); if (b) pickPal(+b.dataset.i); });
+$('.pal-x').addEventListener('click', closePal);
 pal.addEventListener('click', e => { if (e.target === pal) closePal(); });
 
 document.addEventListener('keydown', e => {
   const ae = document.activeElement;
   const typing = /INPUT|TEXTAREA|SELECT/.test(ae?.tagName) && ae.type !== 'range';
-  if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !vw.classList.contains('open'))) { e.preventDefault(); pal.classList.contains('open') ? closePal() : openPal(); return; }
-  if (pal.classList.contains('open')) {
-    if (e.key === 'Escape') closePal();
-    else if (e.key === 'ArrowDown') { e.preventDefault(); pSel = Math.min(pRes.length - 1, pSel + 1); renderPal(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); pSel = Math.max(0, pSel - 1); renderPal(); }
-    else if (e.key === 'Enter') { e.preventDefault(); pickPal(pSel); }
-    return;
+  if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey)) {
+    if (pal.classList.contains('open')) { e.preventDefault(); if (e.key !== '/') closePal(); return; }
+    if (Layers.count()) return;
+    e.preventDefault(); openPal(ae); return;
   }
-  if (vw.classList.contains('open')) {
-    if (e.key === 'Escape') closeViewer();
-    else if (e.key === 'ArrowRight') showV(vI + 1);
-    else if (e.key === 'ArrowLeft') showV(vI - 1);
-    else if (e.key === 'Tab') { const f = $$('button,a[href]', vw).filter(x => x.offsetParent); const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+  if (vOpen() && Layers.isTop(vw) && !e.defaultPrevented && !e.altKey && !e.ctrlKey && !e.metaKey) {
+    if (e.key === 'ArrowRight') showV(vI + 1); else if (e.key === 'ArrowLeft') showV(vI - 1);
   }
 });
 
-/* ---------- WhatsApp bubble ---------- */
-const bub = $('.wa-bub');
-if (!store.get('ex-wa-bub')) setTimeout(() => { if (!document.body.classList.contains('vw-open')) { bub.classList.add('on'); setTimeout(() => bub.classList.remove('on'), 9000); } }, 9000);
-$('button', bub).addEventListener('click', () => { bub.classList.remove('on'); store.set('ex-wa-bub', '1'); });
-
-/* ---------- Urgency: offer bar, mobile CTA bar, exit intent ---------- */
-const ss = {get: k => { try { return sessionStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) {} }};
+/* ---------- Urgency: offer bar, phone bottom bar, exit intent ---------- */
 if (END > Date.now() && !ss.get('ex-bar-x')) document.documentElement.classList.add('has-bar');
-$('.ex-bar button')?.addEventListener('click', () => { document.documentElement.classList.remove('has-bar'); ss.set('ex-bar-x', '1'); requestAnimationFrame(sizePin); });
-const heroEl = $('.ex-hero');
-const mbarUpd = () => document.body.classList.toggle('mbar-on', scrollY > heroEl.offsetHeight * .75 && !document.body.classList.contains('vw-open'));
-addEventListener('scroll', mbarUpd, {passive:true});
-/* the bottom CTA bar would stack under the closing buttons: fade it out while the closing or footer is on screen */
-const endSeen = new Set();
-const endObs = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? endSeen.add(e.target) : endSeen.delete(e.target)); document.body.classList.toggle('mbar-off', endSeen.size > 0); });
-[$('.closing'), $('.ex-foot')].forEach(el => el && endObs.observe(el));
+$('.ex-bar button')?.addEventListener('click', () => { document.documentElement.classList.remove('has-bar'); ss.set('ex-bar-x', '1'); $('.ex-logo')?.focus({preventScroll: true}); });
+/* WhatsApp must always be reachable: the floating button (desktop) and the bottom bar (phone) step aside only while a big WhatsApp button or link is really on screen */
+const fab = $('.wa-fab'), waSeen = new Set();
+const waApply = () => { document.body.classList.toggle('wa-big', waSeen.size > 0); document.body.classList.toggle('fab-off', waSeen.size > 0 && document.activeElement !== fab); };
+/* a button counts as on screen only when it is clear of the fixed header (and the promo bar): the top margin follows the header's real height */
+let waObs = null;
+const waMake = () => {
+  waObs?.disconnect(); waSeen.clear();
+  const top = Math.round($('.ex-nav').getBoundingClientRect().bottom) + 4;
+  waObs = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? waSeen.add(x.target) : waSeen.delete(x.target)); waApply(); }, {rootMargin: '-' + top + 'px 0px -6px 0px'});
+  waWatched.forEach(el => waObs.observe(el));
+};
+let waWatched = [];
+const rewatch = () => { waWatched = $$('main .ex-btn.wa, .ex-foot a[data-wa]'); waMake(); waApply(); };
+let waRz = 0; addEventListener('resize', () => { clearTimeout(waRz); waRz = setTimeout(waMake, 150); });
+$('.ex-bar button')?.addEventListener('click', () => setTimeout(waMake, 400));
+fab?.addEventListener('blur', waApply); fab?.addEventListener('focus', waApply);
 const exitEl = $('.ex-exit');
 if (exitEl) {
-  const openExit = () => { if (exitEl.classList.contains('open') || document.body.classList.contains('vw-open') || store.get('ex-exit') || END <= Date.now()) return; store.set('ex-exit', '1'); $('.exit-box h3').innerHTML = t('exit.h', {d: parts().d}); exitEl.classList.add('open'); exitEl.setAttribute('aria-hidden', 'false'); setTimeout(() => $('.exit-box .ex-btn').focus(), 50); };
-  const closeExit = () => { exitEl.classList.remove('open'); exitEl.setAttribute('aria-hidden', 'true'); };
+  Layers.add(exitEl);
+  const closeExit = () => Layers.release(exitEl);
+  const openExit = () => { if (exitEl.classList.contains('open') || Layers.count() || store.get('ex-exit') || END <= Date.now()) return; store.set('ex-exit', '1'); $('.exit-box h3').innerHTML = t('exit.h', {d: parts().d}); Layers.open(exitEl, {opener: document.activeElement, close: closeExit, focus: $('.exit-box .ex-btn')}); };
   const armedAt = Date.now() + 12000;
   if (fine) document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 4 && Date.now() > armedAt) openExit(); });
   exitEl.addEventListener('click', e => { if (e.target === exitEl || e.target.closest('.x,.no,[href="#pricing"]')) closeExit(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && exitEl.classList.contains('open')) closeExit(); });
 }
 
 /* ---------- Apply language ---------- */
@@ -637,30 +860,93 @@ function applyLang(l) {
   document.documentElement.lang = LANGS[lang];
   $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n, {n: el.dataset.n}); });
   $$('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml, {n: el.dataset.n}); });
-  $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh, {n: el.dataset.n}); });
+  $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh, {n: el.dataset.n || ALL.length}); });
   $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   $$('[data-wa]').forEach(a => { a.href = waLink(t(a.dataset.wa)); a.target = '_blank'; a.rel = 'noopener'; });
   $$('.lang button').forEach(b => { const on = b.dataset.lang === lang; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   buttons.forEach(b => { b.firstChild.textContent = filterLabel(b) + ' '; });
-  burger.textContent = t(menu.classList.contains('open') ? 'nav.close' : 'nav.menu');
+  setBurger(menu.classList.contains('open'));
   setTheme(document.documentElement.dataset.theme || 'dark');
-  renderFusion(); renderWhy(); showSme(curSme, false); renderPricing(); renderRail(); calcUpd(); tick(); filterDesigns(false);
+  renderFusion(); renderWhy(); showSme(curSme, false); renderPricing(); calcUpd(); tick(); filterDesigns(false);
   if (pal.classList.contains('open')) renderPal();
+  if (vOpen()) showV(vI, {noHistory: true});
   cmpLang?.();
-  requestAnimationFrame(sizePin);
+  rewatch();
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
 
-/* ---------- Boot ---------- */
-applyLang(lang);
-const requested = url.searchParams.get('category');
-const reqBtn = requested && buttons.find(b => b.dataset.category.toLowerCase() === requested.toLowerCase());
-if (reqBtn) setCat(reqBtn.dataset.category, false);
-const vh = location.hash.match(/^#view=(.+)$/);
-if (vh) { const i = ALL.findIndex(it => it.href === decodeURIComponent(vh[1])); if (i >= 0) openViewer(ALL, i); }
-else if (location.hash === '#collection' || reqBtn) {
-  const jump = () => { document.documentElement.style.scrollBehavior = 'auto'; $('#collection').scrollIntoView(); document.documentElement.style.scrollBehavior = ''; };
-  let touched = false; ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { touched = true; }, {once:true, passive:true}));
-  requestAnimationFrame(jump); addEventListener('load', () => { if (!touched) jump(); }, {once:true});
+/* ---------- Address bar -> page (Back, Forward and direct links) ---------- */
+function applyFromUrl(y) {
+  const P = new URLSearchParams(location.search);
+  const c = canonCat(P.get('category')), ex = c === 'all' && P.get('show') === 'all';
+  if (c !== category || ex !== expanded) { category = c; expanded = ex; paintCat(); filterDesigns(false); }
+  const d = P.get('design'), it = d && byId(d);
+  if (it) {
+    const list = vList.includes(it) ? vList : listFor(it);
+    if (!vOpen()) openViewer(list, list.indexOf(it), {fromUrl: true});
+    else if (vList[vI] !== it) { vList = list; showV(list.indexOf(it), {noHistory: true}); }
+  } else if (vOpen()) closeViewerUI();
+  if (y != null) jump(y);
 }
+addEventListener('popstate', e => {
+  applyFromUrl(e.state && typeof e.state.y === 'number' ? e.state.y : null);
+  if (pendingNav) { const h = pendingNav; pendingNav = null; location.href = h; }
+});
+addEventListener('pageshow', e => { if (e.persisted) { pendingNav = null; applyFromUrl(null); } });
+
+/* ---------- Boot ---------- */
+/* counts come from the data: total designs, the next free exhibit number, the collection size */
+$('[data-i18n="hero.meta1"]')?.setAttribute('data-n', ALL.length);
+$('[data-i18n-html="close.label"]')?.setAttribute('data-n', ALL.length + 1);
+$('.col-more-btn')?.setAttribute('data-n', ITEMS.length);
+$('#pal-in')?.setAttribute('data-n', ALL.length);
+applyLang(lang);
+history.scrollRestoration = 'auto';
+{
+  const P = new URLSearchParams(location.search);
+  /* ?lang= is read once and saved; it stays out of the address bar (copied links add it back) */
+  if (P.has('lang')) { P.delete('lang'); const q = [...P.entries()].map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&'); try { history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (_) {} }
+  const P2 = new URLSearchParams(location.search);
+  category = canonCat(P2.get('category')); expanded = category === 'all' && P2.get('show') === 'all';
+  paintCat(); filterDesigns(false);
+  const reqCat = category !== 'all';
+  /* old links: #view=demos%2Fforma.html -> ?design=forma */
+  let design = P2.get('design');
+  const vh = location.hash.match(/^#view=(.+)$/);
+  if (vh) { const old = ALL.find(x => x.href === decodeURIComponent(vh[1])); if (old) design = old.id; try { history.replaceState(history.state, '', stateUrl(old ? {design: old.id} : {})); } catch (_) {} }
+  const it = design && byId(design);
+  const centre = el => { const r = el.getBoundingClientRect(); return Math.max(0, Math.round(r.top + scrollY - (innerHeight - r.height) / 2)); };
+  let ret = null; try { ret = JSON.parse(ss.get('ex-return') || 'null'); } catch (_) {}
+  const here = location.pathname + location.search;
+  if (it) {
+    /* a direct link to one design: the viewer opens over the page, and the page behind sits on that design's card */
+    if (it.el && it.el.hidden && it.el._m !== false) { expanded = true; filterDesigns(false); }
+    const card = it.el && !it.el.hidden ? it.el : (fxItems.includes(it) ? fxEls[fxItems.indexOf(it)] : null);
+    const place = () => {
+      if (it.el && !it.el.hidden) Layers.rescroll(centre(it.el));
+      else if (card) { Layers.rescroll(centre(card)); fxGo(fxItems.indexOf(it), {instant: true}); }
+      else Layers.rescroll(centre($('#collection')) + 0);
+      saveY();
+    };
+    jump(card ? centre(card) : $('#collection').getBoundingClientRect().top + scrollY);
+    const list = listFor(it);
+    openViewer(list, list.indexOf(it), {fromUrl: true, opener: focusFor(it)});
+    place(); addEventListener('load', () => { if (vOpen()) place(); }, {once: true});
+  } else if (ret && ret.url === here) {
+    /* back from a sample: same filters, same scroll, focus on the card we left */
+    ss.del('ex-return');
+    const back = () => { jump(ret.y); };
+    back(); let touched = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { touched = true; }, {once: true, passive: true}));
+    addEventListener('load', () => { if (!touched) back(); }, {once: true});
+    const tgt = focusFor(byId(ret.id)); if (tgt) tgt.focus({preventScroll: true});
+  } else if (reqCat || /^#(fusion|collection|smes|why|pricing)$/.test(location.hash)) {
+    /* shared section links: land again once fonts and layout have settled, unless the visitor has moved */
+    const sec = (!reqCat && document.getElementById(location.hash.slice(1))) || $('#collection');
+    const go = () => { document.documentElement.style.scrollBehavior = 'auto'; sec.scrollIntoView(); document.documentElement.style.scrollBehavior = ''; };
+    let touched = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { touched = true; }, {once:true, passive:true}));
+    const again = () => { if (!touched && !Layers.count()) go(); };
+    requestAnimationFrame(go); addEventListener('load', () => { again(); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(again))); }, {once:true});
+  }
+}
+Layers.sync();
 })();

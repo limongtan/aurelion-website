@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .roll{position:fixed;left:0;right:0;height:120px;z-index:947;pointer-events:none;background:linear-gradient(transparent,rgba(255,178,63,.05),transparent);animation:roll 7s linear infinite}
 @keyframes roll{from{top:-120px}to{top:100%}}
 /* nav */
-header{position:fixed;top:36px;left:0;right:0;z-index:900;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,44px);background:rgba(5,4,3,.85);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header{position:fixed;top:var(--exh,36px);left:0;right:0;z-index:900;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,44px);background:rgba(5,4,3,.85);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .brand{font-family:"VT323",monospace;font-size:28px;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:10px}
 .brand i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.2s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -145,6 +145,7 @@ footer .big{font:400 clamp(48px,10vw,140px)/.8 "VT323";color:var(--ink);width:10
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
+<script src="/website/sample-nav.js?v=1" defer></script>
 </head>
 <body>
 <div class="exh-bar"><a href="/website/#fusion">← Aurelion Exhibition</a><span class="exh-mid">EXH F-04 · Retro CRT Terminal × Modern Audio App</span><a href="/contact.html">Build one like this →</a></div>

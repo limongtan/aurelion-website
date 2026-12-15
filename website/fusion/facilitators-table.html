@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .exh-bar .exh-cta{color:#f5a524}
 @media(max-width:640px){.exh-bar .exh-mid{display:none}}
 /* masthead */
-.mast{position:fixed;top:36px;left:0;right:0;z-index:900;background:rgba(244,236,220,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+.mast{position:fixed;top:var(--exh,36px);left:0;right:0;z-index:900;background:rgba(244,236,220,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
 .mast-in{max-width:1280px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{font:500 22px/1 var(--serif);letter-spacing:-.01em;text-decoration:none;display:flex;align-items:baseline;gap:8px}
 .logo em{font-style:italic;color:var(--terra)}
@@ -217,6 +217,7 @@ footer.site{padding:80px 0 44px;background:var(--paper2)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 :focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 </style>
+<script src="/website/sample-nav.js?v=1" defer></script>
 </head>
 <body>
 <div class="exh-bar"><a href="/website/#fusion">← Aurelion Exhibition</a><span class="exh-mid">EXH F-02 · Editorial Magazine × Analog Paper</span><a class="exh-cta" href="/contact.html">Build one like this →</a></div>

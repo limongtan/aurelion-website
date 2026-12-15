@@ -106,7 +106,7 @@ root.innerHTML = `
   <div class="fd-dev">
     <div class="fd-frame"><div class="fd-chrome"><i></i><i></i><i></i><span class="fd-url"></span></div>
       <div class="fd-view"><span class="fd-live" data-f="live"></span><span class="fd-peek" aria-hidden="true"></span><iframe title="Website preview" loading="lazy" tabindex="-1"></iframe></div></div>
-    <div class="fd-cap"><span data-f="capL"></span><a class="fd-full" target="_blank" rel="noopener" data-f="capR"></a></div>
+    <div class="fd-cap"><span data-f="capL"></span><a class="fd-full" data-f="capR"></a></div>
   </div>
 </div>`;
 const toast = document.createElement('div'); toast.className = 'fd-toast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast);
@@ -152,7 +152,7 @@ const render = () => {
     const langOpts = [['en','English'],['ms','Bahasa Melayu'],['zh','中文']].map(([k, n]) => `<option value="${k}"${c.l === k ? ' selected' : ''}>${n}</option>`).join('');
     const vibes = Object.keys(A.VIBES).map(v => `<button type="button" data-v="${v}" aria-pressed="${c.v === v}"><i style="background:linear-gradient(135deg,${VIBE_C[v][0]} 50%,${VIBE_C[v][1]} 50%);border:1px solid var(--line2)"></i>${esc(A.L(A.VIBES[v], l))}</button>`).join('');
     body.innerHTML = `<div class="fd-pane">
-      <div class="fd-match"><span class="mono">${esc(t.match)}</span><button type="button" class="fd-chip" data-step="1">${esc(A.L(I.label, l))} <i aria-hidden="true">✎</i></button><button type="button" class="fd-chip" data-step="2">${esc(A.L(A.GOALS[c.g], l))} <i aria-hidden="true">✎</i></button><a href="${esc(previewUrl(false))}" target="_blank" rel="noopener">${esc(t.seeTpl)} ↗</a></div>
+      <div class="fd-match"><span class="mono">${esc(t.match)}</span><button type="button" class="fd-chip" data-step="1">${esc(A.L(I.label, l))} <i aria-hidden="true">✎</i></button><button type="button" class="fd-chip" data-step="2">${esc(A.L(A.GOALS[c.g], l))} <i aria-hidden="true">✎</i></button><a href="${esc(previewUrl(false))}">${esc(t.seeTpl)} ↗</a></div>
       <p class="fd-q">${esc(t.rec)}: ${esc(A.L(tier.name, l))} <span style="color:var(--mut);font-weight:400;font-size:.6em">${esc(A.L(tier.sub, l))}</span></p>
       <div class="fd-price">${priceHtml}</div>
       <p class="fd-split">${esc(t.split.split('{x}').join(A.fmt(A.price(tk) / 2)))}</p>
@@ -166,7 +166,7 @@ const render = () => {
       </div></details>
       <div class="fd-acts">
         <a class="ex-btn wa fd-wa" href="${esc(waUrl())}" target="_blank" rel="noopener"><span>${esc(t.wa)}</span> →</a>
-        <div class="fd-row"><a class="ex-btn fd-open" href="${esc(previewUrl(false))}" target="_blank" rel="noopener">${esc(t.open)} ↗</a><button type="button" class="ex-btn fd-copy">${esc(t.copy)}</button></div>
+        <div class="fd-row"><a class="ex-btn fd-open" href="${esc(previewUrl(false))}">${esc(t.open)} ↗</a><button type="button" class="ex-btn fd-copy">${esc(t.copy)}</button></div>
       </div>
       <p class="fd-mini">${tk !== 'landing' ? esc(t.start.replace('{p}', A.fmt(A.price('landing')))) + ' ' : ''}${t.other.replace('{wa}', esc(`https://wa.me/${A.WA}?text=${encodeURIComponent(t.waIntro)}`))}</p>
     </div>`;
@@ -176,10 +176,16 @@ const render = () => {
 const syncLinks = () => { const w = $('.fd-wa'), o = $('.fd-open'); if (w) w.href = waUrl(); if (o) o.href = previewUrl(false); };
 
 const panel = $('.fd-panel');
+/* Back and Forward move between steps: each step is a history entry (history.state.fd), the answers stay in st */
+const hst = () => (history.state && typeof history.state === 'object') ? history.state : {};
+const allowed = n => n >= 3 ? (st.i && st.g ? 3 : st.i ? 2 : 1) : n >= 2 ? (st.i ? 2 : 1) : 1;
+const setStep = (n, url) => { step = n; try { history.pushState({...hst(), fd: n, y: Math.round(scrollY)}, '', url || location.href); } catch (_) {} render(); refresh(true); };
+try { history.replaceState({...hst(), fd: step}, '', location.href); } catch (_) {}
+addEventListener('popstate', e => { const f = (e.state && e.state.fd) || 1; const n = Math.min(f, allowed(f)); if (n === step) return; clearTimeout(peekT); step = n; render(); refresh(true); });
 const reset = () => {
-  st = {}; step = 1; save();
-  try { const u = new URL(location.href); ['i', 'g', 'n', 'a', 'l', 'v', 't'].forEach(k => u.searchParams.delete(k)); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (_) {}
-  render(); refresh(true); track('finder_reset', {});
+  st = {}; save();
+  let url = location.href; try { const u = new URL(location.href); ['i', 'g', 'n', 'a', 'l', 'v', 't'].forEach(k => u.searchParams.delete(k)); url = u.pathname + u.search + u.hash; } catch (_) {}
+  setStep(1, url); track('finder_reset', {});
   const top = panel.getBoundingClientRect().top; if (top < 0) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
   panel.querySelector('.fd-opt')?.focus({preventScroll: true});
 };
@@ -206,11 +212,11 @@ root.addEventListener('keydown', e => {
 panel.addEventListener('click', e => {
   const b = e.target.closest('button, a'); if (!b || !panel.contains(b)) return;
   if (b.classList.contains('fd-reset')) { reset(); return; }
-  if (b.dataset.step && !b.disabled) { clearTimeout(peekT); step = +b.dataset.step; render(); refresh(true); return; }
-  if (b.dataset.i) { clearTimeout(peekT); peekLbl.classList.remove('on'); view.classList.remove('peeking'); st.i = b.dataset.i; step = 2; save(); track('finder_industry', {industry: st.i}); render(); refresh(true); }
-  else if (b.dataset.g) { clearTimeout(peekT); peekLbl.classList.remove('on'); view.classList.remove('peeking'); st.g = b.dataset.g; step = 3; save(); track('finder_result', {industry: st.i, goal: st.g, tier: A.tierFor(st.i, st.g)}); render(); refresh(true);
+  if (b.dataset.step && !b.disabled) { clearTimeout(peekT); setStep(+b.dataset.step); return; }
+  if (b.dataset.i) { clearTimeout(peekT); peekLbl.classList.remove('on'); view.classList.remove('peeking'); st.i = b.dataset.i; save(); track('finder_industry', {industry: st.i}); setStep(2); }
+  else if (b.dataset.g) { clearTimeout(peekT); peekLbl.classList.remove('on'); view.classList.remove('peeking'); st.g = b.dataset.g; save(); track('finder_result', {industry: st.i, goal: st.g, tier: A.tierFor(st.i, st.g)}); setStep(3);
     if (innerWidth < 900) root.querySelector('.fd-panel').scrollIntoView({behavior: 'smooth', block: 'start'}); }
-  else if (b.classList.contains('fd-back')) { step = Math.max(1, step - 1); render(); refresh(true); }
+  else if (b.classList.contains('fd-back')) { if (hst().fd === step && step > 1) history.back(); else setStep(Math.max(1, step - 1)); }
   else if (b.dataset.v) { st.v = b.dataset.v; save(); b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); syncLinks(); refresh(true); }
   else if (b.classList.contains('fd-copy')) {
     const u = shareUrl(), ok = () => { toast.textContent = T[langNow()].copied; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1800); };
@@ -219,6 +225,10 @@ panel.addEventListener('click', e => {
   }
   else if (b.classList.contains('fd-wa')) track('finder_whatsapp', {industry: st.i, goal: st.g, tier: A.tierFor(st.i, st.g)});
   else if (b.classList.contains('fd-open')) track('finder_open_preview', {industry: st.i});
+});
+root.addEventListener('click', e => {
+  const a = e.target.closest('a.fd-full, a.fd-open, .fd-match a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+  try { sessionStorage.setItem('ex-return', JSON.stringify({url: location.pathname + location.search, y: Math.round(scrollY), id: null})); } catch (_) {}
 });
 body.addEventListener('input', e => { const f = e.target; if (!f.name) return; st[f.name] = f.value.trim(); save(); syncLinks(); refresh(f.tagName === 'SELECT'); });
 

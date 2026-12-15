@@ -1,3 +1,5 @@
+/* shared sample bar (Back, Prev, Next) */
+(function(){if(window.__snLoaded||window.__snAdded)return;window.__snAdded=1;var s=document.createElement('script');s.src='/website/sample-nav.js?v=1';(document.head||document.documentElement).appendChild(s);})();
 (() => {
   'use strict';
   const toggle = document.querySelector('.region-menu-toggle');

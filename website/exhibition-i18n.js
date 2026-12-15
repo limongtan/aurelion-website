@@ -12,10 +12,10 @@ en: {
   "hero.wa": "WhatsApp us", "hero.price": "Packages from RM2,500",
   "cmp.hint": "Drag · One café, two directions. Which one is you?", "cmp.left": "After Dark", "cmp.right": "Sunday Light", "cmp.openL": "Open After Dark, the full website", "cmp.openR": "Open Sunday Light, the full website",
   "zoom.h2": "Every exhibit is a working website.", "zoom.btn": "Step inside",
-  "fx.label": "<b>02</b> · Our signature move", "fx.h2": "Two styles in.<br><em>One site out.</em>",
-  "fx.lead": "We fuse two design languages that shouldn’t work together, until they do. It’s why no Aurelion site looks like a template. Every one is live: click to step inside.",
+  "fx.h2": "Two styles in. <em>One site out.</em>",
+  
   "fx.reserved": "Reserved", "fx.endH": "Your two styles<br>go here", "fx.endBtn": "Commission a fusion",
-  "sme.label": "<b>04</b> · For SMEs", "sme.label2": "Read this if you own the business",
+  "sme.label": "For SMEs", "sme.label2": "Read this if you own the business",
   "sme.h2": "An average website<br><em>costs you customers.</em>",
   "sme.lead": "Not on any invoice you’ll see. In the enquiries that never arrive, because someone else’s site looked more trustworthy at 11pm.",
   "calc.title": "What’s a better website worth to you?", "calc.visitors": "Website visitors per month", "calc.value": "Average value of one customer",
@@ -29,7 +29,7 @@ en: {
   "faq.q5": "What will it cost me?", "faq.a5": "Packages start at RM2,500 with domain, hosting and SSL included for the first year. No monthly builder fees.",
   "faq.q6": "Who updates it after launch?", "faq.a6": "We do, or we train your team. New pages, promotions and campaigns as you grow.",
   "pick.h3": "Pick your industry.<br>See what your competitors <em>wish</em> they had.", "pick.moment": "The moment that matters", "pick.build": "What we’d build you", "pick.live": "See it live", "pick.cta": "WhatsApp us about my {x}",
-  "why.label": "<b>05</b> · Why Aurelion", "why.label2": "vs DIY builders & freelancers",
+  "why.label": "Why Aurelion", "why.label2": "vs DIY builders & freelancers",
   "why.h2": "Website builders give you tools.<br><em>We build the one that sells.</em>",
   "why.lead": "A builder hands you a blank canvas and a monthly bill. You still design it, write it, set up payments and fix it at midnight. We do all of it, and you get a site nobody else has.",
   "why.c1": "DIY website builder", "why.c2": "Typical freelancer", "why.c3": "Aurelion",
@@ -41,7 +41,7 @@ en: {
   "why.r6": "Support", "why.r6a": "Help articles and tickets", "why.r6b": "If they’re available", "why.r6c": "A real team on WhatsApp",
   "why.r7": "Time to launch", "why.r7a": "Weeks of your own time", "why.r7b": "Unpredictable", "why.r7c": "1 week to 1 month",
   "why.r8": "Domain ownership", "why.r8a": "Often tied to the platform", "why.r8b": "Sometimes in their name", "why.r8c": "Registered in your business name",
-  "price.label": "<b>06</b> · Pricing", "price.label2": "Launch price until 31 Dec 2026",
+  "price.label": "Pricing", "price.label2": "Launch price until 31 Dec 2026",
   "price.h2": "Agency-level design.<br><em>One honest price.</em>",
   "price.lead": "Domain, hosting, security and the website itself, in one package. No monthly builder subscription, no surprise add-ons.",
   "price.ends": "Launch price ends in", "price.cd": "{d} days · {h} hrs · {m} min", "price.over": "Ask us about current pricing",
@@ -58,9 +58,9 @@ en: {
   "aud.label": "<b>06</b> · Business of one", "aud.label2": "Creators · Freelancers · L&D",
   "aud.h2": "Solo doesn’t mean<br><em>small-time.</em>", "aud.lead": "Creators, freelancers and L&D professionals are judged by their website before anyone hears the pitch.", "aud.step": "Step inside",
   "ix.label": "<b>07</b> · Index", "ix.label2": "{n} concepts · 11 halls", "ix.h2": "Wander<br><em>anywhere.</em>", "ix.lead": "Every industry has its own hall. Hover for a glimpse, click to open it in the collection.",
-  "col.label": "<b>03</b> · Collection", "col.label2": "Every exhibit, one click from live", "col.h2": "The full<br><em>collection.</em>",
-  "col.lead": "Filter by hall, search by mood, or let fate pick. Every card opens in the live viewer: desktop, tablet or mobile.",
-  "col.search": "Search: café, neon, tech…", "col.surprise": "Surprise me", "col.click": "Click any card to preview live",
+  "col.h2": "The full <em>collection.</em>",
+  
+  "col.surprise": "Surprise me", "col.click": "Click any card to preview live",
   "col.count": "<b>{n}</b> exhibits · {l}", "col.all": "Everything",
   "col.empty": "No exhibits match that. Try another hall, or <a href=\"https://wa.me/601110541499\" style=\"color:var(--acc-t)\">ask us for the one you’re imagining →</a>",
   "close.label": "<b>{n}</b> · Reserved", "close.label2": "Next exhibit", "close.h2": "Your business,<br><em>unmistakable.</em>",
@@ -69,7 +69,7 @@ en: {
   "foot.note": "Original concepts with illustrative brands and content. Designed & built by Aurelion Sdn. Bhd., Kuala Lumpur.", "foot.top": "Back to top ↑",
   "vw.desktop": "Desktop", "vw.tablet": "Tablet", "vw.mobile": "Mobile", "vw.open": "Open full site", "vw.hint": "← → to browse · Esc to close", "vw.close": "Close viewer",
   "pal.ph": "Search {n} exhibits: café, clinic, mosque, neon…", "pal.none": "Nothing matches that yet.", "pal.foot": "↑↓ move · Enter open · Esc close",
-  "wa.label": "Chat on WhatsApp", "wa.bubble": "Got a project in mind? Ask us anything, we reply fast.", "wa.msg": "Hi Aurelion! I saw your website showcase and I’d like to talk about a website for my business.",
+  "wa.msg": "Hi Aurelion! I saw your website showcase and I’d like to talk about a website for my business.",
   "wa.ind": "Hi Aurelion! I run a {x} business and I’d like a website like the ones in your showcase.",
   "cur.view": "View", "cur.step": "Step in", "cur.open": "Open", "cur.filter": "Filter", "cur.drag": "Drag",
   "f.all": "All designs", "f.Business": "Business", "f.Hospitality": "Hospitality", "f.Retail": "Retail", "f.Lifestyle": "Lifestyle", "f.Culture": "Culture", "f.Technology": "Technology", "f.Immersive": "Immersive"
@@ -85,10 +85,10 @@ zh: {
   "hero.wa": "WhatsApp 联系我们", "hero.price": "配套 RM2,500 起",
   "cmp.hint": "拖动 · 同一家咖啡馆，两种风格。哪一种是你？", "cmp.left": "入夜", "cmp.right": "周日暖阳", "cmp.openL": "打开「入夜」完整网站", "cmp.openR": "打开「周日暖阳」完整网站",
   "zoom.h2": "每一个展品，都是能用的真网站。", "zoom.btn": "进去看看",
-  "fx.label": "<b>02</b> · 我们的招牌手法", "fx.h2": "两种风格，<br><em>融成一个网站。</em>",
-  "fx.lead": "我们把两种看似不搭的设计语言融合，直到它们完美契合。这就是为什么 Aurelion 的网站从不像模板。每一个都能在线体验，点击进入。",
+  "fx.h2": "两种风格，<em>融成一个网站。</em>",
+  
   "fx.reserved": "预留", "fx.endH": "下一个融合，<br>就是你的", "fx.endBtn": "定制你的融合网站",
-  "sme.label": "<b>04</b> · 中小企业", "sme.label2": "老板必读",
+  "sme.label": "中小企业", "sme.label2": "老板必读",
   "sme.h2": "普通的网站，<br><em>正在流失你的客户。</em>",
   "sme.lead": "这笔损失不会出现在账单上，而是藏在那些从没来过的询问里：因为深夜十一点，别人家的网站看起来更可靠。",
   "calc.title": "一个更好的网站，对你值多少？", "calc.visitors": "每月网站访客", "calc.value": "每位客户的平均价值",
@@ -102,7 +102,7 @@ zh: {
   "faq.q5": "要花多少钱？", "faq.a5": "配套 RM2,500 起，首年包含域名、托管和 SSL，不用每月付建站平台费用。",
   "faq.q6": "上线后谁来更新？", "faq.a6": "我们来，或者教会你的团队。新页面、促销和活动，随你的生意一起成长。",
   "pick.h3": "选择你的行业，<br>看看对手<em>梦寐以求</em>的网站。", "pick.moment": "关键的一刻", "pick.build": "我们会为你打造", "pick.live": "在线体验", "pick.cta": "就我的{x}和你们 WhatsApp",
-  "why.label": "<b>05</b> · 为什么选 Aurelion", "why.label2": "对比自助建站与自由职业者",
+  "why.label": "为什么选 Aurelion", "why.label2": "对比自助建站与自由职业者",
   "why.h2": "建站平台给你工具，<br><em>我们打造会成交的网站。</em>",
   "why.lead": "建站平台给你一张白纸和每月账单。设计、文案、收款设置、半夜修问题，都还得你自己来。我们全包，而且给你独一无二的网站。",
   "why.c1": "自助建站平台", "why.c2": "一般自由职业者", "why.c3": "Aurelion",
@@ -114,7 +114,7 @@ zh: {
   "why.r6": "支持", "why.r6a": "帮助文章与工单", "why.r6b": "看对方有没有空", "why.r6c": "真人团队，WhatsApp 直达",
   "why.r7": "上线时间", "why.r7a": "耗掉你好几周", "why.r7b": "难以预估", "why.r7c": "1 周至 1 个月",
   "why.r8": "域名归属", "why.r8a": "常绑定平台", "why.r8b": "有时登记在对方名下", "why.r8c": "登记在你的公司名下",
-  "price.label": "<b>06</b> · 价格", "price.label2": "优惠价至 2026 年 12 月 31 日",
+  "price.label": "价格", "price.label2": "优惠价至 2026 年 12 月 31 日",
   "price.h2": "代理商级设计，<br><em>一口价，不玩花样。</em>",
   "price.lead": "域名、托管、安全证书和网站本身，一个配套全包。不用每月付费给建站平台，也没有意外附加费。",
   "price.ends": "优惠价倒数", "price.cd": "{d} 天 · {h} 小时 · {m} 分", "price.over": "欢迎询问最新价格",
@@ -131,9 +131,9 @@ zh: {
   "aud.label": "<b>06</b> · 一人企业", "aud.label2": "创作者 · 自由职业者 · 培训专业人士",
   "aud.h2": "一个人，<br><em>也能有大格局。</em>", "aud.lead": "创作者、自由职业者和培训专业人士，在开口推销之前，就已经被网站评判了。", "aud.step": "进去看看",
   "ix.label": "<b>07</b> · 索引", "ix.label2": "{n} 个概念 · 11 个展厅", "ix.h2": "随意<br><em>逛逛。</em>", "ix.lead": "每个行业都有自己的展厅。鼠标移上去预览，点击在作品集中打开。",
-  "col.label": "<b>03</b> · 全部作品", "col.label2": "每个作品，一键在线体验", "col.h2": "全部<br><em>作品。</em>",
-  "col.lead": "按展厅筛选、按风格搜索，或者随机看看。每张卡片都能在在线预览中打开：桌面、平板或手机。",
-  "col.search": "搜索：咖啡、霓虹、科技…", "col.surprise": "随机看看", "col.click": "点击任意卡片即可在线预览",
+  "col.h2": "全部<em>作品。</em>",
+  
+  "col.surprise": "随机看看", "col.click": "点击任意卡片即可在线预览",
   "col.count": "<b>{n}</b> 个作品 · {l}", "col.all": "全部",
   "col.empty": "没有符合的作品。换个展厅试试，或 <a href=\"https://wa.me/601110541499\" style=\"color:var(--acc-t)\">告诉我们你心中的那一个 →</a>",
   "close.label": "<b>{n}</b> · 预留", "close.label2": "下一个展品", "close.h2": "让你的生意，<br><em>一眼难忘。</em>",
@@ -142,7 +142,7 @@ zh: {
   "foot.note": "原创概念，品牌与内容仅供展示。由吉隆坡 Aurelion Sdn. Bhd. 设计与开发。", "foot.top": "回到顶部 ↑",
   "vw.desktop": "桌面", "vw.tablet": "平板", "vw.mobile": "手机", "vw.open": "打开完整网站", "vw.hint": "← → 切换 · Esc 关闭", "vw.close": "关闭预览",
   "pal.ph": "搜索 {n} 个作品：咖啡、诊所、清真寺、霓虹…", "pal.none": "暂时没有符合的作品。", "pal.foot": "↑↓ 移动 · Enter 打开 · Esc 关闭",
-  "wa.label": "WhatsApp 咨询", "wa.bubble": "有项目想法？随时问我们，我们回复很快。", "wa.msg": "你好 Aurelion！我看了你们的网站作品展，想聊聊为我的生意做网站。",
+  "wa.msg": "你好 Aurelion！我看了你们的网站作品展，想聊聊为我的生意做网站。",
   "wa.ind": "你好 Aurelion！我经营{x}，想要一个像你们作品展里那样的网站。",
   "cur.view": "查看", "cur.step": "进入", "cur.open": "打开", "cur.filter": "筛选", "cur.drag": "拖动",
   "f.all": "全部设计", "f.Business": "商业", "f.Hospitality": "酒店餐饮", "f.Retail": "零售", "f.Lifestyle": "生活方式", "f.Culture": "文化", "f.Technology": "科技", "f.Immersive": "沉浸式"
@@ -158,10 +158,10 @@ ms: {
   "hero.wa": "WhatsApp kami", "hero.price": "Pakej dari RM2,500",
   "cmp.hint": "Seret · Satu kafe, dua hala tuju. Yang mana gaya anda?", "cmp.left": "Waktu Malam", "cmp.right": "Pagi Ahad", "cmp.openL": "Buka laman penuh Waktu Malam", "cmp.openR": "Buka laman penuh Pagi Ahad",
   "zoom.h2": "Setiap pameran ialah laman web yang berfungsi.", "zoom.btn": "Masuk & cuba",
-  "fx.label": "<b>02</b> · Teknik istimewa kami", "fx.h2": "Dua gaya masuk.<br><em>Satu laman keluar.</em>",
-  "fx.lead": "Kami gabungkan dua gaya reka bentuk yang tak sepatutnya serasi, sehingga ia serasi. Sebab itu tiada laman Aurelion yang nampak seperti templat. Semuanya langsung: klik untuk masuk.",
+  "fx.h2": "Dua gaya masuk. <em>Satu laman keluar.</em>",
+  
   "fx.reserved": "Dikhaskan", "fx.endH": "Dua gaya anda<br>di sini", "fx.endBtn": "Tempah fusion anda",
-  "sme.label": "<b>04</b> · Untuk PKS", "sme.label2": "Wajib baca untuk pemilik perniagaan",
+  "sme.label": "Untuk PKS", "sme.label2": "Wajib baca untuk pemilik perniagaan",
   "sme.h2": "Laman web biasa-biasa<br><em>buat anda hilang pelanggan.</em>",
   "sme.lead": "Kerugian ini tiada dalam invois. Ia tersembunyi dalam pertanyaan yang tak pernah sampai, kerana laman web orang lain nampak lebih meyakinkan pada pukul 11 malam.",
   "calc.title": "Berapa nilai laman web yang lebih baik untuk anda?", "calc.visitors": "Pelawat laman web sebulan", "calc.value": "Nilai purata seorang pelanggan",
@@ -175,7 +175,7 @@ ms: {
   "faq.q5": "Berapa kosnya?", "faq.a5": "Pakej bermula RM2,500 termasuk domain, pengehosan dan SSL untuk tahun pertama. Tiada yuran bulanan pembina laman.",
   "faq.q6": "Siapa kemas kini selepas pelancaran?", "faq.a6": "Kami, atau kami latih pasukan anda. Halaman baharu, promosi dan kempen seiring perniagaan berkembang.",
   "pick.h3": "Pilih industri anda.<br>Lihat apa yang pesaing anda <em>idamkan</em>.", "pick.moment": "Saat yang menentukan", "pick.build": "Apa yang kami bina untuk anda", "pick.live": "Lihat secara langsung", "pick.cta": "WhatsApp kami tentang {x} saya",
-  "why.label": "<b>05</b> · Kenapa Aurelion", "why.label2": "berbanding pembina DIY & pekerja bebas",
+  "why.label": "Kenapa Aurelion", "why.label2": "berbanding pembina DIY & pekerja bebas",
   "why.h2": "Pembina laman beri anda alat.<br><em>Kami bina yang menjual.</em>",
   "why.lead": "Pembina laman beri anda kanvas kosong dan bil bulanan. Anda masih perlu reka, tulis, sediakan pembayaran dan baiki pada tengah malam. Kami buat semuanya, dan anda dapat laman yang tiada orang lain miliki.",
   "why.c1": "Pembina laman DIY", "why.c2": "Pekerja bebas biasa", "why.c3": "Aurelion",
@@ -187,7 +187,7 @@ ms: {
   "why.r6": "Sokongan", "why.r6a": "Artikel bantuan dan tiket", "why.r6b": "Jika mereka ada masa", "why.r6c": "Pasukan sebenar di WhatsApp",
   "why.r7": "Masa untuk dilancar", "why.r7a": "Berminggu-minggu masa anda", "why.r7b": "Tidak menentu", "why.r7c": "1 minggu hingga 1 bulan",
   "why.r8": "Pemilikan domain", "why.r8a": "Selalunya terikat pada platform", "why.r8b": "Kadang-kadang atas nama mereka", "why.r8c": "Didaftarkan atas nama perniagaan anda",
-  "price.label": "<b>06</b> · Harga", "price.label2": "Harga pelancaran hingga 31 Dis 2026",
+  "price.label": "Harga", "price.label2": "Harga pelancaran hingga 31 Dis 2026",
   "price.h2": "Reka bentuk tahap agensi.<br><em>Satu harga jujur.</em>",
   "price.lead": "Domain, pengehosan, keselamatan dan laman web itu sendiri, dalam satu pakej. Tiada langganan bulanan, tiada caj tambahan mengejut.",
   "price.ends": "Harga pelancaran tamat dalam", "price.cd": "{d} hari · {h} jam · {m} minit", "price.over": "Tanya kami harga terkini",
@@ -204,9 +204,9 @@ ms: {
   "aud.label": "<b>06</b> · Perniagaan seorang", "aud.label2": "Pencipta · Pekerja bebas · L&D",
   "aud.h2": "Solo tak bermakna<br><em>kecil-kecilan.</em>", "aud.lead": "Pencipta, pekerja bebas dan profesional L&D dinilai melalui laman web mereka sebelum sempat berbicara.", "aud.step": "Masuk & cuba",
   "ix.label": "<b>07</b> · Indeks", "ix.label2": "{n} konsep · 11 dewan", "ix.h2": "Jelajah<br><em>sesuka hati.</em>", "ix.lead": "Setiap industri ada dewannya sendiri. Halakan untuk intai, klik untuk buka dalam koleksi.",
-  "col.label": "<b>03</b> · Koleksi", "col.label2": "Setiap pameran, satu klik ke versi langsung", "col.h2": "Koleksi<br><em>penuh.</em>",
-  "col.lead": "Tapis ikut dewan, cari ikut gaya, atau biar nasib memilih. Setiap kad dibuka dalam pemapar langsung: desktop, tablet atau telefon.",
-  "col.search": "Cari: kafe, neon, teknologi…", "col.surprise": "Kejutkan saya", "col.click": "Klik mana-mana kad untuk pratonton",
+  "col.h2": "Koleksi <em>penuh.</em>",
+  
+  "col.surprise": "Kejutkan saya", "col.click": "Klik mana-mana kad untuk pratonton",
   "col.count": "<b>{n}</b> pameran · {l}", "col.all": "Semua",
   "col.empty": "Tiada pameran sepadan. Cuba dewan lain, atau <a href=\"https://wa.me/601110541499\" style=\"color:var(--acc-t)\">beritahu kami apa yang anda bayangkan →</a>",
   "close.label": "<b>{n}</b> · Dikhaskan", "close.label2": "Pameran seterusnya", "close.h2": "Perniagaan anda,<br><em>tak dapat dilupakan.</em>",
@@ -215,7 +215,7 @@ ms: {
   "foot.note": "Konsep asli dengan jenama dan kandungan ilustrasi. Direka & dibina oleh Aurelion Sdn. Bhd., Kuala Lumpur.", "foot.top": "Kembali ke atas ↑",
   "vw.desktop": "Desktop", "vw.tablet": "Tablet", "vw.mobile": "Telefon", "vw.open": "Buka laman penuh", "vw.hint": "← → semak imbas · Esc tutup", "vw.close": "Tutup pemapar",
   "pal.ph": "Cari {n} pameran: kafe, klinik, masjid, neon…", "pal.none": "Belum ada yang sepadan.", "pal.foot": "↑↓ gerak · Enter buka · Esc tutup",
-  "wa.label": "Sembang di WhatsApp", "wa.bubble": "Ada projek dalam fikiran? Tanya kami, kami balas cepat.", "wa.msg": "Hai Aurelion! Saya lihat pameran laman web anda dan ingin berbincang tentang laman web untuk perniagaan saya.",
+  "wa.msg": "Hai Aurelion! Saya lihat pameran laman web anda dan ingin berbincang tentang laman web untuk perniagaan saya.",
   "wa.ind": "Hai Aurelion! Saya menjalankan perniagaan {x} dan mahu laman web seperti dalam pameran anda.",
   "cur.view": "Lihat", "cur.step": "Masuk", "cur.open": "Buka", "cur.filter": "Tapis", "cur.drag": "Seret",
   "f.all": "Semua reka bentuk", "f.Business": "Perniagaan", "f.Hospitality": "Hospitaliti", "f.Retail": "Runcit", "f.Lifestyle": "Gaya hidup", "f.Culture": "Budaya", "f.Technology": "Teknologi", "f.Immersive": "Imersif"
@@ -304,6 +304,13 @@ Object.assign(window.EX_I18N.en, {"fx.labeli": "<b>02</b> · Live samples", "nav
 Object.assign(window.EX_I18N.zh, {"fx.labeli": "<b>02</b> · 在线样本", "nav.fusion": "样本网站"});
 Object.assign(window.EX_I18N.ms, {"fx.labeli": "<b>02</b> · Sampel langsung", "nav.fusion": "Sampel"});
 /* showcase cleanup (15 Dec 2026): collection cap, how-it-works strip, chapter rail */
-Object.assign(window.EX_I18N.en, {"col.more":"Show all {n} designs","how.strip":"How it works","rail.label":"Chapters"});
-Object.assign(window.EX_I18N.zh, {"col.more":"显示全部 {n} 个设计","how.strip":"合作流程","rail.label":"章节"});
-Object.assign(window.EX_I18N.ms, {"col.more":"Tunjuk semua {n} reka bentuk","how.strip":"Cara ia berfungsi","rail.label":"Bab"});
+Object.assign(window.EX_I18N.en, {"col.more":"Show all {n} designs","how.strip":"How it works"});
+Object.assign(window.EX_I18N.zh, {"col.more":"显示全部 {n} 个设计","how.strip":"合作流程"});
+Object.assign(window.EX_I18N.ms, {"col.more":"Tunjuk semua {n} reka bentuk","how.strip":"Cara ia berfungsi"});
+/* navigation overhaul (15 Dec 2026): four links, one search, one viewer */
+Object.assign(window.EX_I18N.en, {"wa.label":"Chat on WhatsApp","nav.designs":"Designs","nav.prices":"Prices","nav.searchAll":"Search all designs","nav.home":"Aurelion home page","nav.main":"Main","nav.mobile":"Mobile","nav.lang":"Language","nav.footer":"Footer","menu.label":"Menu","bar.prices":"See prices","bar.region":"Offer","mb.label":"Quick actions","foot.privacy":"Privacy","foot.terms":"Terms","exit.label":"Holiday offer","col.filters":"Filter designs by industry","col.density":"Grid density","col.large":"Large cards","col.compact":"Compact cards","col.copy":"Copy link","link.copied":"Link copied","link.fail":"Could not copy. Copy the address from the browser bar.","fx.skip":"See all {n} designs","fx.prev":"Previous sample","fx.next":"Next sample","fx.live":"Sample {n} of {total}: {name}","vw.copy":"Copy link","vw.device":"Device","vw.frame":"Live design preview","vw.prev":"Previous design","vw.next":"Next design","vw.of":"{n} of {total}","vw.live":"{name}, {n} of {total}","vw.openShort":"Open","pal.ph":"Search {n} designs, prices, contact…","pal.count":"{n} results","pal.section":"Section","pal.action":"Action","pal.results":"Results"});
+Object.assign(window.EX_I18N.ms, {"wa.label":"Sembang di WhatsApp","nav.designs":"Reka bentuk","nav.prices":"Harga","nav.searchAll":"Cari semua reka bentuk","nav.home":"Laman utama Aurelion","nav.main":"Utama","nav.mobile":"Mudah alih","nav.lang":"Bahasa","nav.footer":"Pengaki","menu.label":"Menu","bar.prices":"Lihat harga","bar.region":"Tawaran","mb.label":"Tindakan pantas","foot.privacy":"Privasi","foot.terms":"Terma","exit.label":"Tawaran cuti","col.filters":"Tapis reka bentuk mengikut industri","col.density":"Saiz grid","col.large":"Kad besar","col.compact":"Kad kecil","col.copy":"Salin pautan","link.copied":"Pautan disalin","link.fail":"Tidak dapat disalin. Salin alamat dari bar pelayar.","fx.skip":"Lihat semua {n} reka bentuk","fx.prev":"Sampel sebelum","fx.next":"Sampel seterusnya","fx.live":"Sampel {n} daripada {total}: {name}","vw.copy":"Salin pautan","vw.device":"Peranti","vw.frame":"Pratonton reka bentuk langsung","vw.prev":"Reka bentuk sebelum","vw.next":"Reka bentuk seterusnya","vw.of":"{n} daripada {total}","vw.live":"{name}, {n} daripada {total}","vw.openShort":"Buka","pal.ph":"Cari {n} reka bentuk, harga, hubungi…","pal.count":"{n} hasil","pal.section":"Bahagian","pal.action":"Tindakan","pal.results":"Hasil"});
+Object.assign(window.EX_I18N.zh, {"wa.label":"WhatsApp 咨询","nav.designs":"设计","nav.prices":"价格","nav.searchAll":"搜索全部设计","nav.home":"Aurelion 首页","nav.main":"主导航","nav.mobile":"手机菜单","nav.lang":"语言","nav.footer":"页脚","menu.label":"菜单","bar.prices":"查看价格","bar.region":"优惠","mb.label":"快捷操作","foot.privacy":"隐私","foot.terms":"条款","exit.label":"假期优惠","col.filters":"按行业筛选设计","col.density":"网格大小","col.large":"大卡片","col.compact":"小卡片","col.copy":"复制链接","link.copied":"链接已复制","link.fail":"复制失败，请从浏览器地址栏复制。","fx.skip":"查看全部 {n} 个设计","fx.prev":"上一个样本","fx.next":"下一个样本","fx.live":"第 {n} 个，共 {total} 个：{name}","vw.copy":"复制链接","vw.device":"设备","vw.frame":"设计实时预览","vw.prev":"上一个设计","vw.next":"下一个设计","vw.of":"{n} / {total}","vw.live":"{name}，第 {n} 个，共 {total} 个","vw.openShort":"打开","pal.ph":"搜索 {n} 个设计、价格、联系…","pal.count":"{n} 个结果","pal.section":"页面区块","pal.action":"操作","pal.results":"结果"});
+Object.assign(window.EX_I18N.en, {"fx.tabs":"Signature designs","fx.open":"Open this design","fx.all":"All designs","fx.allKick":"Collection","fx.seeAll":"See all {n} designs","fx.prev":"Previous design","fx.next":"Next design"});
+Object.assign(window.EX_I18N.ms, {"fx.tabs":"Reka bentuk istimewa","fx.open":"Buka reka bentuk ini","fx.all":"Semua reka bentuk","fx.allKick":"Koleksi","fx.seeAll":"Lihat semua {n} reka bentuk","fx.prev":"Reka bentuk sebelum","fx.next":"Reka bentuk seterusnya"});
+Object.assign(window.EX_I18N.zh, {"fx.tabs":"招牌设计","fx.open":"打开这个设计","fx.all":"全部设计","fx.allKick":"全部作品","fx.seeAll":"查看全部 {n} 个设计","fx.prev":"上一个设计","fx.next":"下一个设计"});

@@ -13,7 +13,7 @@
 :root{--paper:#f3ecdc;--paper2:#ebe2cc;--ink:#1f1d36;--blue:#2c4bdc;--pink:#ff3fa4;--yellow:#ffd23f;--mono:'IBM Plex Mono',ui-monospace,monospace;--disp:'Unbounded',system-ui,sans-serif;--serif:'Fraunces',Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:100px;overflow-x:clip}
-body{background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:15px;line-height:1.6;padding-top:36px}
+body{background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:15px;line-height:1.6;padding-top:var(--exh,36px)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.38;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
 main{overflow-x:clip}
@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 @media(max-width:640px){.exh-bar .exh-mid{display:none}}
 
 /* nav */
-.nav{position:sticky;top:36px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
+.nav{position:sticky;top:var(--exh,36px);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
 .logo{font-family:var(--disp);font-weight:900;font-size:20px;text-decoration:none;letter-spacing:-.02em;position:relative}
 .logo span{color:var(--pink)}
 .nav-links{display:flex;gap:26px;align-items:center}
@@ -126,7 +126,7 @@ h2 em{font-family:var(--serif);font-weight:700;font-style:italic;letter-spacing:
 
 /* drawer */
 .drawer-bg{position:fixed;inset:0;background:rgba(31,29,54,.45);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--paper);border-left:2px solid var(--ink);z-index:201;transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.9,.2,1);display:flex;flex-direction:column;padding-top:36px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--paper);border-left:2px solid var(--ink);z-index:201;transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.9,.2,1);display:flex;flex-direction:column;padding-top:var(--exh,36px)}
 .drawer.open{transform:none}.drawer-bg.open{opacity:1;pointer-events:auto}
 .drawer header{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:2px solid var(--ink)}
 .drawer header h3{font-family:var(--disp);font-size:22px}
@@ -236,6 +236,7 @@ footer.site a{text-decoration:none}footer.site a:hover{color:var(--pink)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 </style>
+<script src="/website/sample-nav.js?v=1" defer></script>
 </head>
 <body>
 <div class="exh-bar"><a href="/website/#fusion">← Aurelion Exhibition</a><span class="exh-mid">EXH F-07 · Risograph Print × E-commerce</span><a class="exh-cta" href="/contact.html">Build one like this →</a></div>
