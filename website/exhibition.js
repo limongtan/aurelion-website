@@ -388,6 +388,9 @@ row.innerHTML = fxList.map((f, i) => `
 const fxEls = $$('.fx', row);
 fxTot.textContent = String(FXN).padStart(2, '0');
 let fxCur = 0;
+/* while the row is still gliding, fxWant is where it is heading: quick clicks count on from there, so none is lost */
+let fxWant = null, fxWantT = 0;
+const fxFree = () => { fxWant = null; clearTimeout(fxWantT); }, fxHold = () => { clearTimeout(fxWantT); fxWantT = setTimeout(fxFree, 250); }, fxAt = () => fxWant ?? fxCur;
 function renderFusion() {
   const total = ITEMS.length;
   fxList.forEach((f, i) => {
@@ -416,10 +419,10 @@ function fxUpd(force) {
   }
 }
 const fxName = i => i >= FXN ? t('fx.all') : fxList[i].name;
-const fxGo = (i, o = {}) => { i = clamp(i, 0, FXN); row.scrollTo({left: fxX(i), behavior: o.instant ? 'auto' : smooth()}); if (o.say) announce(fxLive, i >= FXN ? fxName(i) : t('fx.live', {n: i + 1, total: FXN, name: fxName(i)})); };
-const fxStep = d => { const i = clamp(fxCur + d, 0, FXN); if (i === fxCur) return; fxGo(i, {say: true}); };
+const fxGo = (i, o = {}) => { i = clamp(i, 0, FXN); fxWant = i; fxHold(); row.scrollTo({left: fxX(i), behavior: o.instant ? 'auto' : smooth()}); if (o.say) announce(fxLive, i >= FXN ? fxName(i) : t('fx.live', {n: i + 1, total: FXN, name: fxName(i)})); };
+const fxStep = d => { const i = clamp(fxAt() + d, 0, FXN); if (i === fxAt()) return; fxGo(i, {say: true}); };
 let fxRaf = 0; const fxReq = () => { if (!fxRaf) fxRaf = requestAnimationFrame(() => { fxRaf = 0; fxUpd(); }); };
-row.addEventListener('scroll', fxReq, {passive: true}); addEventListener('resize', () => { fxReq(); }); addEventListener('load', () => fxUpd(true));
+row.addEventListener('scroll', () => { if (fxWant != null) fxHold(); fxReq(); }, {passive: true}); ['pointerdown', 'wheel', 'touchstart'].forEach(n => row.addEventListener(n, fxFree, {passive: true})); addEventListener('resize', () => { fxReq(); }); addEventListener('load', () => fxUpd(true));
 fxPrevs.forEach(b => b.addEventListener('click', () => fxStep(-1))); fxNexts.forEach(b => b.addEventListener('click', () => fxStep(1)));
 tabsEl.addEventListener('click', e => { const b = e.target.closest('.fx-tab'); if (b) fxGo(+b.dataset.i, {say: true}); });
 /* keys: arrows in the tabs and the row; Home and End in the tabs */
@@ -429,7 +432,7 @@ $('.fx-wrap').addEventListener('keydown', e => {
   if (!inTabs && !inRow) return;
   let d = 0, abs = null;
   if (e.key === 'ArrowRight') d = 1; else if (e.key === 'ArrowLeft') d = -1; else if (inTabs && e.key === 'Home') abs = 0; else if (inTabs && e.key === 'End') abs = FXN; else return;
-  e.preventDefault(); const to = abs != null ? abs : clamp(fxCur + d, 0, FXN); if (to === fxCur) return;
+  e.preventDefault(); const to = abs != null ? abs : clamp(fxAt() + d, 0, FXN); if (to === fxAt()) return;
   fxGo(to, {say: true}); if (inTabs) tabsEl.children[to]?.focus({preventScroll: true});
 });
 /* open: the caption button is a real link (plain click opens the viewer; modifier or middle click is native) */
