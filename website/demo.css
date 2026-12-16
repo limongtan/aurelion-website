@@ -36,3 +36,5 @@
 .layout-saas.template-variant-2 .hero-visual{border:0}.layout-saas.template-variant-2 .product-ui{transform:rotateX(7deg) rotateY(5deg)}.layout-saas.template-variant-3 .product-ui{transform:rotateX(4deg) rotateY(7deg)}.layout-event.template-variant-3 .event-art{transform:rotate(12deg)}
 }
 @media(max-width:650px){.template-variant-0 .hero-content>.eyebrow{padding-left:12px;border-left:3px solid var(--accent)}.template-variant-1 .hero-visual{border-radius:10px!important}.template-variant-2 .demo-button{border-radius:30px}.template-variant-4 .hero-visual{border-radius:100px 0 100px 0}}
+
+@media(max-width:900px){.layout-event main{overflow-x:clip}}

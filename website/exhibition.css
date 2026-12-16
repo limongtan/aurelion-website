@@ -767,8 +767,9 @@ body.fab-off .wa-fab,body.layer-open .wa-fab{opacity:0;visibility:hidden;pointer
 .fx-tab:hover{border-color:var(--txt)}
 .fx-tab.on,.fx-tab[aria-selected="true"]{background:var(--txt);color:var(--bg);border-color:var(--txt)}
 .fx-tab.on b,.fx-tab[aria-selected="true"] b{color:var(--bg)}
-.fx-stage{--fx-h:clamp(280px,calc(100svh - var(--nav) - var(--bar,0px) - 252px),620px);--fx-w:calc(var(--fx-h) * 1.6);position:relative}
-.fx-row{display:flex;gap:clamp(16px,2vw,32px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:0 calc(50% - var(--fx-w) / 2);scrollbar-width:none;touch-action:pan-x pan-y;cursor:grab;outline:0}
+.fx-stage{--fx-w:min(calc(clamp(280px,calc(100svh - var(--nav) - var(--bar,0px) - 252px),620px) * 1.6),86vw);--fx-h:calc(var(--fx-w) * .625);position:relative}
+/* the first design sits at the page margin and the last at the right margin (no blank half-screen); the ones between are centred */
+.fx-row{--fx-gap:clamp(16px,2vw,32px);display:flex;gap:var(--fx-gap);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:0 max(var(--gut),calc(50% - var(--fx-w) * 1.25 - var(--fx-gap)));scrollbar-width:none;touch-action:pan-x pan-y;cursor:grab;outline:0}
 .fx-row::-webkit-scrollbar{display:none}
 .fx-row.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
 .fx{flex:none;width:var(--fx-w);scroll-snap-align:center;scroll-snap-stop:always;color:var(--txt);text-align:left;opacity:.4;transition:opacity .35s}
@@ -779,6 +780,7 @@ body.fab-off .wa-fab,body.layer-open .wa-fab{opacity:0;visibility:hidden;pointer
 .fx-allbox{display:grid;gap:10px;text-align:center}
 .fx-allbox strong{font-weight:500;font-size:clamp(24px,2.6vw,40px);letter-spacing:-.03em}
 .fx-cap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:14px}
+@media(min-width:801px){.fx-end .fx-cap{padding-right:56px}} /* clear of the floating WhatsApp button */
 .fx-who h3{margin:0;font-weight:500;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.03em}
 .fx-who p{margin:2px 0 0;color:var(--mut);font-size:15px}
 .fx-open{flex:none;min-height:48px;padding:0 24px;background:var(--txt);color:var(--bg);border-radius:99px;display:inline-flex;align-items:center;font-weight:500}
@@ -786,6 +788,7 @@ body.fab-off .wa-fab,body.layer-open .wa-fab{opacity:0;visibility:hidden;pointer
 .fx-arrow.fx-prev{left:24px}.fx-arrow.fx-next{right:24px}
 .fx-arrow:hover:not([aria-disabled="true"]){background:var(--txt);color:var(--bg)}
 .fx-arrow[aria-disabled="true"],.fx-arrow-m[aria-disabled="true"]{opacity:.3;cursor:default}
+.fx-arrow-d[aria-disabled="true"]:not(:focus-visible){opacity:0}
 .fx-ns{padding:0 var(--gut);list-style:none;display:flex;flex-wrap:wrap;gap:12px 20px}
 @media(max-width:800px){
   .fx-top{flex-direction:column;align-items:flex-start;gap:6px}
