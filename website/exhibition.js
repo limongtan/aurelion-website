@@ -935,9 +935,14 @@ history.scrollRestoration = 'auto';
   } else if (ret && ret.url === here) {
     /* back from a sample: same filters, same scroll, focus on the card we left */
     ss.del('ex-return');
-    const back = () => { jump(ret.y); };
-    back(); let touched = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { touched = true; }, {once: true, passive: true}));
-    addEventListener('load', () => { if (!touched) back(); }, {once: true});
+    /* the browser's own restore would nudge this by a few px, so it is off until the page has settled; while sections above
+       are still filling in, the place is held before each paint, until the visitor moves */
+    history.scrollRestoration = 'manual';
+    let touched = false; const back = () => { if (!touched && Math.abs(scrollY - ret.y) > 1) jump(ret.y); };
+    const hold = new ResizeObserver(back); hold.observe(document.body);
+    const done = () => { hold.disconnect(); history.scrollRestoration = 'auto'; };
+    back(); ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { touched = true; done(); }, {once: true, passive: true}));
+    addEventListener('load', () => { back(); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { back(); setTimeout(() => { back(); done(); }, 400); }))); }, {once: true});
     const tgt = focusFor(byId(ret.id)); if (tgt) tgt.focus({preventScroll: true});
   } else if (reqCat || /^#(fusion|collection|smes|why|pricing)$/.test(location.hash)) {
     /* shared section links: land again once fonts and layout have settled, unless the visitor has moved */
