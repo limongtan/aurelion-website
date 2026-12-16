@@ -673,15 +673,22 @@ html:not(.js) .book .bk-set,html:not(.js) .book .bk-preview { display:none; }
 .lane-line:hover { background:#e4be8026; }
 @media (min-width:901px) and (max-width:1100px) { .lanes { grid-template-columns:1fr; max-width:420px; gap:10px; } }
 html:not(.js) .ai-pick-head { margin-bottom:20px; }
+.makers { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(20px,4vw,56px); align-items:center; margin-top:clamp(14px,2vw,22px); padding:clamp(22px,3vw,32px); border-radius:18px; border:1px solid var(--edge); background:#ffffff06; }
+.makers h3 { font-size:clamp(1.35rem,2.2vw,1.9rem); line-height:1.15; letter-spacing:-.035em; }
+.mk-text p { margin-top:12px; color:#dfe5e3; }
+.mk-text p.muted { color:var(--muted); font-size:.95rem; }
+.mk-people { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.mk-people img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:14px; border:1px solid var(--edge); }
+.mk-people span { display:block; margin-top:8px; font-size:.88rem; font-weight:700; line-height:1.3; }
+.why { margin-top:clamp(28px,4vw,48px); padding-top:clamp(24px,3vw,36px); border-top:1px solid var(--edge); }
+.why h3 { font-size:clamp(1.35rem,2.2vw,1.9rem); line-height:1.15; letter-spacing:-.035em; }
+.why ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px clamp(16px,2.4vw,32px); margin-top:22px; }
+.why b { display:block; color:var(--gold-2); font:700 1.02rem/1.3 'Manrope',sans-serif; }
+.why span { display:block; margin-top:5px; color:var(--muted); font-size:.94rem; line-height:1.5; }
+@media (max-width:900px) { .makers { grid-template-columns:minmax(0,1fr); } .why ul { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px) { .makers { padding:18px; } }
 @media (min-width:561px) and (max-width:900px) { .hero-copy { display:flex; flex-direction:column; align-items:stretch; } .hero-copy > .crumb { order:0; } .hero h1 { order:1; } .deck { order:2; } .lanes { order:3; } .hero-links { order:4; } .hero-proof { order:5; grid-template-columns:200px 1fr; gap:32px; } }
 .hero-links { margin-top:18px; }
-.quote { display:flex; align-items:center; gap:clamp(16px,2.4vw,28px); margin:clamp(14px,2vw,22px) 0 0; padding:clamp(18px,3vw,32px); border-radius:18px; border:1px solid var(--edge); background:#ffffff06; }
-.quote img { flex:none; width:150px; height:150px; border-radius:14px; object-fit:cover; }
-.q-label { color:var(--gold-2); font-size:.82rem; font-weight:700; line-height:1.4; }
-.quote blockquote { margin:10px 0 0; font:600 clamp(1.15rem,2vw,1.5rem)/1.35 'Manrope',sans-serif; letter-spacing:-.02em; }
-.quote figcaption { margin-top:10px; color:#dfe5e3; font-size:.92rem; }
-.quote cite { font-style:normal; }
-.q-more { margin-top:8px; color:var(--muted); font-size:.92rem; }
 .train .actions.center { margin-top:clamp(22px,3vw,34px); }
 .final-grid { grid-template-areas:"top card" "next card"; grid-template-rows:auto 1fr; row-gap:clamp(24px,3vw,36px); }
 .final-top { grid-area:top; } .final-next { grid-area:next; } .book-card { grid-area:card; align-self:start; }
@@ -730,8 +737,6 @@ html:not(.js) .ai-pick-head { margin-bottom:20px; }
   .steps li { display:grid; grid-template-columns:auto 1fr; gap:0 12px; align-items:center; }
   .steps b { width:30px; height:30px; margin:0; }
   .claim { padding:18px; } .claim ol { gap:12px; }
-  .quote { padding:16px; gap:14px; align-items:flex-start; }
-  .quote img { width:84px; height:84px; border-radius:12px; }
   .done .big { margin-top:14px; }
   .faq summary { padding:15px 40px 15px 0; } .faq summary::after { top:11px; }
   .faq details p { padding-bottom:15px; }
@@ -745,6 +750,53 @@ html:not(.js) .ai-pick-head { margin-bottom:20px; }
   .final-next { margin-top:4px; }
 }
 @media (max-width:380px) { .dock .btn { font-size:.76rem; padding:10px 6px; gap:6px; } }
+/* folds: closed rows on phones, always open on wider screens */
+.fold > summary { position:relative; list-style:none; cursor:pointer; padding:15px 40px 15px 0; border-bottom:1px solid var(--edge); font:700 1.06rem/1.4 'Manrope',sans-serif; }
+.fold > summary::-webkit-details-marker { display:none; }
+.fold > summary::after { content:"+"; position:absolute; right:4px; top:11px; color:var(--gold); font-size:1.5rem; font-weight:400; line-height:1.4; transition:transform .2s; }
+.fold[open] > summary::after { transform:rotate(45deg); }
+@media (min-width:561px) {
+  .fold[open] > summary { display:none; }
+  @supports selector(::details-content) {
+    .fold > summary { display:none; }
+    .fold::details-content { content-visibility:visible; display:block; height:auto; }
+  }
+}
+@media (max-width:560px) {
+  .choose,.train,.done,.styles-sec,.faq-sec,.final,.grow { padding-top:38px; padding-bottom:38px; }
+  .gallery { padding:40px 0 28px; }
+  .why { margin-top:22px; padding-top:22px; } .why ul { margin-top:16px; gap:14px 16px; }
+  .path-train .ticks li:not(:first-child),.path-done .ticks li:not(:last-child) { display:none; }
+  .paths { grid-template-columns:minmax(0,1fr); }
+  .path .actions { flex-wrap:nowrap; align-items:center; gap:14px; }
+  .path .actions .text-link { font-size:.9rem; white-space:nowrap; }
+  .path .actions .btn { flex:1 1 auto; padding-left:18px; padding-right:18px; gap:8px; white-space:nowrap; } .path .actions .text-link { flex:none; }
+  .path-price { font-size:.86rem; } .path-price b { font-size:1.36rem; margin-right:2px; }
+  .edition p:last-child { font-size:.9rem; }
+  .js .choose-help { display:none; }
+  .done-grid,.faq-grid { gap:18px; } .train-top { gap:22px; }
+  .train-top + .fold { margin-top:20px; border-top:1px solid var(--edge); }
+  .fold .days { margin:14px 0 18px; }
+  .fold .claim { margin:0; padding:14px 0 18px; border:0; background:none; } .fold .claim h3 { display:none; } .fold .claim ol { margin-top:0; }
+  .makers { margin-top:22px; gap:18px; }
+  .js .train-end { display:none; }
+  .ticks-lg li { padding:8px 0 8px 30px; font-size:1rem; } .ticks-lg li::before { top:.8em; }
+  .steps { gap:0; margin-top:22px; padding:4px 18px; border-radius:18px; background:#fffdf8; border:1px solid #16222c1a; }
+  .steps li { padding:13px 0; gap:0 14px; border:0; border-radius:0; background:none; }
+  .steps li + li { border-top:1px solid #16222c1a; }
+  .steps b { grid-row:1 / span 2; align-self:start; margin-top:2px; } .steps h3,.steps p { grid-column:2; } .steps p { margin-top:2px; }
+  .st-stage { aspect-ratio:4/5; }
+  .ai-steps { gap:10px; } .ai-card:not(:last-child)::after { display:none; }
+  .ai-card { grid-template-columns:60px minmax(0,1fr); padding:12px 14px 14px; } .ai-card .ai-art { width:60px; max-width:60px; }
+  .ai-pick-sub,.ai-offer,.book-proof { display:none; }
+  .ai-pains { gap:7px; margin:14px 0 18px; } .ai-pay-after { font-size:1.12rem; }
+  .ai-screen { margin:18px auto; }
+  .bk-bubble { font-size:.86rem; line-height:1.45; }
+  .book-alt { display:none; } .book-links { margin-top:12px; }
+  .book-steps { gap:10px; }
+}
+@media (max-width:400px) { .path .actions { gap:12px; } .path .actions .btn { padding-left:14px; padding-right:14px; font-size:.84rem; } .path .actions .text-link { font-size:.84rem; } }
+@media (max-width:350px) { .path .actions { flex-wrap:wrap; } }
 
   </style>
 </head>
@@ -799,7 +851,17 @@ html:not(.js) .ai-pick-head { margin-bottom:20px; }
         <ul class="rail" tabindex="0" aria-label="Reels made by Aurelion"><li class="reel-card"><button type="button" class="reel-open" data-i="0" aria-label="Play Isometric world"><span class="phone"><video src="assets/reels/clips/isometric.mp4" poster="assets/reels/clips/isometric.jpg" muted loop playsinline preload="none" data-ig="https://www.instagram.com/reel/DfWX-YWTr1U/"></video><span class="play" aria-hidden="true"></span></span></button><h3>Isometric world</h3><p>A busy little world from above. Good for services and teams.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="1" aria-label="Play Storybook painting"><span class="phone"><video src="assets/reels/clips/storybook.mp4" poster="assets/reels/clips/storybook.jpg" muted loop playsinline preload="none" data-ig="https://www.instagram.com/reel/DfOVra1AbGQ/"></video><span class="play" aria-hidden="true"></span></span></button><h3>Storybook painting</h3><p>Stories with feeling. Good for a founder or family story.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="2" aria-label="Play Event highlights"><span class="phone"><video src="assets/reels/clips/event-highlights.mp4" poster="assets/reels/clips/event-highlights.jpg" muted loop playsinline preload="none" data-ig="https://www.instagram.com/reel/Deg8UsNTeGm/"></video><span class="play" aria-hidden="true"></span></span></button><h3>Event highlights</h3><p>A day or a class in 30 seconds. Good for workshops and team events.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="3" aria-label="Play Founder vlog"><span class="phone"><video src="assets/reels/clips/founder-vlog.mp4" poster="assets/reels/clips/founder-vlog.jpg" muted loop playsinline preload="none"></video><span class="play" aria-hidden="true"></span></span></button><h3>Founder vlog</h3><p>You on camera with bold captions. Good for owners, coaches and trainers.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="4" aria-label="Play 3D characters"><span class="phone"><video src="assets/reels/clips/3d-character.mp4" poster="assets/reels/clips/3d-character.jpg" muted loop playsinline preload="none"></video><span class="play" aria-hidden="true"></span></span></button><h3>3D characters</h3><p>Your product comes alive and talks. Good for food and drinks.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="5" aria-label="Play Paper cartoon"><span class="phone"><video src="assets/reels/clips/paper-cartoon.mp4" poster="assets/reels/clips/paper-cartoon.jpg" muted loop playsinline preload="none" data-ig="https://www.instagram.com/reel/DfKAJp_im5q/"></video><span class="play" aria-hidden="true"></span></span></button><h3>Paper cartoon</h3><p>Cute and calm. Good for kids’ products, bakeries and cafés.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="6" aria-label="Play Calm mood"><span class="phone"><video src="assets/reels/clips/calm-mood.mp4" poster="assets/reels/clips/calm-mood.jpg" muted loop playsinline preload="none" data-ig="https://www.instagram.com/reel/DepQzgWuFnD/"></video><span class="play" aria-hidden="true"></span></span></button><h3>Calm mood</h3><p>Slow scenes and soft words. Good for spas and wellness.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="7" aria-label="Play Real footage story"><span class="phone"><video src="assets/reels/clips/wildlife.mp4" poster="assets/reels/clips/wildlife.jpg" muted loop playsinline preload="none" data-ig="https://www.instagram.com/reel/Dfdk3wFEY_s/"></video><span class="play" aria-hidden="true"></span></span></button><h3>Real footage story</h3><p>Real clips with a narrated story. Good for brands with a cause.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="8" aria-label="Play Slow motion"><span class="phone"><video src="assets/reels/clips/slow-mo.mp4" poster="assets/reels/clips/slow-mo.jpg" muted loop playsinline preload="none"></video><span class="play" aria-hidden="true"></span></span></button><h3>Slow motion</h3><p>One pour, one splash. Good for drinks and desserts.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="9" aria-label="Play Paper sculpture"><span class="phone"><video src="assets/reels/clips/paper-sculpture.mp4" poster="assets/reels/clips/paper-sculpture.jpg" muted loop playsinline preload="none" data-ig="https://www.instagram.com/reel/DfJuRmCk8pV/"></video><span class="play" aria-hidden="true"></span></span></button><h3>Paper sculpture</h3><p>Soft and warm. Good for wellness, spas and healing.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="10" aria-label="Play 3D city"><span class="phone"><video src="assets/reels/clips/low-poly-city.mp4" poster="assets/reels/clips/low-poly-city.jpg" muted loop playsinline preload="none"></video><span class="play" aria-hidden="true"></span></span></button><h3>3D city</h3><p>Malaysian places in toy-like 3D. Good for explaining a big idea.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="11" aria-label="Play Flat 2D story"><span class="phone"><video src="assets/reels/clips/flat-toon.mp4" poster="assets/reels/clips/flat-toon.jpg" muted loop playsinline preload="none"></video><span class="play" aria-hidden="true"></span></span></button><h3>Flat 2D story</h3><p>Suspense, scene by scene. Good for “what happens next” hooks.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="12" aria-label="Play Tips with a real scene"><span class="phone"><video src="assets/reels/clips/health-tips.mp4" poster="assets/reels/clips/health-tips.jpg" muted loop playsinline preload="none"></video><span class="play" aria-hidden="true"></span></span></button><h3>Tips with a real scene</h3><p>One question, a quick answer. Good for clinics, gyms and health products.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="13" aria-label="Play Screen story"><span class="phone"><video src="assets/reels/clips/screen-story.mp4" poster="assets/reels/clips/screen-story.jpg" muted loop playsinline preload="none"></video><span class="play" aria-hidden="true"></span></span></button><h3>Screen story</h3><p>Notes, chats and screens that tell the story. Good for apps and office services.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="14" aria-label="Play Soft 3D family"><span class="phone"><video src="assets/reels/clips/soft-3d-family.mp4" poster="assets/reels/clips/soft-3d-family.jpg" muted loop playsinline preload="none"></video><span class="play" aria-hidden="true"></span></span></button><h3>Soft 3D family</h3><p>Cute 3D people in daily moments. Good for family brands and F&amp;B.</p></li><li class="reel-card"><button type="button" class="reel-open" data-i="15" aria-label="Play Short drama"><span class="phone"><video src="assets/reels/clips/short-drama.mp4" poster="assets/reels/clips/short-drama.jpg" muted loop playsinline preload="none"></video><span class="play" aria-hidden="true"></span></span></button><h3>Short drama</h3><p>A small mystery that keeps people watching. Good for “wait for it” hooks.</p></li></ul>
         <button type="button" class="rail-btn next" aria-label="More reels">›</button>
       </div>
-      <div class="shell"><p class="ig-more"><a href="https://www.instagram.com/reel/DepE2l4Cln6/" target="_blank" rel="noopener">See the reel with 17,959 views ↗</a><a href="https://www.instagram.com/aurelion_studio/" target="_blank" rel="noopener">More on Instagram @aurelion_studio ↗</a></p></div>
+      <div class="shell"><p class="ig-more"><a href="https://www.instagram.com/reel/DepE2l4Cln6/" target="_blank" rel="noopener">See the reel with 17,959 views ↗</a><a href="https://www.instagram.com/aurelion_studio/" target="_blank" rel="noopener">More on Instagram @aurelion_studio ↗</a></p>
+        <div class="why rv">
+          <h3>Don’t take our word for it.</h3>
+          <ul>
+            <li><b>Watch the work</b><span>Our own team made every reel above.</span></li>
+            <li><b>Try one free</b><span>A sample reel for your business, yours to post.</span></li>
+            <li><b>Stop any month</b><span>Done for you has no contract.</span></li>
+            <li><b>Keep the skill</b><span>A trained team can keep going without us.</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="choose" id="choose" aria-labelledby="choose-title">
@@ -820,7 +882,7 @@ html:not(.js) .ai-pick-head { margin-bottom:20px; }
             <p class="path-price"><b>RM499</b> a month · 15 reels</p>
             <ul class="ticks"><li>About 4 reels a week, in any of our 25 styles</li><li>Script, captions, music and hashtags, ready to post</li><li>No contract. Stop any month</li></ul>
             <p class="path-fit"><b>Best for</b> shops and busy owners who want reels without spending staff time.</p>
-            <div class="actions"><a class="btn btn-light" href="https://wa.me/601110541499?text=Hi%20Aurelion%2C%20I'd%20like%20to%20start%20with%2015%20reels%20a%20month%20(RM499).%0ABusiness%3A%20%0AInstagram%3A%20" target="_blank" rel="noopener" data-track="reels-choose-done"><span>Start on WhatsApp</span><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg></a><a class="text-link" href="https://formhug.ai/f/aNrECR" data-form target="_blank" rel="noopener" data-track="reels-sample-choose">Get a free sample reel ↗</a></div>
+            <div class="actions"><a class="btn btn-light" href="https://wa.me/601110541499?text=Hi%20Aurelion%2C%20I'd%20like%20to%20start%20with%2015%20reels%20a%20month%20(RM499).%0ABusiness%3A%20%0AInstagram%3A%20" target="_blank" rel="noopener" data-track="reels-choose-done"><span>Start on WhatsApp</span><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg></a><a class="text-link" href="https://formhug.ai/f/aNrECR" data-form target="_blank" rel="noopener" data-track="reels-sample-choose">Free sample ↗</a></div>
           </article>
         </div>
         <p class="choose-help rv">Not sure which one fits? <a class="u-link" href="https://wa.me/601110541499?text=Hi%20Aurelion%2C%20can%20you%20tell%20me%20which%20option%20suits%20my%20company%3F%0AIndustry%3A%20%0ATeam%20size%3A%20%0AWe%20pay%20the%20HRD%20levy%20(yes%20or%20no)%3A%20" target="_blank" rel="noopener" data-track="reels-choose-which"><span>Ask us on WhatsApp</span><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg></a></p>
@@ -833,9 +895,9 @@ html:not(.js) .ai-pick-head { margin-bottom:20px; }
           <div class="rv">
             <p class="eyebrow">Flagship HRD Corp course</p>
             <h2 id="train-title">Presence in the New Era<span>AI Media Content</span></h2>
-            <p class="lead">Your own people learn to make Instagram and Facebook videos with AI. They research, script, produce and post, then read the numbers and make the next one better.</p>
+            <p class="lead">Your own people learn to script, make and post Instagram and Facebook videos with AI, then use the numbers to improve.</p>
             <p class="for"><b>For</b> marketing, sales, HR, and anyone who should be on camera.<br><b>Where</b> in-house, with your own team.</p>
-            <div class="hrd"><img src="assets/images/hrdcorp-claimable.png" alt="" width="44" height="44"><p><b>HRD Corp claimable</b><span>Aurelion is an HRD Corp Registered Training Provider.</span></p></div>
+            <div class="hrd"><img src="assets/images/hrdcorp-claimable.png" alt="" width="44" height="44"><p><b>HRD Corp claimable</b><span>We’re a Registered Training Provider. All claims are subject to HRD Corp approval.</span></p></div>
           </div>
           <div class="editions rv">
             <div class="edition">
@@ -846,32 +908,40 @@ html:not(.js) .ai-pick-head { margin-bottom:20px; }
             <div class="edition rec">
               <p class="ed-name">3 days <em>Recommended</em></p>
               <p class="ed-price">RM3,499 <small>per person</small></p>
-              <p>Day 3 comes after 2 to 3 weeks of posting, so your team plans the next month from its own results.</p>
+              <p>Day 3 comes after 2 to 3 weeks of posting, so your team plans from its own results.</p>
             </div>
             <a class="btn btn-gold wide" href="https://wa.me/601110541499?text=Hi%20Aurelion%2C%20I'd%20like%20to%20reserve%20seats%20for%20Presence%20in%20the%20New%20Era%20(AI%20Media%20Content).%0ACompany%3A%20%0ANumber%20of%20people%3A%20%0A2%20or%203%20days%3A%20%0APreferred%20month%3A%20" target="_blank" rel="noopener" data-track="reels-train"><span>Reserve seats on WhatsApp</span><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg></a>
             <p class="small">Not sure which edition? <a class="u-link" href="https://wa.me/601110541499?text=Hi%20Aurelion%2C%20can%20you%20tell%20me%20which%20option%20suits%20my%20company%3F%0AIndustry%3A%20%0ATeam%20size%3A%20%0AWe%20pay%20the%20HRD%20levy%20(yes%20or%20no)%3A%20" target="_blank" rel="noopener" data-track="reels-train-which"><span>Ask us on WhatsApp</span><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg></a></p>
           </div>
         </div>
+        <details class="fold">
+        <summary>What your team does each day</summary>
         <ol class="days">
           <li class="rv"><span class="day">Day 1</span><h3>Set up the studio</h3><p>Set up your AI reel studio, study what works in your industry, and write scripts that hook.</p></li>
           <li class="rv"><span class="day">Day 2</span><h3>Make and post</h3><p>Make videos with free AI tools, batch a week of posts, publish, and measure.</p></li>
           <li class="rv"><span class="day">Day 3 <small>3-day edition</small></span><h3>Results Day</h3><p>Back after 2 to 3 weeks of real posting: story videos, a week made in one sitting, and a 30-day plan built on your own numbers.</p></li>
         </ol>
+        </details>
+        <details class="fold">
+        <summary>How the HRD Corp claim works</summary>
         <div class="claim rv">
           <h3>How the HRD Corp claim works</h3>
           <ol><li><b>1</b><span>Book your seats. We send you the course details.</span></li><li><b>2</b><span>Your HR team applies for the HRD Corp grant before the class.</span></li><li><b>3</b><span>Once it is approved, the fee is paid from your levy.</span></li></ol>
-          <p class="small">All claims are subject to HRD Corp approval.</p>
         </div>
-        <figure class="quote rv">
-          <img src="assets/images/team-buildx-activity.jpeg" alt="Walihin Petroleum team during Team Build X" width="150" height="150" loading="lazy" decoding="async">
-          <div class="q-body">
-            <p class="q-label">Client feedback on Team Build X, another Aurelion course</p>
-            <blockquote>“This training truly inspired our team and brought real improvement to how we think.”</blockquote>
-            <figcaption><cite>Mr Teo, Managing Director, Walihin Petroleum</cite></figcaption>
-            <p class="q-more">We have also trained head office and branch leaders at BIG Pasaraya.</p>
+        </details>
+        <div class="makers rv">
+          <div class="mk-text">
+            <h3>We teach what we do ourselves.</h3>
+            <p>We made 124 reels in 60 days with our own AI content engine. Your team learns the same one.</p>
+            <p class="muted">Our three founders are HRD Corp Accredited Trainers. Our team courses have run for Walihin Petroleum and BIG Pasaraya.</p>
           </div>
-        </figure>
-        <div class="actions center rv"><a class="btn btn-gold" href="https://wa.me/601110541499?text=Hi%20Aurelion%2C%20I'd%20like%20to%20reserve%20seats%20for%20Presence%20in%20the%20New%20Era%20(AI%20Media%20Content).%0ACompany%3A%20%0ANumber%20of%20people%3A%20%0A2%20or%203%20days%3A%20%0APreferred%20month%3A%20" target="_blank" rel="noopener" data-track="reels-train-end"><span>Reserve seats on WhatsApp</span><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg></a></div>
+          <ul class="mk-people">
+            <li><img src="assets/images/trainer-andy-tan.webp" alt="Andy Tan leading a session" width="420" height="420" loading="lazy" decoding="async"><span>Andy Tan</span></li>
+            <li><img src="assets/images/trainer-zhi-harn-wang.webp" alt="Zhi-Harn Wang leading a session" width="420" height="420" loading="lazy" decoding="async"><span>Zhi-Harn Wang</span></li>
+            <li><img src="assets/images/trainer-zong-yuan.webp" alt="Zong Yuan leading a session" width="420" height="420" loading="lazy" decoding="async"><span>Zong Yuan</span></li>
+          </ul>
+        </div>
+        <div class="actions center train-end rv"><a class="btn btn-gold" href="https://wa.me/601110541499?text=Hi%20Aurelion%2C%20I'd%20like%20to%20reserve%20seats%20for%20Presence%20in%20the%20New%20Era%20(AI%20Media%20Content).%0ACompany%3A%20%0ANumber%20of%20people%3A%20%0A2%20or%203%20days%3A%20%0APreferred%20month%3A%20" target="_blank" rel="noopener" data-track="reels-train-end"><span>Reserve seats on WhatsApp</span><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg></a></div>
       </div>
     </section>
 
@@ -882,23 +952,23 @@ html:not(.js) .ai-pick-head { margin-bottom:20px; }
             <p class="eyebrow">Done for you</p>
             <h2 id="done-title">15 reels a month. <span class="gold">You just post.</span></h2>
             <p class="big">RM499 <small>a month</small></p>
-            <p class="muted">Under RM34 a reel. Pay monthly, stop any month.</p>
+            <p class="muted">Under RM34 a reel. Stop any month.</p>
             <div class="actions"><a class="btn btn-gold" href="https://wa.me/601110541499?text=Hi%20Aurelion%2C%20I'd%20like%20to%20start%20with%2015%20reels%20a%20month%20(RM499).%0ABusiness%3A%20%0AInstagram%3A%20" target="_blank" rel="noopener" data-track="reels-done"><span>Start on WhatsApp</span><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg></a><a class="btn btn-ghost" href="https://formhug.ai/f/aNrECR" data-form target="_blank" rel="noopener" data-track="reels-sample-done"><span>Get a free sample reel</span><span aria-hidden="true">↗</span></a></div>
             <p class="small">Not ready? The sample is free: just your Instagram ID and email, no payment.</p>
           </div>
-          <ul class="ticks ticks-lg rv"><li>15 vertical reels, about 4 a week</li><li>A short script for each, written by us</li><li>Captions on screen, for people watching on mute</li><li>Music, cuts and effects</li><li>Post caption and hashtags, ready to paste</li><li>Mix any of our 25 styles</li><li>1 round of changes per reel</li></ul>
+          <ul class="ticks ticks-lg rv"><li>15 vertical reels, about 4 a week</li><li>Scripts written by us, captions on screen</li><li>Music, cuts and effects</li><li>Post captions and hashtags, ready to paste</li><li>Mix any of our 25 styles</li><li>1 round of changes per reel</li></ul>
         </div>
         <ol class="steps">
-          <li class="rv"><b>1</b><h3>Send photos</h3><p>Send us 10 to 20 photos or short phone clips a month on WhatsApp. Products, shop, people, anything.</p></li>
-          <li class="rv"><b>2</b><h3>We make the reels</h3><p>We write, design and edit your reels in the styles you picked, and send them in batches.</p></li>
-          <li class="rv"><b>3</b><h3>You post</h3><p>You post from your own account. Your followers see a business that’s active every week.</p></li>
+          <li class="rv"><b>1</b><h3>Send photos</h3><p>10 to 20 photos or short phone clips a month, on WhatsApp.</p></li>
+          <li class="rv"><b>2</b><h3>We make the reels</h3><p>We write, design and edit them in the styles you picked.</p></li>
+          <li class="rv"><b>3</b><h3>You post</h3><p>From your own account, so followers see you active every week.</p></li>
         </ol>
       </div>
     </section>
 
     <section class="styles-sec" id="styles" aria-labelledby="styles-title">
       <div class="shell">
-        <div class="head rv"><p class="eyebrow">Style studio · 25 styles · 4 kinds of shop</p><h2 id="styles-title">Pick a look. See it on your kind of shop.</h2><p class="muted">Choose your kind of shop, then flip through the styles.</p><p class="tap-hint"><span class="hand" aria-hidden="true">👆</span><span><span class="w-t">Tap</span><span class="w-m">Click</span> a shop, then a style picture below</span></p></div>
+        <div class="head rv"><p class="eyebrow">25 styles · 4 kinds of shop</p><h2 id="styles-title">Pick a look. See it on your kind of shop.</h2><p class="tap-hint"><span class="hand" aria-hidden="true">👆</span><span><span class="w-t">Tap</span><span class="w-m">Click</span> a shop, then a style picture below</span></p></div>
         <div class="studio rv" data-styles='[["pixel","Pixel art","Fun and nostalgic. Good for games, gadgets and young crowds.","50% 80%"],["3d-movie","3D cartoon movie","Big-screen cartoon look. Good for any shop that wants to be loved.",""],["clay","Clay animation","Cosy and funny. Good for bakeries and kids.",""],["paper-diorama","Paper diorama","Handmade layers. Good for gifts and crafts.",""],["batik","Batik","Proudly Malaysian. Good for Merdeka, Raya and local brands.",""],["anime-painted","Painted anime","Dreamy and warm. Good for cafés and florists.",""],["watercolor","Watercolour","Soft and elegant. Good for weddings and boutiques.",""],["storybook","Storybook","Warm picture-book look. Good for brand stories.",""],["felt-puppet","Felt puppet","Soft and stitched. Good for kids and family brands.",""],["soft-3d","Soft 3D","Squishy and cute. Good for beauty and lifestyle.",""],["isometric","Isometric 3D","Your whole shop from above. Good for showing the space.",""],["low-poly","Low-poly 3D","Simple modern 3D. Good for tech and property.",""],["toy-bricks","Toy bricks","Playful build-up. Good for openings and renovations.",""],["comic","Comic book","Loud and punchy. Good for promos and launches.",""],["retro-anime","90s anime","Bold retro energy. Good for streetwear and gaming.",""],["sticker","Sticker pop","Bright and bouncy. Good for promos and sales.",""],["flat-vector","Flat vector","Clean and clear. Good for explaining a service.",""],["chalkboard","Chalkboard","Menu-board charm. Good for cafés and tuition centres.",""],["ink-wash","Ink wash","Calm and classic. Good for tea, TCM and wellness.",""],["line-art","Line art","Quiet and premium. Good for salons and studios.",""],["origami","Origami","Neat and clever. Good for stationery and design studios.",""],["wood-carving","Wood carving","Rustic and warm. Good for furniture and handmade goods.",""],["travel-poster","Vintage poster","Retro classic. Good for heritage food and hotels.",""],["neon-night","Neon night","After-dark mood. Good for bars, supper spots and gyms.",""],["cinematic","Cinematic real","Looks filmed. Good for restaurants and real spaces.",""]]'>
           <div class="st-shops" role="group" aria-label="Kind of shop"><button type="button" class="on" aria-pressed="true" data-shop="">Kopitiam</button><button type="button" aria-pressed="false" data-shop="bakery/">Bakery</button><button type="button" aria-pressed="false" data-shop="salon/">Hair salon</button><button type="button" aria-pressed="false" data-shop="clinic/">Clinic</button></div>
           <div class="st-stage"><img class="st-img on" src="assets/reels/styles/3d-movie.webp" alt="Kopitiam in 3D cartoon movie style" width="540" height="720"><img class="st-img" alt="" width="540" height="720"><button type="button" class="st-arrow st-prev" aria-label="Previous style">‹</button><button type="button" class="st-arrow st-next" aria-label="Next style">›</button><span class="st-badge">Kopitiam</span></div>
@@ -911,7 +981,7 @@ html:not(.js) .ai-pick-head { margin-bottom:20px; }
     <section class="grow" id="grow" aria-labelledby="grow-title">
       <div class="grow-bg" aria-hidden="true"><span class="grow-grid"></span></div>
       <div class="shell">
-        <div class="head rv"><p class="eyebrow">AI for business · beyond reels</p><h2 id="grow-title">Reels are one job. What else is your team still doing by hand?</h2><p class="muted">Tell us one job your team does by hand every week. We’ll show you what AI could take off their plate.</p></div>
+        <div class="head rv"><p class="eyebrow">AI for business · beyond reels</p><h2 id="grow-title">Reels are one job. What else is your team still doing by hand?</h2><p class="muted">Tell us one. We’ll show you what AI could take off their plate.</p></div>
         <ol class="ai-steps rv">
           <li class="ai-card">
             <span class="ai-num" aria-hidden="true">01</span><svg class="ai-art" viewBox="0 0 160 110" aria-hidden="true"><rect class="win" x="14" y="10" width="132" height="90" rx="10"/><circle class="wd" cx="27" cy="22" r="3"/><circle class="wd" cx="37" cy="22" r="3"/><circle class="wd" cx="47" cy="22" r="3"/><rect class="blk b1" x="26" y="36" width="52" height="24" rx="5"/><rect class="blk b2" x="84" y="36" width="50" height="52" rx="5"/><rect class="blk b3" x="26" y="66" width="52" height="22" rx="5"/><path class="spark" d="M126 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>
@@ -935,7 +1005,7 @@ html:not(.js) .ai-pick-head { margin-bottom:20px; }
         <p class="ai-together rv">Use one, or all three together.</p>
         <div class="ai-stage rv">
           <div class="ai-picker">
-            <div class="ai-pick-head"><h3>Take your team to the next level.</h3><p class="ai-pick-sub">Pick what you want them doing next.</p><p class="tap-hint"><span class="hand" aria-hidden="true">👆</span><span><span class="w-t">Tap</span><span class="w-m">Click</span> an option to see the before and after</span></p></div>
+            <div class="ai-pick-head"><h3>Take your team to the next level.</h3><p class="ai-pick-sub">Pick what you want them doing next.</p><p class="tap-hint"><span class="hand" aria-hidden="true">👆</span><span><span class="w-t">Tap</span><span class="w-m">Click</span> one to see before and after</span></p></div>
             <div class="ai-pains" role="group" aria-label="Pick a goal">
               <button type="button" class="ai-pain is-flagship" aria-pressed="false" data-pain="media" data-kind="reels"><span>Make a week of reels in-house</span><em>Flagship</em></button>
               <button type="button" class="ai-pain" aria-pressed="true" data-pain="service" data-kind="demo" data-job="answer customer questions after hours" data-video="assets/ai-demo-service.mp4" data-poster="assets/ai-demo-service-poster.jpg"><span>Answer customer questions after hours</span></button>
@@ -982,11 +1052,8 @@ html:not(.js) .ai-pick-head { margin-bottom:20px; }
       <div class="shell faq-grid">
         <div class="rv"><p class="eyebrow">Questions</p><h2 id="faq-title">Before you decide.</h2><p class="muted">Anything else? <a class="u-link" href="https://wa.me/601110541499?text=Hi%20Aurelion%2C%20I%20saw%20your%20reels%20page%20and%20would%20like%20to%20know%20more.%0ACompany%3A%20%0AWhat%20we%20need%3A%20" target="_blank" rel="noopener" data-track="reels-faq"><span>Ask us on WhatsApp</span><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg></a></p></div>
         <div class="faq">
-          <details open><summary>Which option is right for us?</summary><p>If you pay the HRD levy and have people who can own your content, the course is usually the better deal: your team keeps the skill. If you want reels without spending staff time, choose done for you.</p></details>
-          <details><summary>How do we book?</summary><p>Send us a WhatsApp with what you need and your team size. For the course, we send the details your HR team needs for the HRD Corp application, and you apply before the class. For monthly reels, you send us your photos and we start from there.</p></details>
-          <details><summary>Can you help with more than reels?</summary><p>Yes. We build AI tools for everyday work such as customer replies, sales summaries and invoice checks, train your team to use them, and coach the rollout. <a href="#grow">See examples</a></p></details>
+          <details><summary>Which option is right for us?</summary><p>If you pay the HRD levy and have people who can own your content, the course is usually the better deal: your team keeps the skill. If you want reels without spending staff time, choose done for you.</p></details>
           <details><summary>Do my staff need design or video skills?</summary><p>No. The course starts from setting up the tools and writing the first script. Day 2 uses free AI tools.</p></details>
-          <details><summary>What does the third day add?</summary><p>Day 3 happens after 2 to 3 weeks of real posting. Your team brings its own numbers, learns story videos, makes a week of posts in one sitting, and leaves with a 30-day plan.</p></details>
           <details><summary>Is the coaching required?</summary><p>No. Growth Lab Plus is optional, for teams that want Andy to review their results every week after the course. It is RM10,499 a month, 3 months minimum, and is not HRD Corp claimable.</p></details>
           <details><summary>What happens after the free sample reel?</summary><p>The reel is yours to post. If you want 15 a month, we can start that week. If not, that’s the end of it and we won’t keep messaging you.</p></details>
           <details><summary>Will the reels look like my real shop?</summary><p>We work from your photos, so your colours, products and layout carry over. For product shots where details matter, we use your real photos as they are.</p></details>
@@ -1004,7 +1071,7 @@ html:not(.js) .ai-pick-head { margin-bottom:20px; }
         </div>
         <div class="final-next rv">
           <h3>What happens next</h3>
-          <ol class="book-steps"><li><b>1</b><span>You send the message. It’s already written.</span></li><li><b>2</b><span>We reply on WhatsApp with the details for what you picked.</span></li><li><b>3</b><span>Course: your HR team applies for the HRD Corp grant before the class. Monthly reels: you send photos and we start.</span></li></ol>
+          <ol class="book-steps"><li><b>1</b><span>Send the message. It’s already written.</span></li><li><b>2</b><span>We reply on WhatsApp with the details.</span></li><li><b>3</b><span>Course: HR applies for the grant before class. Reels: send photos and we start.</span></li></ol>
           <p class="book-alt">Prefer to type it yourself?</p>
           <p class="book-links"><a class="u-link" href="https://wa.me/601110541499?text=Hi%20Aurelion%2C%20I%20saw%20your%20reels%20page%20and%20would%20like%20to%20know%20more.%0ACompany%3A%20%0AWhat%20we%20need%3A%20" target="_blank" rel="noopener" data-track="reels-book-number"><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg><span>+60 11-1054 1499</span></a><a class="u-link" href="mailto:andy.tan@aurelion-earth.com">andy.tan@aurelion-earth.com</a></p>
         </div>
@@ -1193,6 +1260,12 @@ Preferred month: </div></div></div>
     }, { rootMargin: "-40% 0px -55% 0px" });
     links.forEach(function (a) { var t = $(a.getAttribute("href")); if (t) sio.observe(t); });
   }
+
+  // folds are closed rows on phones and open blocks on wider screens
+  var foldMq = window.matchMedia("(max-width:560px)");
+  function setFolds() { document.querySelectorAll(".fold").forEach(function (f) { f.open = !foldMq.matches; }); }
+  setFolds();
+  if (foldMq.addEventListener) foldMq.addEventListener("change", setFolds); else foldMq.addListener(setFolds);
 
   // phone dock: two buttons, the gold one fits the section on screen; hidden over the booking desk and the top of the hero
   var dock = $(".dock"), dMain = $(".dock-main", dock), dLbl = $("span", dMain), dSample = $('[data-dock="sample"]', dock);
