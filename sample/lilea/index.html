@@ -2,7 +2,7 @@
 <html lang="ms"><head><meta charset="utf-8">
 <title>LILEA sample homepage</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<link rel="preload" as="image" href="c/c00.webp">
+<link rel="preload" as="image" href="/sample/lilea/c/c00.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Figtree:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:dark;--silk:#1c0733;--plum:#3a1366;--gold:#f2c391;--blush:#f3d3c6;--rose:#a63a5e}
@@ -45,7 +45,7 @@ footer{font-size:14px;line-height:1.6;color:#d9c5ea;padding-block:26px 40px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <div class="strip">Contoh laman utama oleh Aurelion untuk LILEA. Ini bukan laman web rasmi LILEA.</div>
-<div class="hero" id="hero"><div class="view" id="view"><img src="room.webp" alt="Bilik rawatan yang tenang di sebalik tirai sutera ungu, dengan kerusi cuci rambut, lampu hangat dan orkid"><canvas id="steam"></canvas><canvas id="silk"></canvas></div>
+<div class="hero" id="hero"><div class="view" id="view"><img src="/sample/lilea/room.webp" alt="Bilik rawatan yang tenang di sebalik tirai sutera ungu, dengan kerusi cuci rambut, lampu hangat dan orkid"><canvas id="steam"></canvas><canvas id="silk"></canvas></div>
 <header class="w"><a class="brand" href="#hero">LILEA</a><nav><a href="#tempah">Rawatan</a><a href="#cawangan">Cawangan</a><a href="#tempah">Tempahan</a></nav></header>
 <div class="say"><h1>Di sebalik tirai, masa untuk diri sendiri.</h1><p>Salon dan spa Muslimah, khas untuk wanita sahaja. Di Puchong, Puncak Alam dan Kota Warisan.</p><a class="btn" href="#tempah">Tempah sekarang</a></div><p class="pull">Seret untuk gerakkan tirai</p></div>
 <section class="rate"><div class="w"><b>754</b><p>ulasan Google di tiga cawangan, purata 4.8 hingga 4.9 bintang.</p></div></section>
@@ -61,8 +61,8 @@ const fit=(c,W,H)=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRati
 const S=$('silk'),h=$('hero'),N=19;{const g=S.getContext('2d');let m,F=[],f=0,goal=N,busy=true,t0=0,on=false;
 const draw=v=>{if(!F.length)return;const i=Math.floor(v),a=v-i;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,S.width,S.height);g.setTransform(m.s,0,0,m.s,m.x,m.y);g.globalAlpha=1;g.drawImage(F[a>.5&&F[i+1]?i+1:i],0,0,1200,750)};
 const size=()=>{m=fit(S,1200,750);draw(f)};addEventListener('resize',size);size();
-const first=new Image;first.src='c/c00.webp';first.decode().then(()=>{if(!F.length&&!calm){F=[first];draw(0)}});
-Promise.all([...Array(N+1)].map((_,i)=>{const p=new Image;p.src='c/c'+String(i).padStart(2,'0')+'.webp';return p.decode().then(()=>p)})).then(L=>{F=L;if(calm){f=N;busy=false}draw(f);on=true;requestAnimationFrame(tick)});
+const first=new Image;first.src='/sample/lilea/c/c00.webp';first.decode().then(()=>{if(!F.length&&!calm){F=[first];draw(0)}});
+Promise.all([...Array(N+1)].map((_,i)=>{const p=new Image;p.src='/sample/lilea/c/c'+String(i).padStart(2,'0')+'.webp';return p.decode().then(()=>p)})).then(L=>{F=L;if(calm){f=N;busy=false}draw(f);on=true;requestAnimationFrame(tick)});
 const tick=t=>{if(busy){t0||=t;const p=Math.min(1,Math.max(0,(t-t0-450)/2300));f=N*(p<.5?4*p**3:1-(-2*p+2)**3/2);if(p>=1)busy=false}else f+=(goal-f)*.13;draw(f);if(busy||Math.abs(goal-f)>.03)requestAnimationFrame(tick);else on=false};
 const go=v=>{if(busy)return;goal=Math.max(3,Math.min(N,v));if(!on&&F.length>1){on=true;requestAnimationFrame(tick)}};let x0=null;
 h.addEventListener('pointerdown',e=>{if(!e.target.closest('a'))x0=e.clientX});h.addEventListener('pointermove',e=>{if(x0!==null)go(N-Math.abs(e.clientX-x0)/h.clientWidth*30)});for(const k of['pointerup','pointercancel','pointerleave'])h.addEventListener(k,()=>{x0=null;go(N)})}

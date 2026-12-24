@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Carzmo sample homepage</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<link rel="preload" as="image" href="f/f21.webp">
+<link rel="preload" as="image" href="/sample/carzmo/f/f21.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..700&family=Noto+Sans+SC:wght@300;400;700&display=swap">
 <style>
 :root{color-scheme:dark;--bay:#0a0b0e;--steel:#15181e;--white:#f4f3f0;--soft:#b4b9c4;--red:#c9142c}
@@ -12,7 +12,7 @@ a{color:inherit}.w{max-width:1320px;margin:auto;padding-inline:max(5vw,20px)}
 .strip{background:var(--white);color:#15181e;font-size:14px;line-height:1.4;text-align:center;padding:7px 16px;position:relative;z-index:5}
 .hero{position:relative;height:calc(100svh - 34px);min-height:600px;max-height:1050px;overflow:hidden;background:var(--bay);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero .poster{position:absolute;inset:0;background:url(f/f21.webp) 100% 45%/cover no-repeat}
+.hero .poster{position:absolute;inset:0;background:url(/sample/carzmo/f/f21.webp) 100% 45%/cover no-repeat}
 .hero:after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(#0a0b0e00,var(--bay));pointer-events:none}
 header{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding-block:20px}
 .brand{font-weight:700;font-stretch:125%;font-size:26px;line-height:1.1;letter-spacing:-.02em;text-decoration:none}.brand small{display:block;font-weight:400;font-stretch:100%;font-size:14px;letter-spacing:0;margin-top:4px;color:var(--soft)}
@@ -34,7 +34,7 @@ h2{font-weight:500;font-stretch:125%;font-size:clamp(34px,5.2vw,78px);line-heigh
 .wet .w{display:grid;grid-template-columns:1.25fr 1fr;gap:24px 48px;align-items:end;margin-bottom:34px}.wet p{margin:0;font-size:20px;max-width:32em}
 .cmp{position:relative;height:min(62vw,82vh);min-height:430px;overflow:hidden;touch-action:pan-y;background:#200307}
 .cmp canvas,.cmp .old{position:absolute;inset:0;width:100%;height:100%}
-.cmp .old{background:url(b/unco.webp) 50% 60%/cover;clip-path:inset(0 calc(100% - var(--x,46%)) 0 0)}
+.cmp .old{background:url(/sample/carzmo/b/unco.webp) 50% 60%/cover;clip-path:inset(0 calc(100% - var(--x,46%)) 0 0)}
 .cmp i{position:absolute;top:0;bottom:0;left:var(--x,46%);width:3px;margin-left:-1.5px;background:#fff}
 .cmp i:after{content:"";position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 58' fill='none' stroke='%2315181e' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 20l-9 9 9 9M36 20l9 9-9 9'/%3E%3C/svg%3E")}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
@@ -89,7 +89,7 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 const load=(n,p)=>Promise.all([...Array(n)].map((_,i)=>{const m=new Image;m.src=p+String(i).padStart(2,'0')+'.webp';return m.decode().then(()=>m)}));
 const fit=c=>{const d=Math.min(devicePixelRatio||1,2),r=c.getBoundingClientRect();c.width=r.width*d;c.height=r.height*d;return c.getContext('2d')};
 // hero: ceiling lights
-load(22,'f/f').then(F=>{const c=$('car'),h=$('hero'),N=21;let g,f=N,goal=N,busy=!calm,t0=0;
+load(22,'/sample/carzmo/f/f').then(F=>{const c=$('car'),h=$('hero'),N=21;let g,f=N,goal=N,busy=!calm,t0=0;
 const place=()=>{const W=c.width,H=c.height,ph=innerWidth<=820;let s,x,y;if(ph){s=W/(1440*.63);x=-1440*.36*s;y=H*.9-790*s;}else{s=Math.max(W/1440,H/900);x=W-1410*s;y=(H-900*s)*.45}return[x,y,1440*s,900*s,ph]};
 const draw=v=>{const[x,y,w,q,ph]=place(),i=Math.floor(v),a=v-i;g.globalAlpha=1;g.fillStyle='#0a0b0e';g.fillRect(0,0,c.width,c.height);g.drawImage(F[i],x,y,w,q);if(a>.01&&F[i+1]){g.globalAlpha=a;g.drawImage(F[i+1],x,y,w,q);g.globalAlpha=1}
 if(!ph){const l=g.createLinearGradient(x,0,x+w*.2,0);l.addColorStop(0,'#0a0b0e');l.addColorStop(1,'#0a0b0e00');g.fillStyle=l;g.fillRect(x-2,0,w*.2+2,c.height)}if(ph){const l=g.createLinearGradient(0,y,0,y+q*.3);l.addColorStop(0,'#0a0b0e');l.addColorStop(1,'#0a0b0e00');g.fillStyle=l;g.fillRect(0,y-2,c.width,q*.3+2)}};
@@ -101,7 +101,7 @@ h.addEventListener('pointerleave',()=>go(N));h.addEventListener('pointerup',()=>
 // water
 const cut=$('cut'),cmp=$('cmp');cut.oninput=()=>cmp.style.setProperty('--x',cut.value+'%');
 let started=false;new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!started){started=true;wet()}cmp.live=v;cmp.kick&&cmp.kick()},{rootMargin:'300px'}).observe(cmp);
-function wet(){load(10,'b/b').then(B=>{const c=$('wet');let g,k=0,last=0,run=false;const draw=()=>{const W=c.width,H=c.height,s=Math.max(W/1040,H/650),x=(W-1040*s)/2,y=(H-650*s)*.6,n=B.length,span=n-1,i=Math.floor(k)%n,a=k%1;g.globalAlpha=1;g.drawImage(B[i],x,y,1040*s,650*s);if(a>.02){g.globalAlpha=a;g.drawImage(B[(i+1)%n],x,y,1040*s,650*s)}};
+function wet(){load(10,'/sample/carzmo/b/b').then(B=>{const c=$('wet');let g,k=0,last=0,run=false;const draw=()=>{const W=c.width,H=c.height,s=Math.max(W/1040,H/650),x=(W-1040*s)/2,y=(H-650*s)*.6,n=B.length,span=n-1,i=Math.floor(k)%n,a=k%1;g.globalAlpha=1;g.drawImage(B[i],x,y,1040*s,650*s);if(a>.02){g.globalAlpha=a;g.drawImage(B[(i+1)%n],x,y,1040*s,650*s)}};
 const size=()=>{g=fit(c);draw()};addEventListener('resize',size);size();const tick=t=>{const d=Math.min(60,t-last);last=t;k=(k+d*.0075)%B.length;draw();if(cmp.live)requestAnimationFrame(tick);else run=false};cmp.kick=()=>{if(cmp.live&&!run&&!calm){run=true;last=performance.now();requestAnimationFrame(tick)}};cmp.kick()})}
 // price question
 const cars=[['Sedan','轿车','a sedan'],['SUV or MPV','SUV / MPV','an SUV or MPV'],['Sports car','跑车','a sports car'],['EV','电动车','an EV']],jobs=[['9H coating','9H 镀膜','9H coating'],['PPF','PPF 保护膜','PPF'],['Window tint','隔热膜','window tint'],['Interior detailing','内部美容','interior detailing'],['Wash and polish','洗车抛光','wash and polish']];

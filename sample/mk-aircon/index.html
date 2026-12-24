@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>MK Aircon sample homepage</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<link rel="preload" as="image" href="hot.webp">
+<link rel="preload" as="image" href="/sample/mk-aircon/hot.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=DotGothic16&display=swap">
 <style>
 :root{color-scheme:light;--ink:#141c28;--navy:#0b3c86;--red:#cc2215;--ice:#d8effc}
@@ -25,7 +25,7 @@ h1{font-weight:800;font-size:clamp(46px,5.7vw,88px);line-height:.95;letter-spaci
 .msg{background:#fff;color:var(--ink);border-radius:20px 20px 20px 4px;padding:16px 20px;margin:0 0 14px;max-width:470px;min-height:86px;box-shadow:0 18px 40px #0000002b}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border-radius:29px;background:var(--navy);color:#fff;font-weight:700;font-size:19px;text-decoration:none}.btn:hover{background:#082c63}.btn.l{background:#fff;color:var(--ink)}
 :focus-visible{outline:3px solid var(--navy);outline-offset:3px}
-.rem{position:relative;width:clamp(330px,29vw,410px);aspect-ratio:1020/1740;margin:-20px -26px -20px 0;border:0;padding:0;background:url(remote.webp) center/100% 100%;color:var(--ink)}
+.rem{position:relative;width:clamp(330px,29vw,410px);aspect-ratio:1020/1740;margin:-20px -26px -20px 0;border:0;padding:0;background:url(/sample/mk-aircon/remote.webp) center/100% 100%;color:var(--ink)}
 .rem>*{position:absolute;transform:translate(-50%,-50%)}
 .lcd{left:50%;top:22.53%;width:60%;height:14%;font-family:DotGothic16,monospace;color:#14210d;display:grid;grid-template-columns:1fr auto;align-content:space-between;padding:2% 3%;line-height:1}
 .lcd b{font-weight:400;font-size:62px}.lcd span{text-align:right;font-size:16px;line-height:1.35}.lcd p{grid-column:1/-1;margin:0;font-size:18px}
@@ -48,7 +48,7 @@ h1{font-weight:800;font-size:clamp(46px,5.7vw,88px);line-height:.95;letter-spaci
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
 <div class="strip">Sample homepage made by Aurelion for MK Aircon Service. This is not MK Aircon's official website.</div>
-<div class="hero" id="hero"><div class="room" id="room"><img src="hot.webp" alt="A living room in hot orange afternoon sun, with an aircond on the wall"><img class="c" src="cool.webp" alt=""><canvas id="air"></canvas><div class="heat"></div></div>
+<div class="hero" id="hero"><div class="room" id="room"><img src="/sample/mk-aircon/hot.webp" alt="A living room in hot orange afternoon sun, with an aircond on the wall"><img class="c" src="/sample/mk-aircon/cool.webp" alt=""><canvas id="air"></canvas><div class="heat"></div></div>
 <header class="w"><a class="brand" href="#hero">MK Aircon Service</a><a class="call" href="tel:+601162328387">011-6232 8387</a></header>
 <div class="stage w"><div class="say"><h1 id="head">Aircond not cold?</h1><p class="lead" id="lead">Tap your problem. MK is open 24 hours.</p><p class="msg" id="msg" aria-live="polite"></p><a class="btn" id="go" target="_blank" rel="noopener" href="#">Send on WhatsApp</a></div>
 <div class="rem" role="group" aria-label="Choose the aircond problem"><div class="lcd"><b id="t">34°</b><span>24 HOURS<br>PJ + KL</span><p id="l">TAP A PROBLEM</p></div><div id="keys"></div><span class="how">How many units</span><button class="pm" style="left:60.3%" id="less" aria-label="One unit less">−</button><output id="n">1</output><button class="pm" style="left:78.9%" id="plus" aria-label="One unit more">+</button></div></div></div>
