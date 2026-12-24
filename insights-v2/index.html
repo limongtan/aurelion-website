@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aurelion Insights v2 (private test)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #0a0e1f; color: #f4f1e8;
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { width: 100%; max-width: 380px; }
+  h1 { font: 600 34px/1.2 Georgia, serif; margin: 0 0 8px; }
+  p { margin: 0 0 20px; color: #c3c8dc; }
+  label { display: block; margin-bottom: 6px; }
+  input, button { width: 100%; min-height: 48px; border-radius: 10px; font: inherit; padding: 0 14px; }
+  input { background: #121a3a; color: inherit; border: 1px solid #5a659a; }
+  button { margin-top: 12px; background: #e2b84f; color: #14182b; border: 0; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  :focus-visible { outline: 3px solid #e2b84f; outline-offset: 2px; }
+  #status { min-height: 1.6em; margin: 12px 0 0; color: #ffcf9e; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Aurelion Insights</h1>
+  <p>This is a private test. Please type the code you were given.</p>
+  <form id="gate">
+    <label for="code">Test code</label>
+    <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+    <button id="open">Open the test</button>
+  </form>
+  <p id="status" role="status"></p>
+  <noscript><p>Please turn on JavaScript to open the test.</p></noscript>
+</main>
+<script>
+(() => {
+  const page = "https://web-production-5fafc.up.railway.app/api/v1/insights-v2/page", key = "insights-v2-code";
+  const $ = id => document.getElementById(id), box = $("code"), button = $("open"), status = $("status");
+  const keep = value => { try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch { /* asked again next time */ } };
+  const kept = () => { try { return localStorage.getItem(key); } catch { return ""; } };
+
+  async function open(code) {
+    button.disabled = true;
+    status.textContent = "Opening…";
+    let text = "Could not reach the test. Please check your connection and try again.";
+    try {
+      const reply = await fetch(page, {method: "POST", headers: {"X-Insights-V2-Code": code}});
+      if (reply.ok) {
+        const html = await reply.text();
+        keep(code);
+        window.insightsV2Code = code;
+        document.open();
+        document.write(html);
+        document.close();
+        return;
+      }
+      if (reply.status === 403) { keep(""); text = "That code isn't right. Please check it and try again."; }
+      else if (reply.status === 429) text = "Too many tries. Please wait an hour and try again.";
+      else text = "The test is closed right now. Please try again later.";
+    } catch { /* the text above says it */ }
+    status.textContent = text;
+    button.disabled = false;
+    box.focus();
+  }
+
+  $("gate").addEventListener("submit", event => {
+    event.preventDefault();
+    const code = box.value.replace(/[^\x21-\x7e]/g, "");
+    if (code) open(code);
+  });
+  // A link that ends in #CODE opens the test at once. The code never reaches a server log, and leaves the address bar.
+  let given = "";
+  try { given = decodeURIComponent(location.hash.slice(1)).replace(/[^\x21-\x7e]/g, ""); } catch { /* not a code */ }
+  if (location.hash) history.replaceState(null, "", location.pathname);
+  if (given || kept()) { box.value = given || kept(); open(box.value); }
+})();
+</script>
+</body>
+</html>
