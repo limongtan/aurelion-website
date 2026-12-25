@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lynn's Catering sample homepage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="preload" as="image" href="/sample/lynns-catering/plate.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}p,h1,h2,h3{margin:0}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}img{display:block}
+.w{max-width:1200px;margin-inline:auto;padding-inline:22px;width:100%}.strip{background:#fff;color:#222;text-align:center;font-size:13px;line-height:1.35;padding:7px 14px}
+h1,h2{text-wrap:balance}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 24px;font-weight:700;font-size:19px;text-decoration:none}.btn.o{background:none;box-shadow:inset 0 0 0 2.5px currentColor}
+.row{display:flex;gap:10px;margin-top:16px}.row .btn{flex:1 1 auto;white-space:nowrap;padding-inline:14px}fieldset{border:0;margin:26px 0 0;padding:0}legend{padding:0;margin-bottom:10px;font-weight:700}
+.opt{display:flex;flex-wrap:wrap;gap:9px}.opt button{min-height:52px;padding:0 17px;background:#fff;border:2px solid currentColor;font-weight:600}
+.dock{background:var(--dk);color:#fff;position:fixed;inset:auto 0 0;z-index:9;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}.dock.on{transform:none;visibility:visible}.dock .btn{flex:1}.dock .btn.o{flex:0 0 36%}
+footer{font-size:14px;line-height:1.5;padding-block:28px 100px}
+:root{color-scheme:light;--leaf:#0f5132;--deep:#0a3a24;--tur:#f7b80c;--rice:#f3f7ec;--dk:#0a3a24}
+body{margin:0;font:400 18px/1.5 Gabarito,system-ui,sans-serif;color:var(--deep);background:#fff;overflow-x:clip}
+h1,h2,.n{font-weight:800;line-height:1;letter-spacing:-.025em}h2{font-size:clamp(38px,10vw,64px)}
+:focus-visible{outline:3px solid var(--tur);outline-offset:3px;box-shadow:0 0 0 6px var(--deep)}
+.btn{border-radius:999px;background:var(--tur);color:var(--deep)}.btn.o{color:inherit}
+.hero{background:var(--leaf);color:#fff;min-height:calc(100svh - 32px);display:flex;flex-direction:column}
+.brand{display:block;padding:14px 0 10px;font-weight:800;font-size:23px;letter-spacing:-.02em;text-decoration:none}
+.table{flex:1 1 0;min-height:250px;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#3d210c00 0px,#3d210c00 76px,#3d210c8c 76px,#3d210c8c 78px),linear-gradient(100deg,#7d4a22,#96602f 45%,#80501f)}.table .in{position:absolute;inset:0;padding:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center}
+.table img{padding:2px;border-radius:50%;animation:put .28s ease-out}@keyframes put{from{transform:scale(1.5);opacity:0}}
+.count{padding:14px 0 24px}h1{font-size:clamp(26px,8.5vw,40px);white-space:nowrap}
+.num{display:flex;align-items:flex-end;gap:12px;margin-top:4px;color:var(--tur)}.n{font-size:clamp(104px,30vw,130px);line-height:.88;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.num span{font-weight:700;font-size:28px;line-height:1.1;padding-bottom:9px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:48px;margin:6px 0 2px;background:linear-gradient(#ffffff59,#ffffff59) center/100% 8px no-repeat;border-radius:9px;cursor:ew-resize;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;border-radius:50%;background:var(--tur);border:5px solid #fff}input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;background:var(--tur);border:5px solid #fff}
+.sub{font-size:clamp(16px,4.6vw,18px);line-height:1.4}.star{font-weight:700;margin-top:4px}
+.ask{background:var(--rice);padding-block:60px}.opt button{border-radius:999px;border-color:var(--leaf)}.opt button[aria-pressed=true]{background:var(--leaf);color:#fff}
+.chat{margin-top:30px}.msg{background:#d6f5c9;color:#12240f;border-radius:18px 18px 4px 18px;padding:17px 19px;font-size:19px;line-height:1.42}.chat .btn{width:100%;margin-top:14px;background:#0b6b3a;color:#fff}
+.menu{background:var(--tur);padding-block:60px;overflow:hidden;position:relative}.menu .big{width:330px;margin:-24px -120px 26px auto;height:auto;filter:drop-shadow(0 20px 22px #6b4d0055)}.menu p{font-size:20px;margin-top:14px;max-width:26em}
+.kinds{list-style:none;padding:0;margin:22px 0 0;font-weight:700;font-size:clamp(27px,7.4vw,36px);line-height:1.22;letter-spacing:-.02em}
+.say{padding-block:60px}.say p{font-size:20px;margin-top:16px;max-width:30em}.say .src{font-size:15px;margin-top:10px}
+.end{background:var(--leaf);color:#fff;padding-block:60px}.end p{font-size:20px;margin-top:14px}footer{background:var(--rice)}
+@media(min-width:821px){.strip{font-size:14px}.row .btn{flex:none;padding-inline:26px}.dock{display:none}footer{padding-bottom:28px}
+.hero{min-height:min(840px,calc(100svh - 34px));position:relative}.hero>.w{max-width:none;padding-left:max(40px,calc(50vw - 600px))}.brand{font-size:28px;padding-top:24px}.table{border-radius:22px;position:absolute;right:24px;top:24px;bottom:24px;width:54%;min-height:0;flex:none}.count{width:42%;max-width:none;margin:auto 0;padding:0 0 40px}.count.w{margin-left:0}h1{font-size:60px;white-space:normal;max-width:8em}.n{font-size:200px}.num span{font-size:40px;padding-bottom:20px}.sub{font-size:21px}
+.ask,.say,.end{padding-block:96px}.ask .two{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}.menu{padding-block:96px}.menu .big{position:absolute;right:-60px;top:50%;width:620px;margin:-310px 0 0}.menu .w>*{max-width:560px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="strip">Sample by Aurelion. Not Lynn's Catering's official website.</div>
+<div class="hero" id="hero"><div class="w"><a class="brand" href="#hero">Lynn's Catering</a></div><div class="table" id="table" aria-hidden="true"><div class="in" id="in"></div></div>
+<div class="count w"><h1>How many are coming?</h1><div class="num"><b class="n" id="n">20</b><span>people,<br>20 plates</span></div><input type="range" id="many" min="20" max="200" step="5" value="20" aria-label="Number of people">
+<p class="sub">Halal catering, Subang Jaya. Since 2008.</p><p class="star">4.9 stars from 1,177 Google reviews</p><div class="row"><a class="btn" id="top" target="_blank" rel="noopener" href="#">WhatsApp Lynn's</a><a class="btn o" href="tel:+60173299077">Call</a></div></div></div>
+<section class="ask" id="ask"><div class="w two"><div><h2>What are we cooking for?</h2><fieldset><legend>The occasion</legend><div class="opt" id="a"></div></fieldset><fieldset><legend>How to serve it</legend><div class="opt" id="b"></div></fieldset><fieldset><legend>When</legend><div class="opt" id="c"></div></fieldset></div><div class="chat"><p class="msg" id="msg" aria-live="polite"></p><a class="btn" id="go" target="_blank" rel="noopener" href="#">Send to Lynn's on WhatsApp</a></div></div></section>
+<section class="menu"><img class="big" src="/sample/lynns-catering/plate.webp" loading="lazy" width="470" height="470" alt="A plate of fried rice with egg, salad and prawn crackers"><div class="w"><h2>Cooked by a local Muslim chef.</h2><p>JAKIM certified ingredients, and a menu made to suit your guests. From 20 people up.</p><ul class="kinds"><li>Local buffet</li><li>Western buffet</li><li>Fusion buffet</li><li>Bento boxes</li><li>Tea and refreshments</li><li>Raya, iftar and Christmas</li></ul></div></section>
+<section class="say"><div class="w"><h2>1,107 of 1,177 reviews give five stars.</h2><p>229 reviews talk about the helpful staff.</p><p class="src">Google Maps, 25 December 2026.</p></div></section>
+<section class="end"><div class="w"><h2>Tell Lynn's the number. The food comes to you.</h2><p>10, Jalan TP 3/3, Taman Perindustrian Sime UEP, 47620 Subang Jaya</p><div class="row"><a class="btn" href="tel:+60173299077">Call 017-329 9077</a><a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lynn%27s+Catering+Subang+Jaya">Open the map</a></div></div></section>
+<footer><div class="w">Sample by Aurelion Sdn. Bhd. The menus, chef, halal and certification details come from Lynn's Catering's own website, the rating from Google. The plate is a stock photo, not Lynn's food; the finished site would use Lynn's own logo and food photos. Photo: Iosi Pratama, Unsplash.</div></footer>
+<div class="dock" id="dock"><a class="btn" href="#ask">WhatsApp Lynn's</a><a class="btn o" href="tel:+60173299077">Call</a></div>
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const Q={a:[['Birthday','a birthday'],['Baby full moon','a baby full moon'],['Housewarming','a housewarming'],['Seminar','a seminar'],['Festive open house','a festive open house']],b:[['Buffet','a buffet'],['Bento boxes','bento boxes'],['Refreshments','refreshments']],c:[['This month','this month'],['Next month','next month'],['Date not fixed','date not fixed yet']]},S={a:0,b:0,c:1};let N=20;
+const text=()=>`Hi Lynn's, I need ${Q.b[S.b][1]} for ${N} people. It is for ${Q.a[S.a][1]}, ${Q.c[S.c][1]}. What do you suggest, and how much?`;
+const draw=()=>{for(const k in Q)[...$(k).children].forEach((e,i)=>e.setAttribute('aria-pressed',i===S[k]));const m=text();$('msg').textContent=m;$('go').href='https://wa.me/60173299077?text='+encodeURIComponent(m)};
+for(const k in Q){$(k).innerHTML=Q[k].map(x=>`<button type="button">${x[0]}</button>`).join('');[...$(k).children].forEach((e,i)=>e.onclick=()=>{S[k]=i;draw()})}
+const lay=()=>{const t=$('table').getBoundingClientRect(),p=getComputedStyle($('table')),W=(t.width||390)-parseFloat(p.paddingLeft||0)*2,H=t.height||300;let s=0;for(let c=1;c<=N;c++)s=Math.max(s,Math.min(W/c,H/Math.ceil(N/c)));s=Math.floor(s*10)/10-.1;const i=$('in');i.style.inset=`0 ${parseFloat(p.paddingRight||0)}px 0 ${parseFloat(p.paddingLeft||0)}px`;while(i.children.length>N)i.lastChild.remove();while(i.children.length<N){const e=new Image();e.src='/sample/lynns-catering/plate.webp';e.alt='';e.style.rotate=(i.children.length*67%360)+'deg';i.append(e)}for(const e of i.children)e.style.width=e.style.height=s+'px'};
+const set=v=>{N=+v;$('n').textContent=N;$('n').nextElementSibling.innerHTML=`${N>1?'people':'person'},<br>${N} plate${N>1?'s':''}`;$('many').value=Math.max(20,N);lay();draw();$('top').href=$('go').href};
+let own=false;$('many').oninput=e=>{own=true;set(e.target.value)};
+if(calm)set(20);else{const L=[1,1,1,1,1,1,1,1,2,4,6,9,12,16,20];let i=0;set(1);const t=setInterval(()=>{if(own||++i>=L.length)return clearInterval(t);if(L[i]!==N)set(L[i])},150)}
+const top=$('top');for(const b of document.querySelectorAll('.opt button'))b.addEventListener('click',()=>top.href=$('go').href);addEventListener('resize',lay);
+let hid=false,ak=false;const D=()=>$('dock').classList.toggle('on',hid&&!ak);new IntersectionObserver(e=>{hid=!e[0].isIntersecting;D()}).observe($('hero'));new IntersectionObserver(e=>{ak=e[0].isIntersecting;D()}).observe($('ask'));
+}</script></body></html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Maobulous sample homepage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="preload" as="image" href="/sample/maobulous/cat.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@400..900&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}p,h1,h2,h3{margin:0}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}img{display:block}
+.w{max-width:1200px;margin-inline:auto;padding-inline:22px;width:100%}.strip{background:#fff;color:#222;text-align:center;font-size:13px;line-height:1.35;padding:7px 14px}
+h1,h2{text-wrap:balance}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 24px;font-weight:700;font-size:19px;text-decoration:none}.btn.o{background:none;box-shadow:inset 0 0 0 2.5px currentColor}
+.row{display:flex;gap:10px;margin-top:16px}.row .btn{flex:1 1 auto;white-space:nowrap;padding-inline:14px}fieldset{border:0;margin:26px 0 0;padding:0}legend{padding:0;margin-bottom:10px;font-weight:700}
+.opt{display:flex;flex-wrap:wrap;gap:9px}.opt button{min-height:52px;padding:0 17px;background:#fff;border:2px solid currentColor;font-weight:600}
+.dock{background:var(--dk);color:#fff;position:fixed;inset:auto 0 0;z-index:9;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}.dock.on{transform:none;visibility:visible}.dock .btn{flex:1}.dock .btn.o{flex:0 0 36%}
+footer{font-size:14px;line-height:1.5;padding-block:28px 100px}
+:root{color-scheme:light;--coc:#3a2116;--pea:#ff8f6b;--blu:#ffdcd2;--milk:#fff6f3;--dk:#3a2116}
+body{margin:0;font:500 18px/1.5 Nunito,system-ui,sans-serif;color:var(--coc);background:#fff;overflow-x:clip}
+h1,h2,h3,.name{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.01em}h2{font-size:clamp(35px,9.4vw,58px)}
+:focus-visible{outline:3px solid var(--pea);outline-offset:3px}
+.btn{border-radius:18px;background:var(--pea);color:var(--coc);font-weight:800}.btn.o{color:inherit}
+.hero{position:relative;min-height:calc(100svh - 32px);background:#241912;color:#fff;overflow:hidden;display:flex;flex-direction:column}
+.hero>img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 150px);object-fit:cover;object-position:54% 0}
+.hero:after{content:"";position:absolute;inset:36% 0 0;background:linear-gradient(#24191200,#241912e6 38%,#241912 60%)}
+.hero>div{position:relative;z-index:2}.brand{display:inline-block;padding-top:14px;font:400 25px/1.2 Caprasimo,serif;text-decoration:none}
+.say{margin-top:auto;padding-bottom:22px}h1{font-size:clamp(32px,9.6vw,46px);white-space:nowrap}.sub{font-size:18px;margin-top:4px}
+.card{position:relative;background:var(--blu);color:var(--coc);border-radius:22px;padding:16px 20px 14px;margin-top:14px}
+.card label{display:block;font-weight:800;font-size:16px;line-height:1.3}.card:before{content:"";position:absolute;right:20px;top:16px;width:26px;height:26px;border-radius:50%;background:#241912}
+.name{display:block;width:100%;border:0;border-bottom:3px dashed #3a211680;border-radius:0;background:none;font-size:clamp(44px,13vw,58px);height:1.25em;padding:0;color:var(--coc);outline-offset:6px}.name::placeholder{color:var(--coc);opacity:1}
+.card small{display:block;font-size:15px;font-weight:700;margin-top:8px}.star{font-weight:800;margin-top:12px}.say .row{margin-top:12px}
+.ask{background:var(--milk);padding-block:60px}.opt button{border-radius:16px;font-weight:700;border-color:var(--coc)}.opt button[aria-pressed=true]{background:var(--coc);color:#fff}
+.chat{margin-top:30px;background:var(--blu);border-radius:24px;padding:18px}.msg{background:#fff;border-radius:18px 18px 4px 18px;padding:16px 18px;font-size:19px;line-height:1.42}.chat .btn{width:100%;margin-top:14px;background:#0b6b3a;color:#fff}
+.rooms{padding-block:60px;background:var(--pea)}.room{margin-top:30px}.room h3{font-size:30px}.room p{margin-top:2px;font-size:18px;line-height:1.4}.floor{display:flex;align-items:flex-end;gap:7px;background:var(--milk);border:4px solid var(--coc);border-radius:18px;padding:12px 9px 0;height:92px;margin-bottom:12px}.floor{gap:5px;padding-inline:9px;justify-content:space-evenly}.floor i{flex:0 1 48px;height:58px;border-radius:26px 26px 0 0;background:url(/sample/maobulous/cat.webp) 46.5% 13%/118px auto}
+.room:nth-of-type(1) .floor{width:46%}.room:nth-of-type(2) .floor{width:76%}
+.care{padding-block:60px}.care ul{list-style:none;margin:20px 0 0;padding:0}.care li{font-size:20px;line-height:1.35;padding:13px 0;border-bottom:2px solid #3a21161f}.care p{margin-top:20px;font-size:18px}
+.end{background:var(--coc);color:#fff;padding-block:60px}.end h3{font-size:28px;margin-top:26px}.end p{font-size:18px;margin-top:6px}footer{background:var(--milk)}
+@media(min-width:821px){.strip{font-size:14px}.row .btn{flex:none;padding-inline:26px}.dock{display:none}footer{padding-bottom:28px}
+.hero{min-height:min(860px,calc(100svh - 34px));background:#241912}.hero>img{left:auto;right:0;width:62%;height:100%;object-position:50% 22%}.hero:after{inset:0 auto 0 38%;width:26%;background:linear-gradient(90deg,#241912,#24191200)}.brand{font-size:32px;padding-top:26px}.say{margin-block:auto;padding-bottom:50px}.say>*{max-width:500px}h1{font-size:76px;white-space:normal}h1 span{display:block}.sub{font-size:21px;margin-top:10px}.card{margin-top:26px;padding:24px 28px}.name{font-size:76px}
+.ask,.rooms,.care,.end{padding-block:96px}.ask .two{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}.trio{display:grid;grid-template-columns:3fr 5fr 7fr;gap:28px;align-items:end;margin-top:20px}.room .floor,.room:nth-of-type(1) .floor,.room:nth-of-type(2) .floor{width:100%;height:130px;padding:16px 16px 0}.floor i{flex-basis:62px;height:72px;background-size:146px auto}.care .w,.end .pair{display:grid;grid-template-columns:1fr 1fr;gap:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="strip">Sample by Aurelion. Not Maobulous's official website.</div>
+<div class="hero" id="hero"><img src="/sample/maobulous/cat.webp" width="1170" height="1696" alt="A fluffy ginger cat looking straight at you"><div class="w"><a class="brand" href="#hero">Maobulous</a></div>
+<div class="say w"><h1>No cages. <span>No dogs.</span></h1><p class="sub">A cat hotel in Subang Jaya and KL.</p><div class="card"><label for="cat">This suite is reserved for</label><input class="name" id="cat" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Mochi"><small>Type your cat's name</small></div>
+<p class="star">4.9 stars from 1,023 Google reviews</p><div class="row"><a class="btn" id="top" target="_blank" rel="noopener" href="#">WhatsApp us</a><a class="btn o" href="#ask">Pick a suite</a></div></div></div>
+<section class="ask" id="ask"><div class="w two"><div><h2 id="ti">When is Mochi checking in?</h2><fieldset><legend>How many cats</legend><div class="opt" id="a"></div></fieldset><fieldset><legend>How long</legend><div class="opt" id="b"></div></fieldset><fieldset><legend>Which branch</legend><div class="opt" id="c"></div></fieldset></div><div class="chat"><p class="msg" id="msg" aria-live="polite"></p><a class="btn" id="go" target="_blank" rel="noopener" href="#">Send on WhatsApp</a></div></div></section>
+<section class="rooms"><div class="w"><h2>A suite with a door, never a cage.</h2><div class="trio"><div class="room"><div class="floor"><i></i><i></i></div><h3>Citrine</h3><p>Up to 2 cats</p></div><div class="room"><div class="floor"><i></i><i></i><i></i><i></i></div><h3>Lapis</h3><p>Up to 4 cats, with a scratching post</p></div><div class="room"><div class="floor"><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Ruby</h3><p>Up to 6 cats, with a drinking waterfall and a window seat</p></div></div></div></section>
+<section class="care"><div class="w"><div><h2>What every guest gets</h2></div><div><ul><li>Separate corners to rest, eat and use the litter</li><li>Private playtime and soothing music</li><li>Air-conditioning and filtered water</li><li>Free flow of grain-free food</li><li>A secured building, day and night</li><li>Spa and grooming before going home</li></ul><p>302 Google reviews in Subang Jaya mention the friendly staff. Maobulous has a certified feline CPR and first aider, and is a member of the International Boarding and Pet Services Association.</p></div></div></section>
+<section class="end"><div class="w"><h2>Two branches, open 10 am to 7 pm daily</h2><div class="pair"><div><h3>Subang Jaya</h3><p>4.9 stars, 1,023 Google reviews</p><p>27-1 and 27-2, Jalan SS 18/6, 47500 Subang Jaya</p><div class="row"><a class="btn" href="tel:+60374940601">03-7494 0601</a><a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Maobulous+Cat+Boutique+Hotel+Subang+Jaya">Map</a></div></div><div><h3>Kuala Lumpur</h3><p>4.9 stars, 273 Google reviews</p><p>G-22, Maxim Citylights, 25 Jalan Sentul Pasar, 51000 KL</p><div class="row"><a class="btn" href="tel:+60323362148">03-2336 2148</a><a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Maobulous+Cat+Boutique+Hotel+KL">Map</a></div></div></div></div></section>
+<footer><div class="w">Sample by Aurelion Sdn. Bhd. Suites, care, hours and memberships come from Maobulous's own website, the ratings from Google on 25 December 2026. The cat is a stock photo, not a Maobulous guest; the finished site would use Maobulous's own logo, cats and suites. The name you type stays on your phone until you send the message. Photo: zhang kaiyv, Unsplash.</div></footer>
+<div class="dock" id="dock"><a class="btn" href="#ask">WhatsApp Maobulous</a><a class="btn o" href="tel:+60374940601">Call</a></div>
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const Q={a:[['1 cat','1 cat'],['2 cats','2 cats'],['3 or 4 cats','3 or 4 cats'],['5 or 6 cats','5 or 6 cats']],b:[['1 to 4 nights','1 to 4 nights'],['5 to 9 nights','5 to 9 nights'],['10 nights or more','10 nights or more']],c:[['Subang Jaya'],['Kuala Lumpur']]},S={a:0,b:0,c:0},I=$('cat'),R=['Citrine','Citrine','Lapis','Ruby'];
+const who=()=>I.value.trim(),text=()=>`Hi Maobulous, I'd like to book ${who()?'a stay for '+who():'a stay for my cat'}: ${Q.a[S.a][1]}, ${Q.b[S.b][1]}, at ${Q.c[S.c][0]}. Is a ${R[S.a]} suite free, and how much?`;
+const draw=()=>{for(const k in Q)[...$(k).children].forEach((e,i)=>e.setAttribute('aria-pressed',i===S[k]));const m=text();$('msg').textContent=m;$('go').href='https://wa.me/60183616888?text='+encodeURIComponent(m)};
+for(const k in Q){$(k).innerHTML=Q[k].map(x=>`<button type="button">${x[0]}</button>`).join('');[...$(k).children].forEach((e,i)=>e.onclick=()=>{S[k]=i;draw();$('top').href=$('go').href})}
+const all=()=>{$('ti').textContent=who()?`When is ${who()} checking in?`:'When is your cat checking in?';draw();$('top').href=$('go').href};I.oninput=all;all();
+if(!calm){const L=['Mochi','Oyen','Luna','Milo'];let i=0,k=5,d=-1;const t=setInterval(()=>{if(who()||document.activeElement===I){I.placeholder='';return clearInterval(t)}k+=d;if(k<0){d=1;k=0;i=(i+1)%L.length}if(k>L[i].length+9)d=-1,k=L[i].length;I.placeholder=L[i].slice(0,k)+(k<L[i].length?'|':'')},170)}
+let hid=false,ak=false;const D=()=>$('dock').classList.toggle('on',hid&&!ak);new IntersectionObserver(e=>{hid=!e[0].isIntersecting;D()}).observe($('hero'));new IntersectionObserver(e=>{ak=e[0].isIntersecting;D()}).observe($('ask'));
+}</script></body></html>
