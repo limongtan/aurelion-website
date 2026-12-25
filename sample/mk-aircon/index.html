@@ -2,83 +2,83 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>MK Aircon sample homepage</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<link rel="preload" as="image" href="/sample/mk-aircon/hot.webp">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=DotGothic16&display=swap">
+<link rel="preload" as="image" href="/sample/mk-aircon/unit.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <style>
-:root{color-scheme:light;--ink:#141c28;--navy:#0b3c86;--red:#cc2215;--ice:#d8effc}
+:root{color-scheme:light;--ink:#06234d;--blue:#0a63d8;--sky:#7fd0f7;--sun:#ffd22e;--ice:#e9f7fe}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);background:#fff;font:400 18px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}.w{max-width:1320px;margin:auto;padding-inline:max(5vw,20px)}
-.strip{background:var(--ink);color:#fff;text-align:center;font-size:14px;line-height:1.4;padding:7px 16px;position:relative;z-index:5}
-.hero{position:relative;overflow:hidden;background:#ee8424;color:#2a1204;transition:color 1.2s,background 1.6s}
-.hero.cool{color:#0a2a55;background:#a5d6ee}
-.room{position:absolute;inset:0;overflow:hidden}.room img,.room canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px,100%) var(--py,30%)}
-.room .c{opacity:0;transition:opacity 1.7s}.cool .room .c{opacity:1}
-.heat{position:absolute;inset:0;background:radial-gradient(70% 90% at 78% 40%,#ff8a1f66,#ff6a0000);transition:opacity 1.4s;mix-blend-mode:screen}.cool .heat{opacity:0}
-header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:18px}
-.brand{font-weight:800;font-size:25px;letter-spacing:-.025em;text-decoration:none}
-.call{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:25px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;flex:none}.call:hover{background:#000}
-.stage{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;min-height:min(760px,calc(100svh - 120px));padding-bottom:36px}
-.say{padding-top:min(24vw,330px)}
-h1{font-weight:800;font-size:clamp(46px,5.7vw,88px);line-height:.95;letter-spacing:-.055em;margin:0 0 16px;text-wrap:balance}
-.lead{font-size:clamp(19px,1.6vw,23px);line-height:1.4;margin:0 0 22px;max-width:23em}
-.msg{background:#fff;color:var(--ink);border-radius:20px 20px 20px 4px;padding:16px 20px;margin:0 0 14px;max-width:470px;min-height:86px;box-shadow:0 18px 40px #0000002b}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border-radius:29px;background:var(--navy);color:#fff;font-weight:700;font-size:19px;text-decoration:none}.btn:hover{background:#082c63}.btn.l{background:#fff;color:var(--ink)}
-:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
-.rem{position:relative;width:clamp(330px,29vw,410px);aspect-ratio:1020/1740;margin:-20px -26px -20px 0;border:0;padding:0;background:url(/sample/mk-aircon/remote.webp) center/100% 100%;color:var(--ink)}
-.rem>*{position:absolute;transform:translate(-50%,-50%)}
-.lcd{left:50%;top:22.53%;width:60%;height:14%;font-family:DotGothic16,monospace;color:#14210d;display:grid;grid-template-columns:1fr auto;align-content:space-between;padding:2% 3%;line-height:1}
-.lcd b{font-weight:400;font-size:62px}.lcd span{text-align:right;font-size:16px;line-height:1.35}.lcd p{grid-column:1/-1;margin:0;font-size:18px}
-#keys{inset:0;transform:none;pointer-events:none}.k{white-space:nowrap;pointer-events:auto;width:31.4%;height:8.7%;border:0;border-radius:20px/21px;background:none;font:500 16px/1.15 Rubik,sans-serif;color:var(--ink);cursor:pointer;padding:0 4px}
-.k:hover{background:#ffffff73}.k[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:inset 0 5px 10px #00000073}
-.pm{width:12.3%;height:7.2%;border:0;border-radius:50%;background:none;color:#fff;font:700 26px/1 Rubik,sans-serif;cursor:pointer;top:78.5%}.pm:hover{background:#ffffff33}
-.how{left:29%;top:78.5%;width:34%;font-weight:500;font-size:16px;line-height:1.2}output{left:69.6%;top:78.5%;font-weight:700;font-size:22px}
-.trust{display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding-block:clamp(44px,6vw,84px)}.trust b{font-weight:800;font-size:clamp(100px,17vw,230px);line-height:.8;letter-spacing:-.075em}.trust p{margin:0;font-size:clamp(21px,2.2vw,30px);line-height:1.3;max-width:18em}
-.navy{background:var(--navy);color:#fff;padding-block:clamp(50px,7vw,96px)}h2{font-weight:800;font-size:clamp(34px,4.8vw,66px);line-height:1;letter-spacing:-.045em;margin:0;text-wrap:balance}
-.svc{list-style:none;margin:34px 0 0;padding:0}.svc li{display:grid;grid-template-columns:.8fr 1.2fr;gap:4px 30px;align-items:baseline;padding:20px 0;border-top:1px solid #ffffff4d}.svc b{font-weight:700;font-size:clamp(24px,2.7vw,36px);letter-spacing:-.025em;line-height:1.15}
-.area{background:var(--ice);padding-block:clamp(50px,7vw,96px)}.area p{font-weight:700;font-size:clamp(26px,3.7vw,50px);line-height:1.2;letter-spacing:-.035em;margin:22px 0 0}
-.end{padding-block:clamp(50px,7vw,96px)}.end .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.end .l{box-shadow:inset 0 0 0 2px var(--ink)}
-.src{font-size:15px;margin:0;color:#4b5666}footer{background:var(--ink);color:#d3dbe6;font-size:14px;line-height:1.6;padding-block:24px 90px}
-.night{display:none}
-@media(max-width:820px){.room{height:300px;bottom:auto}.room img,.room canvas{height:330px}.room:after{content:"";position:absolute;inset:auto 0 -1px;height:130px;background:linear-gradient(#ee842400,#ee8424);transition:opacity 1.6s}.room:before{content:"";position:absolute;z-index:1;inset:auto 0 -1px;height:130px;background:linear-gradient(#a5d6ee00,#a5d6ee);opacity:0;transition:opacity 1.6s}.cool .room:after{opacity:0}.cool .room:before{opacity:1}
-.room img,.room canvas{--px:55%;--py:0%}header .call{min-height:46px;padding:0 16px;font-size:16px}.brand{font-size:21px}
-.stage{display:block;padding-top:104px;min-height:0}.say{display:contents}h1{font-size:clamp(36px,10.9vw,60px);margin:0 0 8px}.lead{font-size:18px;margin-bottom:0}
-.rem{width:min(100%,372px);margin:-14px auto -20px}.lcd b{font-size:54px}.k{font-size:15.5px}.msg{max-width:none;margin-top:6px}.btn{width:100%}.svc li{grid-template-columns:1fr}
-.night{display:flex;position:fixed;z-index:9;left:12px;right:12px;bottom:12px;min-height:54px;border-radius:27px;background:var(--red);color:#fff;font-weight:700;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 30px #00000059;transform:translateY(90px);transition:transform .3s}.night.on{transform:none}.end .btn{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font:400 18px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2,.clock,.brand,.pay{font-weight:800;line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1200px;margin:auto;padding-inline:22px}
+.strip{background:#fff;text-align:center;font-size:13px;line-height:1.35;padding:7px 14px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 24px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.btn.o{background:none;box-shadow:inset 0 0 0 2.5px currentColor;color:inherit}
+.hero{position:relative;min-height:calc(100svh - 32px);background:linear-gradient(#4fb9f0,#a9e0fb 70%);overflow:hidden;display:flex;flex-direction:column}
+.night .hero{background:linear-gradient(#04183a,#0b3f8f 78%);color:#fff}.hero .btn:not(.o),.night .hero .btn:not(.o){background:#0b7a40;color:#fff;font-size:20px}.hero .row{flex-wrap:nowrap}.night .hero .btn.o{background:none;color:#fff}
+.hero>.w{width:100%}
+.brand{position:relative;z-index:3;display:block;padding-top:16px;font-size:22px;letter-spacing:-.01em;text-decoration:none}
+.unit{position:relative;height:196px;margin-top:-8px}
+.unit img{position:absolute;right:-34px;top:0;width:344px;height:auto;filter:drop-shadow(0 18px 18px #03173a55)}
+.air{position:absolute;right:20px;top:128px;width:320px;height:250px;background:radial-gradient(closest-side,#ffffff6b,#ffffff00);transform:rotate(-14deg);animation:air 4s ease-in-out infinite alternate}
+@keyframes air{from{opacity:.55}to{opacity:1}}
+.say{position:relative;z-index:2;margin-top:auto;padding-bottom:26px}
+.now{font-size:20px;font-weight:700;line-height:1.2;margin-bottom:8px}.clock{font-size:clamp(100px,30.5vw,136px);line-height:.86;font-stretch:84%;font-variant-numeric:tabular-nums;letter-spacing:-.05em;white-space:nowrap}
+.clock small{font-size:.32em;letter-spacing:-.02em;margin-left:.12em}
+h1{font-size:clamp(33px,9vw,40px);margin-top:14px}
+.sub{margin-top:10px;font-size:18px;line-height:1.4}
+.pay{display:block;margin:16px -22px 0;background:var(--sun);color:var(--ink);font-size:clamp(19px,5.35vw,23px);line-height:1.15;letter-spacing:-.02em;white-space:nowrap;padding:12px 22px}
+.star{margin-top:13px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row .btn{flex:1 1 auto}
+h2{font-size:clamp(38px,10vw,68px)}
+.ask{padding-block:60px;background:var(--ice)}
+fieldset{border:0;margin:26px 0 0;padding:0}legend{padding:0;margin-bottom:10px;font-weight:700}
+.opt{display:flex;flex-wrap:wrap;gap:9px}.opt button{min-height:52px;padding:0 17px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-weight:600}
+.opt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.chat{margin-top:30px;background:#dfeadf;border-radius:18px;padding:18px}
+.msg{background:#d8f7cf;color:#10230f;border-radius:14px 14px 3px 14px;padding:15px 17px;font-size:19px;line-height:1.4;margin-left:26px}
+.chat .btn{width:100%;margin-top:14px;background:#0b6b3a}
+.same{background:var(--sun);padding-block:60px 66px}.same p{font-size:20px;margin-top:16px;max-width:30em}
+.slips{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:34px}.slips b.eq{font-size:54px;line-height:1}
+.slip{flex:1;max-width:260px;background:#fff;padding:18px 16px 26px;box-shadow:0 14px 26px #7a5a0033;border-bottom:7px dotted var(--sun)}
+.slip:first-child{transform:rotate(-3deg)}.slip:last-child{transform:rotate(2.5deg)}
+.slip span{display:block;font-weight:700;font-size:19px}.slip i{display:block;height:7px;border-radius:4px;background:#d5e2ec;margin-top:11px}.slip i:nth-of-type(2){width:66%}
+.slip em{display:block;margin-top:18px;font:800 26px/1 Archivo,sans-serif;border-top:2.5px solid var(--ink);padding-top:12px}
+.five{background:var(--ink);color:#fff;padding-block:60px}.barr{display:flex;height:64px;margin:26px 0 14px;border-radius:10px;overflow:hidden;background:#45608a}.barr i{width:98.05%;background:var(--sun);color:var(--ink);font:800 22px/64px Archivo,sans-serif;padding-left:16px}
+.five p{font-size:20px;max-width:32em}.five .src{font-size:15px;margin-top:12px}
+.does img{display:block;width:100%;height:220px;object-fit:cover}.does .w{padding-block:44px 60px}
+.does ul{list-style:none;margin:20px 0 0;padding:0}.does li{padding:14px 0;border-bottom:2px solid #06234d26;font-size:19px;line-height:1.35}.does li b{display:block;font-size:22px}
+.end{background:var(--blue);color:#fff;padding-block:60px}.end p{margin-top:14px;font-size:20px}.end .btn{background:#fff;color:var(--ink)}.end .btn.o{background:none;color:#fff}
+footer{background:var(--ice);font-size:14px;padding-block:28px 100px}
+.dock{position:fixed;inset:auto 0 0;z-index:9;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}.dock.on{transform:none;visibility:visible}.dock .btn{flex:1;background:var(--sun);color:var(--ink)}.dock .btn.o{background:none;color:#fff;flex:0 0 40%}
+@media(min-width:821px){
+.strip{font-size:14px}.hero{min-height:min(840px,calc(100svh - 34px))}.brand{font-size:28px;padding-top:24px}
+.hero>.unit{position:absolute;right:0;top:70px;height:auto;width:48%;margin:0;padding:0}.unit img{position:relative;right:-30px;width:100%}.air{right:auto;left:2%;top:62%;width:84%;height:80%}
+.say{margin-block:auto;padding-block:20px 50px}.clock{font-size:clamp(150px,15.5vw,224px)}h1{font-size:clamp(46px,4.4vw,62px);margin-top:20px}.sub{font-size:21px}.pay{display:inline-block;font-size:30px;padding:14px 26px 14px 0;margin:22px 0 0;position:relative}.pay:before{content:"";position:absolute;inset:0 100% 0 -100vw;background:inherit}.row .btn{flex:none}
+.ask,.same,.five,.end{padding-block:96px}.ask .two{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}.chat{padding:26px}
+.same .w{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.slips{margin:0}
+.does{display:grid;grid-template-columns:1fr 1fr}.does img{height:100%}.does .w{margin:0;padding:80px 60px}footer{padding-bottom:28px}.dock{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.air{animation:none}.dock{transition:none}}
 </style></head><body>
-<div class="strip">Sample homepage made by Aurelion for MK Aircon Service. This is not MK Aircon's official website.</div>
-<div class="hero" id="hero"><div class="room" id="room"><img src="/sample/mk-aircon/hot.webp" alt="A living room in hot orange afternoon sun, with an aircond on the wall"><img class="c" src="/sample/mk-aircon/cool.webp" alt=""><canvas id="air"></canvas><div class="heat"></div></div>
-<header class="w"><a class="brand" href="#hero">MK Aircon Service</a><a class="call" href="tel:+601162328387">011-6232 8387</a></header>
-<div class="stage w"><div class="say"><h1 id="head">Aircond not cold?</h1><p class="lead" id="lead">Tap your problem. MK is open 24 hours.</p><p class="msg" id="msg" aria-live="polite"></p><a class="btn" id="go" target="_blank" rel="noopener" href="#">Send on WhatsApp</a></div>
-<div class="rem" role="group" aria-label="Choose the aircond problem"><div class="lcd"><b id="t">34°</b><span>24 HOURS<br>PJ + KL</span><p id="l">TAP A PROBLEM</p></div><div id="keys"></div><span class="how">How many units</span><button class="pm" style="left:60.3%" id="less" aria-label="One unit less">−</button><output id="n">1</output><button class="pm" style="left:78.9%" id="plus" aria-label="One unit more">+</button></div></div></div>
-<section><div class="w trust"><b>5.0</b><p>from 256 Google reviews. 251 of them give five stars. Customers most often mention the friendly technicians and the fast response.</p></div></section>
-<section class="navy"><div class="w"><h2>What MK does</h2><ul class="svc"><li><b>Normal service</b><span>Regular cleaning, so your aircond stays cold.</span></li><li><b>Chemical wash</b><span>A deep clean when a normal service is not enough.</span></li><li><b>Gas top-up</b><span>For a unit that runs but blows warm air.</span></li><li><b>Repair</b><span>Water leaks and other breakdowns, at your home or office.</span></li><li><b>Installation</b><span>New units for homes, offices and shop lots.</span></li></ul></div></section>
-<section class="area"><div class="w"><h2>Where MK works</h2><p>Kelana Jaya, Petaling Jaya, SS2, Ara Damansara, Subang Jaya, Shah Alam, Mont Kiara, Cheras, Klang, Bangi and Kuala Lumpur.</p></div></section>
-<section class="end"><div class="w"><h2>Too hot to wait?</h2><div class="row"><a class="btn" href="tel:+601162328387">Call 011-6232 8387</a><a class="btn l" target="_blank" rel="noopener" href="https://wa.me/601162328387">WhatsApp</a><a class="btn l" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=MK+Aircon+Service+Kelana+Jaya">Jalan SS 6/1, Kelana Jaya</a></div><p class="src" style="margin-top:30px">Reviews counted on Google Maps, 24 December 2026.</p></div></section>
-<footer><div class="w">Sample by Aurelion Sdn. Bhd. Services and areas come from MK Aircon's own website and Google listing. The room and the remote are computer pictures; the finished site would add MK's own photos.</div></footer>
-<a class="night" id="night" href="tel:+601162328387">Call MK now, 24 hours</a>
+<div class="strip">Sample by Aurelion. Not MK Aircon's official website.</div>
+<div class="hero" id="hero"><div class="w"><a class="brand" href="#hero">MK Aircon Service</a></div>
+<div class="unit w"><img src="/sample/mk-aircon/unit.webp" alt="A white wall mounted aircond"><i class="air" aria-hidden="true"></i></div>
+<div class="say w"><p class="now">Right now, in PJ</p><div class="clock" id="clock">24 h</div><h1 id="h1">Aircond not cold?<br>MK is open now.</h1><p class="sub">Repair, cleaning and installation in PJ and KL, 24 hours a day.</p><b class="pay">What we quote is what you pay.</b><p class="star">5.0 stars from 256 Google reviews</p>
+<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/601162328387?text=Hi%20MK%2C%20I%20need%20help%20with%20my%20aircond.%20When%20can%20you%20come%2C%20and%20how%20much%3F">WhatsApp MK</a><a class="btn o" href="tel:+601162328387">Call MK</a></div></div></div>
+<section class="ask" id="ask"><div class="w two"><div><h2>Three taps. Your message is ready.</h2><fieldset><legend>What is wrong?</legend><div class="opt" id="a"></div></fieldset><fieldset><legend>Where is it?</legend><div class="opt" id="b"></div></fieldset><fieldset><legend>Which area?</legend><div class="opt" id="c"></div></fieldset></div>
+<div class="chat"><p class="msg" id="msg" aria-live="polite"></p><a class="btn" id="go" target="_blank" rel="noopener" href="#">Send to MK on WhatsApp</a></div></div></section>
+<section class="same"><div class="w"><div><h2>The quote is the bill.</h2><p>MK tells you the price first. No hidden charges after the work is done.</p></div><div class="slips" role="img" aria-label="A quote and a bill showing the same amount"><div class="slip"><span>Quote</span><i></i><i></i><em>RM •••</em></div><b class="eq">=</b><div class="slip"><span>Bill</span><i></i><i></i><em>RM •••</em></div></div></div></section>
+<section class="five"><div class="w"><h2>251 of 256 reviews give five stars.</h2><div class="barr"><i style="font-style:normal">251 five-star reviews</i></div><p>Customers most often mention the friendly technicians and the fast response.</p><p class="src">Google Maps, 24 December 2026.</p></div></section>
+<section class="does"><img src="/sample/mk-aircon/tech.webp" loading="lazy" alt="A technician checks the gas pressure of an outdoor aircond unit"><div class="w"><h2>What MK does</h2><ul><li><b>Normal service</b>Regular cleaning for home and office units</li><li><b>Chemical wash</b>A deep clean when a normal service is not enough</li><li><b>Gas top-up</b>For a unit that runs but blows warm air</li><li><b>Repair</b>Water leaks and other breakdowns, all major brands</li><li><b>Installation</b>New units for homes, offices and shop lots</li></ul></div></section>
+<section class="end"><div class="w"><h2 id="end">Open now, and at 3 in the morning.</h2><p>Jalan SS 6/1, Kelana Jaya. MK also comes to Subang Jaya, Shah Alam, Mont Kiara, Cheras, Klang and Bangi.</p><div class="row"><a class="btn" href="tel:+601162328387">Call 011-6232 8387</a><a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=MK+Aircon+Service+Kelana+Jaya">Open the map</a></div></div></section>
+<footer><div class="w">Sample by Aurelion Sdn. Bhd. Services, areas, hours and the price promise come from MK Aircon's own website and Google listing. The aircond and the technician are stock photos, not MK's work or team; the finished site would use MK's own logo and photos. Photos: NEOSiAM and José Andrés Pacheco Cortes, Pexels.</div></footer>
+<div class="dock" id="dock"><a class="btn" href="#ask">WhatsApp MK</a><a class="btn o" href="tel:+601162328387">Call</a></div>
 <script>{
-const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=$('hero');
-const P=[['Not cold','my aircond is not cold','Aircond not cold?','NOT COLD',50.95],['Leaking water','my aircond is leaking water','Water dripping again?','WATER LEAK'],['Noisy','my aircond is very noisy','Aircond too noisy?','NOISY'],['Bad smell','my aircond smells bad','Aircond smells bad?','BAD SMELL'],['Service only','I want a normal aircond service','Time for a service?','SERVICE'],['Install new','I want a new aircond installed','Need a new aircond?','INSTALL']];
-let p=-1,n=1,T=34,timer,leak=0;
-const temp=(to,ms)=>{clearInterval(timer);const s=Math.sign(to-T);if(!s)return;timer=setInterval(()=>{T+=s;$('t').textContent=T+'°';if(T===to)clearInterval(timer)},ms/Math.abs(to-T))};
-const cool=on=>{hero.classList.toggle('cool',on);temp(on?20:34,on?1600:1000);air.on=on};
-$('keys').innerHTML=P.map((x,i)=>`<button type="button" class="k" style="position:absolute;transform:translate(-50%,-50%);left:${i%2?67.65:32.35}%;top:${40.95+11.49*(i>>1)}%" aria-pressed="false">${x[0]}</button>`).join('');
-const keys=[...$('keys').children],draw=()=>{keys.forEach((k,i)=>k.setAttribute('aria-pressed',i===p));$('n').textContent=n;const m=`Hi MK, ${p<0?'I need help with my aircond':P[p][1]} (${n===1?'1 unit':n+' units'}). When can you come, and how much?`;$('msg').textContent=m;$('go').href='https://wa.me/601162328387?text='+encodeURIComponent(m)};
-let shown=false;keys.forEach((k,i)=>k.onclick=()=>{shown=true;clearTimeout(demo);p=i;draw();$('head').textContent=P[i][2];$('lead').textContent='Your message to MK is ready.';$('l').textContent=P[i][3];leak=i===1?performance.now():0;air.wake();setTimeout(()=>cool(true),i===1&&!calm?1500:0)});
-$('plus').onclick=()=>{n=Math.min(20,n+1);draw()};$('less').onclick=()=>{n=Math.max(1,n-1);draw()};
-// cold air and drips, drawn over the picture (picture is 1600 x 1000)
-const air={on:false,run:false};{const c=$('air'),g=c.getContext('2d'),dot=document.createElement('canvas');dot.width=dot.height=128;const q=dot.getContext('2d'),gr=q.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#ffffff00');q.fillStyle=gr;q.fillRect(0,0,128,128);
-let A=[],D=[],last=0,map;const size=()=>{const r=$('room').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);c.width=r.width*d;c.height=r.height*d;const s=Math.max(c.width/1600,c.height/1000),st=getComputedStyle(c);const pc=v=>parseFloat(v)/100,[ox,oy]=st.objectPosition.split(' ').map(pc);map={s,x:(c.width-1600*s)*ox,y:(c.height-1000*s)*oy}};addEventListener('resize',size);size();
-const step=t=>{const dt=Math.min(50,t-last)/1000;last=t;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(map.s,0,0,map.s,map.x,map.y);
-if(air.on&&A.length<150)for(let i=0;i<3;i++)A.push({x:594+Math.random()*476,y:388,v:150+Math.random()*150,u:(Math.random()-.62)*110,r:26+Math.random()*26,a:0,l:0,m:1.7+Math.random()*1.5});
-A=A.filter(o=>o.l<o.m);for(const o of A){o.l+=dt;o.v*=1-.55*dt;o.x+=o.u*dt;o.y+=o.v*dt;o.r+=62*dt;const k=o.l/o.m;g.globalAlpha=.17*Math.min(1,k*6)*(1-k);g.drawImage(dot,o.x-o.r,o.y-o.r,o.r*2,o.r*2)}
-if(leak){const e=(t-leak)/1000;if(e<1.5&&Math.random()<.16)D.push({x:618+Math.random()*30,y:392,v:0});if(e>1.5)leak=0}D=D.filter(o=>o.y<960);g.globalAlpha=.85;g.fillStyle='#e9f6ff';for(const o of D){o.v+=1500*dt;o.y+=o.v*dt;g.beginPath();g.ellipse(o.x,o.y,5,8+o.v*.012,0,0,7);g.fill()}
-if(air.on||A.length||D.length||leak)requestAnimationFrame(step);else air.run=false};
-air.wake=()=>{if(!air.run&&!calm){air.run=true;last=performance.now();requestAnimationFrame(step)}}}
-const c0=cool,setCool=on=>{c0(on);air.wake()};let demo;draw();
-if(!calm)demo=setTimeout(()=>{setCool(true);demo=setTimeout(()=>{if(!shown)setCool(false)},3400)},700);
-keys.forEach((k,i)=>k.addEventListener('click',()=>setTimeout(()=>air.wake(),i===1?1520:20)));
-new IntersectionObserver(e=>$('night').classList.toggle('on',!e[0].isIntersecting)).observe(hero);
+const $=i=>document.getElementById(i);
+const tick=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kuala_Lumpur',hour:'numeric',minute:'2-digit',hour12:true,hourCycle:'h12'}).formatToParts(new Date()),g=t=>(p.find(x=>x.type===t)||{}).value,h=+g('hour'),pm=/p/i.test(g('dayPeriod')),H=h%12+(pm?12:0);$('clock').innerHTML=`${h}:${g('minute')}<small>${pm?'pm':'am'}</small>`;$('clock').setAttribute('aria-label',`The time in Malaysia is ${h}:${g('minute')} ${pm?'pm':'am'}`);document.body.classList.toggle('night',H>=19||H<7)};tick();setInterval(tick,5000);
+const Q={a:[['Not cold','my aircond is not cold'],['Leaking','my aircond is leaking water'],['Noisy','my aircond is noisy'],['Needs cleaning','my aircond needs cleaning'],['New unit','I want a new aircond installed']],b:[['Home','at home'],['Office','at my office'],['Shop lot','at my shop lot']],c:[['PJ'],['KL'],['Subang Jaya'],['Shah Alam'],['Cheras'],['Klang']]},S={a:0,b:0,c:0};
+const draw=()=>{for(const k in Q)[...$(k).children].forEach((e,i)=>e.setAttribute('aria-pressed',i===S[k]));const m=`Hi MK, ${Q.a[S.a][1]}. It is ${Q.b[S.b][1]} in ${Q.c[S.c][0]}. When can you come, and how much?`;$('msg').textContent=m;$('go').href='https://wa.me/601162328387?text='+encodeURIComponent(m)};
+for(const k in Q){$(k).innerHTML=Q[k].map(x=>`<button type="button">${x[0]}</button>`).join('');[...$(k).children].forEach((e,i)=>e.onclick=()=>{S[k]=i;draw()})}draw();
+let hid=false,ak=false;const D=()=>$('dock').classList.toggle('on',hid&&!ak);new IntersectionObserver(e=>{hid=!e[0].isIntersecting;D()}).observe($('hero'));new IntersectionObserver(e=>{ak=e[0].isIntersecting;D()}).observe($('ask'));
 }</script></body></html>
