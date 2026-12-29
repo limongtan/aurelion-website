@@ -38,10 +38,10 @@
         h + " *{font-style:normal!important}" + h + " :is(h1,h2,h3,h4){letter-spacing:0!important}";
     }
     if (chosen === "th") css += h + " body{line-height:1.8}" + h + " :is(h1,h2,h3,h4){line-height:1.45!important}";
-    if (chosen === "ja") css += h + " body{line-break:strict;overflow-wrap:anywhere}";
+    if (chosen === "ja") css += h + " body{line-break:strict;overflow-wrap:anywhere}" + h + " :is(h1,h2,h3,h4){word-break:auto-phrase}";
     if (chosen === "ko") css += h + " body{word-break:keep-all;overflow-wrap:anywhere}";
     // A longer line under the logo must not push the menu button off a phone.
-    css += "@media (max-width:760px){" + h + " .site-header .brand-service{width:min-content;min-width:112px;max-width:112px;font-size:.56rem;line-height:1.3;text-align:center}}";
+    css += "@media (max-width:760px){" + h + " .site-header .brand-service{width:min-content;min-width:112px;max-width:112px;font-size:.56rem;line-height:1.3;text-align:center}" + h + " .menu-trigger b{white-space:nowrap}" + h + " .hero .hero-content{padding-top:130px}}";
     document.write("<style>" + css + "</style>");
     document.write('<script src="' + base + chosen + "." + page + '.js"><\/script>');
   }
