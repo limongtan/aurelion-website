@@ -4,6 +4,7 @@
 <head>
 
   <meta charset="utf-8">
+  <script src="assets/lang/registry.js" data-page="aurelion-insights"></script>
   <link rel="icon" href="assets/favicon.png">
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -5892,7 +5893,7 @@ window.AURELION_TRANSLATIONS = {
 
   function translate(node, content, attribute) {
     const update = () => {
-      const current = content[language] ?? content.en;
+      const current = content[language] ?? window.AurelionLang?.t(content.en) ?? content.en;
       if (attribute) node.setAttribute(attribute, current);
       else node.textContent = current;
     };
@@ -6056,6 +6057,7 @@ window.AURELION_TRANSLATIONS = {
       const prefixes = words("Explore ", "查看", "查看");
       return [key, prefixes[key] + value];
     })), "aria-label");
+    if (window.AurelionLang?.lang) translate(button, { en: window.AurelionLang.fmt("Explore {name}", { name: window.AurelionLang.t(courseNames.get(courseId).en) }) }, "aria-label");
   }
 
   const mappingEnquiry = mapping.querySelector('[data-interest="mapping"]');
@@ -6357,13 +6359,13 @@ window.AURELION_TRANSLATIONS = {
   function labelDay(offset) {
     const base = state.date ? new Date(`${state.date}T12:00:00`) : null;
     if (!base || Number.isNaN(base.getTime())) {
-      if (language === "en") return `${content.day} ${offset < 0 ? "−" + Math.abs(offset) : offset}`;
+      if (language === "en" || language === window.AurelionLang?.lang) return `${content.day} ${offset < 0 ? "−" + Math.abs(offset) : offset}`;
       if (offset < 0) return language === "zh-Hans" ? `启动前 ${Math.abs(offset)} 天` : `啟動前 ${Math.abs(offset)} 天`;
       if (!offset) return language === "zh-Hans" ? "启动日" : "啟動日";
       return language === "zh-Hans" ? `启动后 ${offset} 天` : `啟動後 ${offset} 天`;
     }
     base.setDate(base.getDate() + offset);
-    return new Intl.DateTimeFormat(language === "en" ? "en-MY" : language, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(base);
+    return new Intl.DateTimeFormat(language === "en" ? "en-MY" : language === "th" ? "th-u-ca-gregory" : language, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(base);
   }
 
   function messageAt(index) {
@@ -6620,6 +6622,7 @@ window.AURELION_TRANSLATIONS = {
   });
 
   window.addEventListener("afterprint", () => document.body.classList.remove("aurelion-kit-print"));
+  if (window.AurelionLang?.lang) locales[window.AurelionLang.lang] = window.AurelionLang.t(locales.en);
   window.AurelionKit = {
     setLanguage(value) {
       const target = Object.hasOwn(locales, value) ? value : "en";
@@ -6682,6 +6685,7 @@ window.AURELION_TRANSLATIONS = {
 
 </script>
 
+  <script>window.AurelionLang?.ready()</script>
   <script>
 (() => {
   const root = document.documentElement;
@@ -6751,7 +6755,7 @@ window.AURELION_TRANSLATIONS = {
     return dictionary[language]?.[key] || dictionary.en[key] || key;
   }
   function localized(value) {
-    return value[language] || value.en;
+    return value[language] || window.AurelionLang?.t(value.en) || value.en;
   }
   function carryPreviewPreferences() {
     // Browsers can give each local HTML file its own storage during offline reviews.
@@ -6772,7 +6776,7 @@ window.AURELION_TRANSLATIONS = {
       "zh-Hans": ["切换至浅色主题", "切换至深色主题"],
       "zh-Hant": ["切換至淺色主題", "切換至深色主題"]
     };
-    themeButton.setAttribute("aria-label", labels[language][Number(light)]);
+    themeButton.setAttribute("aria-label", (labels[language] || window.AurelionLang?.t(labels.en) || labels.en)[Number(light)]);
     themeButton.setAttribute("aria-pressed", String(light));
     themeButton.querySelector(".theme-glyph").textContent = light ? "◐" : "☼";
   }
@@ -6891,7 +6895,7 @@ window.AURELION_TRANSLATIONS = {
   };
   form.addEventListener("submit", event => {
     event.preventDefault();
-    const [greeting, ...labels] = formLabels[language];
+    const [greeting, ...labels] = formLabels[language] || window.AurelionLang?.t(formLabels.en) || formLabels.en;
     const data = new FormData(form);
     if (isReportOrder()) {
       labels[4] = say("field-interest");
@@ -7058,7 +7062,7 @@ window.AURELION_TRANSLATIONS = {
       team: "Team Performance & LPI | Aurelion",
       home: "Aurelion — Evolve Beyond"
     };
-    document.title = titles[activeView];
+    document.title = window.AurelionLang?.t(titles[activeView]) ?? titles[activeView];
     document.querySelector(".skip-link").href = "#" + activeMain.id;
     if (changed || section || moveFocus) {
       const behavior = changed || reducedMotion.matches ? "instant" : "smooth";
@@ -7137,7 +7141,7 @@ document.querySelectorAll(".about-question-form").forEach(form => {
       "zh-Hans": ["Aurelion，你好！", "我们期待的成果"],
       "zh-Hant": ["Aurelion，你好！", "我們期待的成果"]
     };
-    const [greeting, outcomeLabel] = labels[document.documentElement.lang] || labels.en;
+    const [greeting, outcomeLabel] = labels[document.documentElement.lang] || window.AurelionLang?.t(labels.en) || labels.en;
     const sections = [greeting, question];
     if (outcome) sections.push(outcomeLabel + "\n" + outcome);
     data.set("text", sections.join("\n\n"));
