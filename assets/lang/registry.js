@@ -40,7 +40,9 @@
     if (chosen === "th") css += h + " body{line-height:1.8}" + h + " :is(h1,h2,h3,h4){line-height:1.45!important}";
     if (chosen === "ja") css += h + " body{line-break:strict;overflow-wrap:anywhere}";
     if (chosen === "ko") css += h + " body{word-break:keep-all;overflow-wrap:anywhere}";
-    if (css) document.write("<style>" + css + "</style>");
+    // A longer line under the logo must not push the menu button off a phone.
+    css += "@media (max-width:760px){" + h + " .site-header .brand-service{width:min-content;min-width:112px;max-width:112px;font-size:.56rem;line-height:1.3;text-align:center}}";
+    document.write("<style>" + css + "</style>");
     document.write('<script src="' + base + chosen + "." + page + '.js"><\/script>');
   }
 
@@ -84,6 +86,25 @@
     });
   }
 
+  // A page whose switch is a plain row of buttons has no room for nine: one list instead.
+  // It presses the buttons, which stay in the page, so the page's own code works as before.
+  function addList(row) {
+    var list = document.createElement("select");
+    list.className = "lang-select";
+    list.setAttribute("aria-label", "Language / Bahasa / 语言");
+    var names = { en: "English", ms: "Bahasa Malaysia", "zh-Hans": "简体中文", "zh-Hant": "繁體中文" };
+    row.querySelectorAll("[data-language]").forEach(function (b) {
+      var c = b.getAttribute("data-language");
+      list.add(new Option(LANGS[c] ? LANGS[c].name : names[c] || b.textContent, c));
+      b.hidden = true;
+    });
+    function sync() { list.value = document.documentElement.lang; }
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    list.addEventListener("change", function () { row.querySelector('[data-language="' + list.value + '"]').click(); });
+    row.append(list);
+    sync();
+  }
+
   window.AurelionLang = {
     get lang() { return text() ? chosen : null; },
     t: t,
@@ -98,8 +119,12 @@
       var all = window.AURELION_TRANSLATIONS;
       if (all && all.en) {
         var style = document.createElement("style");
-        style.textContent = ".language-switch:not(.lang-menu){flex-wrap:wrap}";
+        style.textContent = ".language-switch button[hidden]{display:none}" +
+          ".lang-select{max-width:9.5em;min-height:42px;padding:6px 8px;border:1px solid var(--line,#ffffff2b);border-radius:999px;background:transparent;color:inherit;font:700 .8rem/1 var(--body,sans-serif)}" +
+          ".lang-select option{color:#192c37;background:#faf7f0}" +
+          "@media (max-width:760px){.lang-select{width:5.6em;max-width:5.6em;text-overflow:ellipsis}}";
         document.head.appendChild(style);
+        document.querySelectorAll(".language-switch:not(.lang-menu)").forEach(addList);
         if (this.lang) all[chosen] = t(all.en);
       }
       // Going to or from an added language reloads the page, so no text is left behind.
