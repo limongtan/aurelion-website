@@ -6629,7 +6629,7 @@ window.AURELION_TRANSLATIONS = {
       return language === "zh-Hans" ? `启动后 ${offset} 天` : `啟動後 ${offset} 天`;
     }
     base.setDate(base.getDate() + offset);
-    return new Intl.DateTimeFormat(language === "en" ? "en-MY" : language, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(base);
+    return new Intl.DateTimeFormat(language === "en" ? "en-MY" : language === "th" ? "th-u-ca-gregory" : language, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(base);
   }
 
   function messageAt(index) {
