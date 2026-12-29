@@ -38,10 +38,10 @@
         h + " *{font-style:normal!important}" + h + " :is(h1,h2,h3,h4){letter-spacing:0!important}";
     }
     if (chosen === "th") css += h + " body{line-height:1.8}" + h + " :is(h1,h2,h3,h4){line-height:1.45!important}";
-    if (chosen === "ja") css += h + " body{line-break:strict;overflow-wrap:anywhere}" + h + " :is(h1,h2,h3,h4){word-break:auto-phrase}";
+    if (chosen === "ja") css += h + " body{line-break:strict;overflow-wrap:anywhere}" + h + " :is(h1,h2,h3,h4,.brand-service,.site-header nav a){word-break:auto-phrase}" + h + " .site-header :is(nav a,.brand-service){overflow-wrap:normal}";
     if (chosen === "ko") css += h + " body{word-break:keep-all;overflow-wrap:anywhere}";
     // A longer line under the logo must not push the menu button off a phone.
-    css += "@media (max-width:760px){" + h + " .site-header .brand-service{width:min-content;min-width:112px;max-width:112px;font-size:.56rem;line-height:1.3;text-align:center}" + h + " .menu-trigger b{white-space:nowrap}" + h + " .hero .hero-content{padding-top:130px}}";
+    css += "@media (max-width:760px){" + h + " .site-header .brand-service{width:min-content;min-width:112px;max-width:112px;font-size:.56rem;line-height:1.3;text-align:center}" + h + " .hero .hero-content{padding-top:130px}}" + h + " .menu-trigger b{white-space:nowrap}" + h + " .menu-trigger{width:auto}";
     // Japanese has no spaces, so that line broke inside a word: keep its 13 signs on one line (110px).
     if (chosen === "ja") css += "@media (max-width:760px){" + h + " .site-header .brand-service{width:auto;max-width:none;font-size:.53rem;letter-spacing:0;white-space:nowrap}}";
     document.write("<style>" + css + "</style>");
