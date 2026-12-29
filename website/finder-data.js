@@ -1,7 +1,7 @@
 /* Aurelion website finder: shared data for the finder (index.html) and the instant preview (preview.html). */
 window.AF = (() => {
 'use strict';
-const END = Date.parse('2026-12-31T23:59:59+08:00');
+const END = Date.parse('2027-02-20T23:59:59+08:00');
 const promo = () => Date.now() < END;
 
 const TIERS = {

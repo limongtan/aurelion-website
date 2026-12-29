@@ -6,7 +6,7 @@ en: {
   "nav.finder": "Find my site", "hero.find": "See your website before you pay", "nav.fusion": "Signature", "nav.smes": "For SMEs", "nav.why": "Why us", "nav.pricing": "Pricing", "nav.collection": "Collection",
   "nav.search": "Search", "nav.cta": "WhatsApp us", "nav.menu": "Menu", "nav.close": "Close",
   "theme.light": "Switch to light mode", "theme.dark": "Switch to dark mode",
-  "hero.meta1": "{n} live exhibits", "hero.meta2": "Launch price until 31 Dec 2026 · EN / BM / 中文",
+  "hero.meta1": "{n} live exhibits", "hero.meta2": "Launch price until 20 Feb 2027 · EN / BM / 中文",
   "hero.h1a": "They Google you", "hero.h1b": "before they <em>call.</em>",
   "hero.lead": "In five seconds, your website decides if they call you or the next result. Aurelion builds <strong>custom websites for SMEs</strong> that win those five seconds, and turn them into WhatsApp messages, bookings and sales.",
   "hero.wa": "WhatsApp us", "hero.price": "Packages from RM2,500",
@@ -41,7 +41,7 @@ en: {
   "why.r6": "Support", "why.r6a": "Help articles and tickets", "why.r6b": "If they’re available", "why.r6c": "A real team on WhatsApp",
   "why.r7": "Time to launch", "why.r7a": "Weeks of your own time", "why.r7b": "Unpredictable", "why.r7c": "1 week to 1 month",
   "why.r8": "Domain ownership", "why.r8a": "Often tied to the platform", "why.r8b": "Sometimes in their name", "why.r8c": "Registered in your business name",
-  "price.label": "Pricing", "price.label2": "Launch price until 31 Dec 2026",
+  "price.label": "Pricing", "price.label2": "Launch price until 20 Feb 2027",
   "price.h2": "Agency-level design.<br><em>One honest price.</em>",
   "price.lead": "Domain, hosting, security and the website itself, in one package. No monthly builder subscription, no surprise add-ons.",
   "price.ends": "Launch price ends in", "price.cd": "{d} days · {h} hrs · {m} min", "price.over": "Ask us about current pricing",
@@ -50,7 +50,7 @@ en: {
   "price.inc1": "Domain name (.com)", "price.inc2": "Fast cloud hosting", "price.inc3": "Free SSL security (https)", "price.inc4": "Looks great on mobile",
   "price.inc5": "Business email forwarding", "price.inc6": "Basic Google search setup", "price.inc7": "Visitor statistics", "price.inc8": "Short handover session", "price.inc9": "Pay 50% to start, 50% at launch", "price.split": "Pay RM{x} to start, RM{x} at launch",
   "price.extrasText": "Extra page RM300–500 · Email inbox (Google Workspace) RM35/user/month · .com.my domain +RM100/year · Google Business Profile setup RM200 · Copywriting / photo editing from RM300",
-  "price.fine": "Includes your domain and hosting for the first year. From year 2, a yearly renewal keeps your site online; we quote it upfront. Extra charges apply for premium domains, larger hosting or complex builds. Payment gateway fees are charged by the gateway provider.",
+  "price.fine": "Includes your domain and hosting for the first year. From year 2, a yearly renewal keeps your site online; we quote it upfront. One standard .com worth up to RM80 a year is included; if the name you choose costs more, you pay only the difference. Extra charges apply for larger hosting or complex builds. Payment gateway fees are charged by the gateway provider.",
   "price.msg": "Hi Aurelion! I’m interested in the {t} package ({p}).",
   "how.label": "<b>05</b> · How it works", "how.label2": "No jargon. No surprises.", "how.h2": "You run the business.<br><em>We handle the rest.</em>",
   "how.s1": "Tell us", "how.s1p": "WhatsApp us what your business needs.", "how.s2": "See a mockup", "how.s2p": "We show you a homepage design first.",
@@ -79,7 +79,7 @@ zh: {
   "nav.finder": "找我的网站", "hero.find": "付款前先看到你的网站", "nav.fusion": "招牌作品", "nav.smes": "中小企业", "nav.why": "为什么选我们", "nav.pricing": "价格", "nav.collection": "全部作品",
   "nav.search": "搜索", "nav.cta": "WhatsApp 联系", "nav.menu": "菜单", "nav.close": "关闭",
   "theme.light": "切换到浅色模式", "theme.dark": "切换到深色模式",
-  "hero.meta1": "{n} 个在线作品", "hero.meta2": "优惠价至 2026 年 12 月 31 日 · 英 / 马 / 中",
+  "hero.meta1": "{n} 个在线作品", "hero.meta2": "优惠价至 2027 年 2 月 20 日 · 英 / 马 / 中",
   "hero.h1a": "客户找上门之前，", "hero.h1b": "<em>都先上网搜你。</em>",
   "hero.lead": "短短五秒，你的网站就决定了客户是打给你，还是打给下一个搜索结果。Aurelion 为<strong>中小企业量身打造网站</strong>，赢下这五秒，并把它变成 WhatsApp 询问、预约和成交。",
   "hero.wa": "WhatsApp 联系我们", "hero.price": "配套 RM2,500 起",
@@ -114,7 +114,7 @@ zh: {
   "why.r6": "支持", "why.r6a": "帮助文章与工单", "why.r6b": "看对方有没有空", "why.r6c": "真人团队，WhatsApp 直达",
   "why.r7": "上线时间", "why.r7a": "耗掉你好几周", "why.r7b": "难以预估", "why.r7c": "1 周至 1 个月",
   "why.r8": "域名归属", "why.r8a": "常绑定平台", "why.r8b": "有时登记在对方名下", "why.r8c": "登记在你的公司名下",
-  "price.label": "价格", "price.label2": "优惠价至 2026 年 12 月 31 日",
+  "price.label": "价格", "price.label2": "优惠价至 2027 年 2 月 20 日",
   "price.h2": "代理商级设计，<br><em>一口价，不玩花样。</em>",
   "price.lead": "域名、托管、安全证书和网站本身，一个配套全包。不用每月付费给建站平台，也没有意外附加费。",
   "price.ends": "优惠价倒数", "price.cd": "{d} 天 · {h} 小时 · {m} 分", "price.over": "欢迎询问最新价格",
@@ -123,7 +123,7 @@ zh: {
   "price.inc1": "域名（.com）", "price.inc2": "快速云端托管", "price.inc3": "免费 SSL 安全证书 (https)", "price.inc4": "手机上同样好看",
   "price.inc5": "企业邮箱转发", "price.inc6": "基础 Google 搜索设置", "price.inc7": "访客统计", "price.inc8": "简短交接培训", "price.inc9": "先付 50% 开工，上线时再付 50%", "price.split": "先付 RM{x} 开工，上线时再付 RM{x}",
   "price.extrasText": "额外页面 RM300–500 · 企业邮箱（Google Workspace）每用户每月 RM35 · .com.my 域名每年 +RM100 · Google 商家资料设置 RM200 · 文案 / 图片编辑 RM300 起",
-  "price.fine": "首年包含域名与托管。第二年起需每年续费以保持网站在线，费用会事先报价。高级域名、更大托管方案或复杂开发需另收费。支付网关手续费由网关供应商收取。",
+  "price.fine": "首年包含域名与托管。第二年起需每年续费以保持网站在线，费用会事先报价。已含一个每年价值不超过 RM80 的标准 .com 域名；若你选的域名更贵，只需补差价。更大托管方案或复杂开发需另收费。支付网关手续费由网关供应商收取。",
   "price.msg": "你好 Aurelion！我对「{t}」配套（{p}）有兴趣。",
   "how.label": "<b>05</b> · 合作流程", "how.label2": "没有术语，没有意外。", "how.h2": "你专心做生意，<br><em>其余交给我们。</em>",
   "how.s1": "告诉我们", "how.s1p": "在 WhatsApp 告诉我们你的需求。", "how.s2": "先看设计稿", "how.s2p": "我们先给你看首页设计。",
@@ -152,7 +152,7 @@ ms: {
   "nav.finder": "Cari laman saya", "hero.find": "Lihat laman web anda sebelum bayar", "nav.fusion": "Istimewa", "nav.smes": "Untuk PKS", "nav.why": "Kenapa kami", "nav.pricing": "Harga", "nav.collection": "Koleksi",
   "nav.search": "Cari", "nav.cta": "WhatsApp kami", "nav.menu": "Menu", "nav.close": "Tutup",
   "theme.light": "Tukar ke mod cerah", "theme.dark": "Tukar ke mod gelap",
-  "hero.meta1": "{n} pameran langsung", "hero.meta2": "Harga pelancaran hingga 31 Dis 2026 · EN / BM / 中文",
+  "hero.meta1": "{n} pameran langsung", "hero.meta2": "Harga pelancaran hingga 20 Feb 2027 · EN / BM / 中文",
   "hero.h1a": "Mereka Google anda", "hero.h1b": "sebelum mereka <em>telefon.</em>",
   "hero.lead": "Dalam lima saat, laman web anda menentukan sama ada mereka hubungi anda atau pesaing seterusnya. Aurelion membina <strong>laman web khas untuk PKS</strong> yang menang dalam lima saat itu, dan menukarnya kepada mesej WhatsApp, tempahan dan jualan.",
   "hero.wa": "WhatsApp kami", "hero.price": "Pakej dari RM2,500",
@@ -187,7 +187,7 @@ ms: {
   "why.r6": "Sokongan", "why.r6a": "Artikel bantuan dan tiket", "why.r6b": "Jika mereka ada masa", "why.r6c": "Pasukan sebenar di WhatsApp",
   "why.r7": "Masa untuk dilancar", "why.r7a": "Berminggu-minggu masa anda", "why.r7b": "Tidak menentu", "why.r7c": "1 minggu hingga 1 bulan",
   "why.r8": "Pemilikan domain", "why.r8a": "Selalunya terikat pada platform", "why.r8b": "Kadang-kadang atas nama mereka", "why.r8c": "Didaftarkan atas nama perniagaan anda",
-  "price.label": "Harga", "price.label2": "Harga pelancaran hingga 31 Dis 2026",
+  "price.label": "Harga", "price.label2": "Harga pelancaran hingga 20 Feb 2027",
   "price.h2": "Reka bentuk tahap agensi.<br><em>Satu harga jujur.</em>",
   "price.lead": "Domain, pengehosan, keselamatan dan laman web itu sendiri, dalam satu pakej. Tiada langganan bulanan, tiada caj tambahan mengejut.",
   "price.ends": "Harga pelancaran tamat dalam", "price.cd": "{d} hari · {h} jam · {m} minit", "price.over": "Tanya kami harga terkini",
@@ -196,7 +196,7 @@ ms: {
   "price.inc1": "Nama domain (.com)", "price.inc2": "Pengehosan awan pantas", "price.inc3": "SSL percuma (https)", "price.inc4": "Cantik di telefon",
   "price.inc5": "Pemajuan e-mel perniagaan", "price.inc6": "Persediaan asas carian Google", "price.inc7": "Statistik pelawat", "price.inc8": "Sesi serahan ringkas", "price.inc9": "Bayar 50% untuk mula, 50% semasa pelancaran", "price.split": "Bayar RM{x} untuk mula, RM{x} semasa pelancaran",
   "price.extrasText": "Halaman tambahan RM300–500 · Peti masuk e-mel (Google Workspace) RM35/pengguna/bulan · Domain .com.my +RM100/tahun · Persediaan Profil Perniagaan Google RM200 · Penulisan kopi / suntingan foto dari RM300",
-  "price.fine": "Termasuk domain dan pengehosan untuk tahun pertama. Dari tahun ke-2, pembaharuan tahunan mengekalkan laman anda dalam talian; kami sebut harga lebih awal. Caj tambahan untuk domain premium, pengehosan lebih besar atau binaan kompleks. Yuran gerbang pembayaran dikenakan oleh penyedia gerbang.",
+  "price.fine": "Termasuk domain dan pengehosan untuk tahun pertama. Dari tahun ke-2, pembaharuan tahunan mengekalkan laman anda dalam talian; kami sebut harga lebih awal. Termasuk satu domain .com standard bernilai hingga RM80 setahun; jika nama pilihan anda lebih mahal, anda hanya bayar bezanya. Caj tambahan untuk pengehosan lebih besar atau binaan kompleks. Yuran gerbang pembayaran dikenakan oleh penyedia gerbang.",
   "price.msg": "Hai Aurelion! Saya berminat dengan pakej {t} ({p}).",
   "how.label": "<b>05</b> · Cara ia berfungsi", "how.label2": "Tiada jargon. Tiada kejutan.", "how.h2": "Anda urus perniagaan.<br><em>Selebihnya kami uruskan.</em>",
   "how.s1": "Beritahu kami", "how.s1p": "WhatsApp kami apa yang perniagaan anda perlukan.", "how.s2": "Lihat mockup", "how.s2p": "Kami tunjukkan reka bentuk laman utama dahulu.",
@@ -222,71 +222,71 @@ ms: {
 }
 };
 
-/* Year-end holiday pricing + urgency layer */
+/* Chinese New Year pricing + urgency layer */
 Object.assign(window.EX_I18N.en, {
-  "bar.text": "Year-end holiday pricing · save up to RM3,800", "bar.ends": "Ends in", "bar.cta": "Claim on WhatsApp", "bar.close": "Hide offer bar",
-  "hero.badge": "Year-end holiday pricing: websites from RM2,500 (normally RM3,500)",
-  "hero.meta2": "Holiday pricing ends 31 Dec 2026 · EN / BM / 中文", "hero.price": "Holiday prices from RM2,500",
+  "bar.text": "Chinese New Year pricing · save up to RM3,800", "bar.ends": "Ends in", "bar.cta": "Claim on WhatsApp", "bar.close": "Hide offer bar",
+  "hero.badge": "Chinese New Year pricing: websites from RM2,500 (normally RM3,500)",
+  "hero.meta2": "Chinese New Year pricing ends 20 Feb 2027 · EN / BM / 中文", "hero.price": "CNY prices from RM2,500",
   "tk.1": "Domain, hosting & SSL included", "tk.2": "Live in 1 week to 1 month", "tk.3": "English · Bahasa Melayu · 中文", "tk.4": "See your design before we build",
-  "tk.5": "FPX, GrabPay & card ready", "tk.6": "A real team on WhatsApp", "tk.7": "Holiday pricing ends 31 Dec",
+  "tk.5": "FPX, GrabPay & card ready", "tk.6": "A real team on WhatsApp", "tk.7": "Chinese New Year pricing ends 20 Feb",
   "calc.pay": "At your numbers, a Business Website (RM6,000) pays for itself in about <b>{d} days</b>.",
-  "faq.a5": "Year-end holiday pricing starts at RM2,500 (normally RM3,500), with domain, hosting and SSL included for the first year. No monthly builder fees.",
-  "price.label2": "Year-end holiday pricing · until 31 Dec 2026",
-  "price.h2": "Year-end holiday pricing.<br><em>Save up to RM3,800.</em>",
-  "price.lead": "Domain, hosting, security and the website itself, in one package, at holiday prices. Start before 31 Dec and you could be live before the Chinese New Year and Ramadan rush.",
-  "price.ends": "Holiday pricing ends in", "cd.d": "days", "cd.h": "hrs", "cd.m": "min", "cd.s": "sec",
-  "price.was": "normally", "price.cta": "Claim holiday price", "price.cny": "Start by 31 Dec → you could be live before Chinese New Year (6 Feb)",
-  "price.msg": "Hi Aurelion! I’d like to claim the year-end holiday price for the {t} package ({p}).",
-  "mb.price": "Holiday prices",
-  "exit.k": "Before you go", "exit.h": "Holiday pricing ends in <b>{d} days</b>.",
+  "faq.a5": "Chinese New Year pricing starts at RM2,500 (normally RM3,500), with domain, hosting and SSL included for the first year. No monthly builder fees.",
+  "price.label2": "Chinese New Year pricing · extended to 20 Feb 2027",
+  "price.h2": "Chinese New Year pricing.<br><em>Save up to RM3,800.</em>",
+  "price.lead": "Domain, hosting, security and the website itself, in one package, at Chinese New Year prices. Most sites go live 1 week to 1 month after you start.",
+  "price.ends": "Chinese New Year pricing ends in", "cd.d": "days", "cd.h": "hrs", "cd.m": "min", "cd.s": "sec",
+  "price.was": "normally", "price.cta": "Claim CNY price", "price.cny": "Extended: start by 20 Feb 2027 to keep this price",
+  "price.msg": "Hi Aurelion! I’d like to claim the Chinese New Year price for the {t} package ({p}).",
+  "mb.price": "CNY prices",
+  "exit.k": "Before you go", "exit.h": "Chinese New Year pricing ends in <b>{d} days</b>.",
   "exit.p": "Save up to RM3,800 on a custom website, with domain, hosting and SSL included. One WhatsApp message is all it takes to start.",
   "exit.see": "See packages", "exit.no": "No thanks",
-  "close.p": "Your competitors are one search result away. Holiday pricing ends 31 Dec: start now and be the one they choose."
+  "close.p": "Your competitors are one search result away. Chinese New Year pricing ends 20 Feb: start now and be the one they choose."
 });
 Object.assign(window.EX_I18N.zh, {
-  "bar.text": "年终假期优惠 · 最多省 RM3,800", "bar.ends": "倒数", "bar.cta": "WhatsApp 领取优惠", "bar.close": "隐藏优惠栏",
-  "hero.badge": "年终假期优惠：网站 RM2,500 起（原价 RM3,500）",
-  "hero.meta2": "假期优惠至 2026 年 12 月 31 日 · 英 / 马 / 中", "hero.price": "假期优惠 RM2,500 起",
+  "bar.text": "农历新年优惠 · 最多省 RM3,800", "bar.ends": "倒数", "bar.cta": "WhatsApp 领取优惠", "bar.close": "隐藏优惠栏",
+  "hero.badge": "农历新年优惠：网站 RM2,500 起（原价 RM3,500）",
+  "hero.meta2": "农历新年优惠至 2027 年 2 月 20 日 · 英 / 马 / 中", "hero.price": "农历新年优惠 RM2,500 起",
   "tk.1": "含域名、托管与 SSL", "tk.2": "1 周至 1 个月上线", "tk.3": "英文 · 马来文 · 中文", "tk.4": "开工前先看设计",
-  "tk.5": "支持 FPX、GrabPay 与银行卡", "tk.6": "真人团队 WhatsApp 直达", "tk.7": "假期优惠 12 月 31 日截止",
+  "tk.5": "支持 FPX、GrabPay 与银行卡", "tk.6": "真人团队 WhatsApp 直达", "tk.7": "农历新年优惠 2 月 20 日截止",
   "calc.pay": "按你的数字，企业网站（RM6,000）大约 <b>{d} 天</b>就能回本。",
-  "faq.a5": "年终假期优惠 RM2,500 起（原价 RM3,500），首年包含域名、托管和 SSL，不用每月付建站平台费用。",
-  "price.label2": "年终假期优惠 · 至 2026 年 12 月 31 日",
-  "price.h2": "年终假期优惠，<br><em>最多省 RM3,800。</em>",
-  "price.lead": "域名、托管、安全证书和网站本身，一个配套全包，享假期优惠价。12 月 31 日前开始，就有机会赶在农历新年和斋月旺季前上线。",
-  "price.ends": "假期优惠倒数", "cd.d": "天", "cd.h": "时", "cd.m": "分", "cd.s": "秒",
-  "price.was": "原价", "price.cta": "领取假期优惠", "price.cny": "12 月 31 日前开始 → 有机会在农历新年（2 月 6 日）前上线",
-  "price.msg": "你好 Aurelion！我想领取「{t}」配套的年终假期优惠价（{p}）。",
-  "mb.price": "假期优惠",
-  "exit.k": "离开之前", "exit.h": "假期优惠只剩 <b>{d} 天</b>。",
+  "faq.a5": "农历新年优惠 RM2,500 起（原价 RM3,500），首年包含域名、托管和 SSL，不用每月付建站平台费用。",
+  "price.label2": "农历新年优惠 · 延长至 2027 年 2 月 20 日",
+  "price.h2": "农历新年优惠，<br><em>最多省 RM3,800。</em>",
+  "price.lead": "域名、托管、安全证书和网站本身，一个配套全包，享农历新年优惠价。开工后通常 1 周至 1 个月上线。",
+  "price.ends": "农历新年优惠倒数", "cd.d": "天", "cd.h": "时", "cd.m": "分", "cd.s": "秒",
+  "price.was": "原价", "price.cta": "领取农历新年优惠", "price.cny": "优惠延长：2027 年 2 月 20 日或之前开始即可享此价",
+  "price.msg": "你好 Aurelion！我想领取「{t}」配套的农历新年优惠价（{p}）。",
+  "mb.price": "农历新年优惠",
+  "exit.k": "离开之前", "exit.h": "农历新年优惠只剩 <b>{d} 天</b>。",
   "exit.p": "定制网站最多省 RM3,800，含域名、托管和 SSL。只要一条 WhatsApp 就能开始。",
   "exit.see": "查看配套", "exit.no": "不用了",
-  "close.p": "你的对手只差一个搜索结果。假期优惠 12 月 31 日截止：现在开始，成为客户的选择。"
+  "close.p": "你的对手只差一个搜索结果。农历新年优惠 2 月 20 日截止：现在开始，成为客户的选择。"
 });
 Object.assign(window.EX_I18N.ms, {
-  "bar.text": "Harga istimewa hujung tahun · jimat sehingga RM3,800", "bar.ends": "Tamat dalam", "bar.cta": "Tuntut di WhatsApp", "bar.close": "Sembunyikan tawaran",
-  "hero.badge": "Harga istimewa hujung tahun: laman web dari RM2,500 (biasa RM3,500)",
-  "hero.meta2": "Harga cuti tamat 31 Dis 2026 · EN / BM / 中文", "hero.price": "Harga cuti dari RM2,500",
+  "bar.text": "Harga Tahun Baru Cina · jimat sehingga RM3,800", "bar.ends": "Lagi", "bar.cta": "Tuntut di WhatsApp", "bar.close": "Sembunyikan tawaran",
+  "hero.badge": "Harga Tahun Baru Cina: laman web dari RM2,500 (biasa RM3,500)",
+  "hero.meta2": "Harga Tahun Baru Cina tamat 20 Feb 2027 · EN / BM / 中文", "hero.price": "Harga CNY dari RM2,500",
   "tk.1": "Domain, pengehosan & SSL termasuk", "tk.2": "Siap dalam 1 minggu hingga 1 bulan", "tk.3": "English · Bahasa Melayu · 中文", "tk.4": "Lihat reka bentuk sebelum kami bina",
-  "tk.5": "Sedia FPX, GrabPay & kad", "tk.6": "Pasukan sebenar di WhatsApp", "tk.7": "Harga cuti tamat 31 Dis",
+  "tk.5": "Sedia FPX, GrabPay & kad", "tk.6": "Pasukan sebenar di WhatsApp", "tk.7": "Harga Tahun Baru Cina tamat 20 Feb",
   "calc.pay": "Mengikut angka anda, Laman Web Perniagaan (RM6,000) membayar dirinya dalam kira-kira <b>{d} hari</b>.",
-  "faq.a5": "Harga istimewa hujung tahun bermula RM2,500 (biasa RM3,500), termasuk domain, pengehosan dan SSL tahun pertama. Tiada yuran bulanan pembina laman.",
-  "price.label2": "Harga istimewa hujung tahun · hingga 31 Dis 2026",
-  "price.h2": "Harga istimewa hujung tahun.<br><em>Jimat sehingga RM3,800.</em>",
-  "price.lead": "Domain, pengehosan, keselamatan dan laman web itu sendiri, dalam satu pakej, pada harga cuti. Mula sebelum 31 Dis dan anda boleh dilancarkan sebelum musim sibuk Tahun Baru Cina dan Ramadan.",
-  "price.ends": "Harga cuti tamat dalam", "cd.d": "hari", "cd.h": "jam", "cd.m": "min", "cd.s": "saat",
-  "price.was": "biasa", "price.cta": "Tuntut harga cuti", "price.cny": "Mula sebelum 31 Dis → boleh siap sebelum Tahun Baru Cina (6 Feb)",
-  "price.msg": "Hai Aurelion! Saya ingin menuntut harga istimewa hujung tahun untuk pakej {t} ({p}).",
-  "mb.price": "Harga cuti",
-  "exit.k": "Sebelum anda pergi", "exit.h": "Harga cuti tamat dalam <b>{d} hari</b>.",
+  "faq.a5": "Harga Tahun Baru Cina bermula RM2,500 (biasa RM3,500), termasuk domain, pengehosan dan SSL tahun pertama. Tiada yuran bulanan pembina laman.",
+  "price.label2": "Harga Tahun Baru Cina · dilanjutkan hingga 20 Feb 2027",
+  "price.h2": "Harga Tahun Baru Cina.<br><em>Jimat sehingga RM3,800.</em>",
+  "price.lead": "Domain, pengehosan, keselamatan dan laman web itu sendiri, dalam satu pakej, pada harga Tahun Baru Cina. Kebanyakan laman siap 1 minggu hingga 1 bulan selepas bermula.",
+  "price.ends": "Harga Tahun Baru Cina tamat dalam", "cd.d": "hari", "cd.h": "jam", "cd.m": "min", "cd.s": "saat",
+  "price.was": "biasa", "price.cta": "Tuntut harga CNY", "price.cny": "Dilanjutkan: mula sebelum atau pada 20 Feb 2027 untuk harga ini",
+  "price.msg": "Hai Aurelion! Saya ingin menuntut harga Tahun Baru Cina untuk pakej {t} ({p}).",
+  "mb.price": "Harga CNY",
+  "exit.k": "Sebelum anda pergi", "exit.h": "Harga Tahun Baru Cina tamat dalam <b>{d} hari</b>.",
   "exit.p": "Jimat sehingga RM3,800 untuk laman web khas, termasuk domain, pengehosan dan SSL. Hanya satu mesej WhatsApp untuk bermula.",
   "exit.see": "Lihat pakej", "exit.no": "Tidak, terima kasih",
-  "close.p": "Pesaing anda hanya satu hasil carian jauhnya. Harga cuti tamat 31 Dis: mula sekarang dan jadilah pilihan mereka."
+  "close.p": "Pesaing anda hanya satu hasil carian jauhnya. Harga Tahun Baru Cina tamat 20 Feb: mula sekarang dan jadilah pilihan mereka."
 });
-window.EX_I18N.en["price.msgBar"] = "Hi Aurelion! I’d like to claim your year-end holiday pricing for a website for my business.";
-window.EX_I18N.zh["price.msgBar"] = "你好 Aurelion！我想为我的生意领取网站的年终假期优惠价。";
-window.EX_I18N.ms["price.msgBar"] = "Hai Aurelion! Saya ingin menuntut harga istimewa hujung tahun untuk laman web perniagaan saya.";
-window.EX_I18N.en["bar.short"] = "Holiday pricing"; window.EX_I18N.zh["bar.short"] = "假期优惠"; window.EX_I18N.ms["bar.short"] = "Harga cuti";
+window.EX_I18N.en["price.msgBar"] = "Hi Aurelion! I’d like to claim your Chinese New Year pricing for a website for my business.";
+window.EX_I18N.zh["price.msgBar"] = "你好 Aurelion！我想为我的生意领取网站的农历新年优惠价。";
+window.EX_I18N.ms["price.msgBar"] = "Hai Aurelion! Saya ingin menuntut harga Tahun Baru Cina untuk laman web perniagaan saya.";
+window.EX_I18N.en["bar.short"] = "CNY pricing"; window.EX_I18N.zh["bar.short"] = "农历新年优惠"; window.EX_I18N.ms["bar.short"] = "Harga CNY";
 
 window.EX_I18N.en["vw.hint"] = "← → to browse · click outside or Esc to close"; window.EX_I18N.zh["vw.hint"] = "← → 切换 · 点击外面或 Esc 关闭"; window.EX_I18N.ms["vw.hint"] = "← → semak imbas · klik di luar atau Esc untuk tutup";
 
@@ -308,9 +308,9 @@ Object.assign(window.EX_I18N.en, {"col.more":"Show all {n} designs","how.strip":
 Object.assign(window.EX_I18N.zh, {"col.more":"显示全部 {n} 个设计","how.strip":"合作流程"});
 Object.assign(window.EX_I18N.ms, {"col.more":"Tunjuk semua {n} reka bentuk","how.strip":"Cara ia berfungsi"});
 /* navigation overhaul (15 Dec 2026): four links, one search, one viewer */
-Object.assign(window.EX_I18N.en, {"wa.label":"Chat on WhatsApp","nav.designs":"Designs","nav.prices":"Prices","nav.searchAll":"Search all designs","nav.home":"Aurelion home page","nav.main":"Main","nav.mobile":"Mobile","nav.lang":"Language","nav.footer":"Footer","menu.label":"Menu","bar.prices":"See prices","bar.region":"Offer","mb.label":"Quick actions","foot.privacy":"Privacy","foot.terms":"Terms","exit.label":"Holiday offer","col.filters":"Filter designs by industry","col.density":"Grid density","col.large":"Large cards","col.compact":"Compact cards","col.copy":"Copy link","link.copied":"Link copied","link.fail":"Could not copy. Copy the address from the browser bar.","fx.skip":"See all {n} designs","fx.prev":"Previous sample","fx.next":"Next sample","fx.live":"Sample {n} of {total}: {name}","vw.copy":"Copy link","vw.device":"Device","vw.frame":"Live design preview","vw.prev":"Previous design","vw.next":"Next design","vw.of":"{n} of {total}","vw.live":"{name}, {n} of {total}","vw.openShort":"Open","pal.ph":"Search {n} designs, prices, contact…","pal.count":"{n} results","pal.section":"Section","pal.action":"Action","pal.results":"Results"});
-Object.assign(window.EX_I18N.ms, {"wa.label":"Sembang di WhatsApp","nav.designs":"Reka bentuk","nav.prices":"Harga","nav.searchAll":"Cari semua reka bentuk","nav.home":"Laman utama Aurelion","nav.main":"Utama","nav.mobile":"Mudah alih","nav.lang":"Bahasa","nav.footer":"Pengaki","menu.label":"Menu","bar.prices":"Lihat harga","bar.region":"Tawaran","mb.label":"Tindakan pantas","foot.privacy":"Privasi","foot.terms":"Terma","exit.label":"Tawaran cuti","col.filters":"Tapis reka bentuk mengikut industri","col.density":"Saiz grid","col.large":"Kad besar","col.compact":"Kad kecil","col.copy":"Salin pautan","link.copied":"Pautan disalin","link.fail":"Tidak dapat disalin. Salin alamat dari bar pelayar.","fx.skip":"Lihat semua {n} reka bentuk","fx.prev":"Sampel sebelum","fx.next":"Sampel seterusnya","fx.live":"Sampel {n} daripada {total}: {name}","vw.copy":"Salin pautan","vw.device":"Peranti","vw.frame":"Pratonton reka bentuk langsung","vw.prev":"Reka bentuk sebelum","vw.next":"Reka bentuk seterusnya","vw.of":"{n} daripada {total}","vw.live":"{name}, {n} daripada {total}","vw.openShort":"Buka","pal.ph":"Cari {n} reka bentuk, harga, hubungi…","pal.count":"{n} hasil","pal.section":"Bahagian","pal.action":"Tindakan","pal.results":"Hasil"});
-Object.assign(window.EX_I18N.zh, {"wa.label":"WhatsApp 咨询","nav.designs":"设计","nav.prices":"价格","nav.searchAll":"搜索全部设计","nav.home":"Aurelion 首页","nav.main":"主导航","nav.mobile":"手机菜单","nav.lang":"语言","nav.footer":"页脚","menu.label":"菜单","bar.prices":"查看价格","bar.region":"优惠","mb.label":"快捷操作","foot.privacy":"隐私","foot.terms":"条款","exit.label":"假期优惠","col.filters":"按行业筛选设计","col.density":"网格大小","col.large":"大卡片","col.compact":"小卡片","col.copy":"复制链接","link.copied":"链接已复制","link.fail":"复制失败，请从浏览器地址栏复制。","fx.skip":"查看全部 {n} 个设计","fx.prev":"上一个样本","fx.next":"下一个样本","fx.live":"第 {n} 个，共 {total} 个：{name}","vw.copy":"复制链接","vw.device":"设备","vw.frame":"设计实时预览","vw.prev":"上一个设计","vw.next":"下一个设计","vw.of":"{n} / {total}","vw.live":"{name}，第 {n} 个，共 {total} 个","vw.openShort":"打开","pal.ph":"搜索 {n} 个设计、价格、联系…","pal.count":"{n} 个结果","pal.section":"页面区块","pal.action":"操作","pal.results":"结果"});
+Object.assign(window.EX_I18N.en, {"wa.label":"Chat on WhatsApp","nav.designs":"Designs","nav.prices":"Prices","nav.searchAll":"Search all designs","nav.home":"Aurelion home page","nav.main":"Main","nav.mobile":"Mobile","nav.lang":"Language","nav.footer":"Footer","menu.label":"Menu","bar.prices":"See prices","bar.region":"Offer","mb.label":"Quick actions","foot.privacy":"Privacy","foot.terms":"Terms","exit.label":"Chinese New Year offer","col.filters":"Filter designs by industry","col.density":"Grid density","col.large":"Large cards","col.compact":"Compact cards","col.copy":"Copy link","link.copied":"Link copied","link.fail":"Could not copy. Copy the address from the browser bar.","fx.skip":"See all {n} designs","fx.prev":"Previous sample","fx.next":"Next sample","fx.live":"Sample {n} of {total}: {name}","vw.copy":"Copy link","vw.device":"Device","vw.frame":"Live design preview","vw.prev":"Previous design","vw.next":"Next design","vw.of":"{n} of {total}","vw.live":"{name}, {n} of {total}","vw.openShort":"Open","pal.ph":"Search {n} designs, prices, contact…","pal.count":"{n} results","pal.section":"Section","pal.action":"Action","pal.results":"Results"});
+Object.assign(window.EX_I18N.ms, {"wa.label":"Sembang di WhatsApp","nav.designs":"Reka bentuk","nav.prices":"Harga","nav.searchAll":"Cari semua reka bentuk","nav.home":"Laman utama Aurelion","nav.main":"Utama","nav.mobile":"Mudah alih","nav.lang":"Bahasa","nav.footer":"Pengaki","menu.label":"Menu","bar.prices":"Lihat harga","bar.region":"Tawaran","mb.label":"Tindakan pantas","foot.privacy":"Privasi","foot.terms":"Terma","exit.label":"Tawaran Tahun Baru Cina","col.filters":"Tapis reka bentuk mengikut industri","col.density":"Saiz grid","col.large":"Kad besar","col.compact":"Kad kecil","col.copy":"Salin pautan","link.copied":"Pautan disalin","link.fail":"Tidak dapat disalin. Salin alamat dari bar pelayar.","fx.skip":"Lihat semua {n} reka bentuk","fx.prev":"Sampel sebelum","fx.next":"Sampel seterusnya","fx.live":"Sampel {n} daripada {total}: {name}","vw.copy":"Salin pautan","vw.device":"Peranti","vw.frame":"Pratonton reka bentuk langsung","vw.prev":"Reka bentuk sebelum","vw.next":"Reka bentuk seterusnya","vw.of":"{n} daripada {total}","vw.live":"{name}, {n} daripada {total}","vw.openShort":"Buka","pal.ph":"Cari {n} reka bentuk, harga, hubungi…","pal.count":"{n} hasil","pal.section":"Bahagian","pal.action":"Tindakan","pal.results":"Hasil"});
+Object.assign(window.EX_I18N.zh, {"wa.label":"WhatsApp 咨询","nav.designs":"设计","nav.prices":"价格","nav.searchAll":"搜索全部设计","nav.home":"Aurelion 首页","nav.main":"主导航","nav.mobile":"手机菜单","nav.lang":"语言","nav.footer":"页脚","menu.label":"菜单","bar.prices":"查看价格","bar.region":"优惠","mb.label":"快捷操作","foot.privacy":"隐私","foot.terms":"条款","exit.label":"农历新年优惠","col.filters":"按行业筛选设计","col.density":"网格大小","col.large":"大卡片","col.compact":"小卡片","col.copy":"复制链接","link.copied":"链接已复制","link.fail":"复制失败，请从浏览器地址栏复制。","fx.skip":"查看全部 {n} 个设计","fx.prev":"上一个样本","fx.next":"下一个样本","fx.live":"第 {n} 个，共 {total} 个：{name}","vw.copy":"复制链接","vw.device":"设备","vw.frame":"设计实时预览","vw.prev":"上一个设计","vw.next":"下一个设计","vw.of":"{n} / {total}","vw.live":"{name}，第 {n} 个，共 {total} 个","vw.openShort":"打开","pal.ph":"搜索 {n} 个设计、价格、联系…","pal.count":"{n} 个结果","pal.section":"页面区块","pal.action":"操作","pal.results":"结果"});
 Object.assign(window.EX_I18N.en, {"fx.tabs":"Signature designs","fx.open":"Open this design","fx.all":"All designs","fx.allKick":"Collection","fx.seeAll":"See all {n} designs","fx.prev":"Previous design","fx.next":"Next design"});
 Object.assign(window.EX_I18N.ms, {"fx.tabs":"Reka bentuk istimewa","fx.open":"Buka reka bentuk ini","fx.all":"Semua reka bentuk","fx.allKick":"Koleksi","fx.seeAll":"Lihat semua {n} reka bentuk","fx.prev":"Reka bentuk sebelum","fx.next":"Reka bentuk seterusnya"});
 Object.assign(window.EX_I18N.zh, {"fx.tabs":"招牌设计","fx.open":"打开这个设计","fx.all":"全部设计","fx.allKick":"全部作品","fx.seeAll":"查看全部 {n} 个设计","fx.prev":"上一个设计","fx.next":"下一个设计"});

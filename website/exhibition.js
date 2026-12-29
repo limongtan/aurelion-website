@@ -542,7 +542,7 @@ const renderPricing = () => {
   const cny = $('.price-cny'); if (cny) cny.textContent = t('price.cny');
   $('.inc-chips').innerHTML = [9,1,2,3,4,5,6,7,8].map(i => `<span>${esc(t('price.inc' + i))}</span>`).join('');
 };
-const END = new Date('2026-12-31T23:59:59+08:00').getTime();
+const END = new Date('2027-02-20T23:59:59+08:00').getTime();
 const cd = $('.cd'), barCd = $('.bar-cd');
 const parts = () => { const ms = Math.max(0, END - Date.now()); return {ms, d: Math.floor(ms / 864e5), h: Math.floor(ms % 864e5 / 36e5), m: Math.floor(ms % 36e5 / 6e4), s: Math.floor(ms % 6e4 / 1e3)}; };
 const pad = n => String(n).padStart(2, '0');
@@ -550,7 +550,7 @@ const tick = () => {
   const p = parts();
   if (p.ms <= 0) { cd.textContent = t('price.over'); document.documentElement.classList.remove('has-bar'); return; }
   cd.innerHTML = `<span class="lbl">${esc(t('price.ends'))}</span><div class="cd-cells">${[['d', p.d], ['h', pad(p.h)], ['m', pad(p.m)], ['s', pad(p.s)]].map(([k, v]) => `<div><b>${v}</b><small>${esc(t('cd.' + k))}</small></div>`).join('')}</div>`;
-  if (barCd) barCd.textContent = `${t('bar.ends')} ${p.d}${lang === 'en' ? 'd' : (lang === 'zh' ? t('cd.d') : ' ' + t('cd.d'))} ${pad(p.h)}:${pad(p.m)}:${pad(p.s)}`;
+  if (barCd) barCd.textContent = `${t('bar.ends')} ${p.d}${lang === 'en' ? 'd' : (lang === 'zh' ? t('cd.d') : ' ' + t('cd.d'))} ${pad(p.h)}:${pad(p.m)}${p.d ? "" : ":" + pad(p.s)}`;
 };
 setInterval(tick, 1000);
 
