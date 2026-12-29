@@ -42,8 +42,8 @@
     if (chosen === "ko") css += h + " body{word-break:keep-all;overflow-wrap:anywhere}";
     // A longer line under the logo must not push the menu button off a phone.
     css += "@media (max-width:760px){" + h + " .site-header .brand-service{width:min-content;min-width:112px;max-width:112px;font-size:.56rem;line-height:1.3;text-align:center}" + h + " .hero .hero-content{padding-top:130px}}" + h + " .menu-trigger b{white-space:nowrap}" + h + " .menu-trigger{width:auto}";
-    // Their menu words are the longest: on small tablets they pushed the menu button off the screen. The menu holds the same links.
-    if (chosen === "fil" || chosen === "id") css += "@media (min-width:901px) and (max-width:1020px){" + h + " .site-header .primary-navigation{display:none}" + h + " .site-header .header-actions{margin-left:auto}}";
+    // On small tablets longer menu words pushed the menu button off the screen. The menu holds the same links.
+    css += "@media (min-width:901px) and (max-width:1020px){" + h + " .site-header .primary-navigation{display:none}" + h + " .site-header .header-actions{margin-left:auto}}";
     // Japanese has no spaces, so that line broke inside a word: keep its 13 signs on one line (110px).
     if (chosen === "ja") css += "@media (max-width:760px){" + h + " .site-header .brand-service{width:auto;max-width:none;font-size:.53rem;letter-spacing:0;white-space:nowrap}}";
     document.write("<style>" + css + "</style>");
@@ -126,7 +126,10 @@
         style.textContent = ".language-switch button[hidden]{display:none}" +
           ".lang-select{max-width:9.5em;min-height:42px;padding:6px 8px;border:1px solid var(--line,#ffffff2b);border-radius:999px;background:transparent;color:inherit;font:700 .8rem/1 var(--body,sans-serif)}" +
           ".lang-select option{color:#192c37;background:#faf7f0}" +
-          "@media (max-width:760px){.lang-select{width:5.6em;max-width:5.6em;text-overflow:ellipsis}}";
+          "@media (max-width:760px){.lang-select{width:5.6em;max-width:5.6em;text-overflow:ellipsis}.site-header:has(.lang-select) .brand-service{width:min-content;min-width:112px;max-width:112px;font-size:.56rem;line-height:1.3;text-align:center}}" +
+          // The list is wider than the buttons were: beside it the links need the menu, or the smaller size, a little longer.
+          "@media (min-width:901px) and (max-width:1020px){.site-header:has(.lang-select) .primary-navigation{display:none}.site-header:has(.lang-select) .header-actions{margin-left:auto}}" +
+          "@media (min-width:1181px) and (max-width:1280px){.site-header:has(.lang-select){gap:20px}.site-header:has(.lang-select) .primary-navigation{gap:18px}.site-header:has(.lang-select) .primary-navigation a{font-size:.66rem}.site-header:has(.lang-select) .header-actions{gap:8px}.site-header:has(.lang-select) .header-actions>.button{display:none}}";
         document.head.appendChild(style);
         document.querySelectorAll(".language-switch:not(.lang-menu)").forEach(addList);
         if (this.lang) all[chosen] = t(all.en);
