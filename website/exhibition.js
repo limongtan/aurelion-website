@@ -532,7 +532,7 @@ panel.addEventListener('click', e => { const b = e.target.closest('[data-href]')
 /* ---------- Pricing ---------- */
 const tiersEl = $('.tiers');
 const renderPricing = () => {
-  tiersEl.innerHTML = TIERS.map(x => `<article class="tier${x.feat ? ' feat' : ''}"><span class="tier-tag">${esc(L(x.tag))}</span>
+  tiersEl.innerHTML = TIERS.map(x => `<article class="tier${x.feat ? ' feat' : ''}"><span class="tier-tag">${esc(L(x.k === 'landing' && Date.now() <= END ? {en:'Heavyweight deal', zh:'Heavyweight 优惠', ms:'Tawaran Heavyweight'} : x.tag))}</span>
     <div><span class="sub">${esc(L(x.sub))}</span><h3>${esc(L(x.name))}</h3></div>
     <div class="tier-price"><b><small>RM</small>${fmt(x.now)}</b><s>${esc(t('price.was'))} RM${fmt(x.was)}</s></div>
     <div class="tier-save"><span>${esc(t('price.save', {x: fmt(x.was - x.now)}))}</span><small>${esc(t('price.day', {d: Math.round(x.now / 365)}))}</small></div>

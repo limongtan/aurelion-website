@@ -3385,6 +3385,52 @@ html:has(body.has-promo) { scroll-padding-top: 144px; }
 .ax-links-only a { padding: 10px 16px; border: 1px solid #e4be8066; border-radius: 999px; background: #e4be8010; }
 .ax-links-only a:first-child { background: #e4be80; color: #111b24; border-color: #e4be80; }
 </style>
+  <style>
+/* ---- website deals: Giant Slayer (gold) and Heavyweight (navy), brand colours in both themes ---- */
+.deals { border-top: 1px solid var(--line); }
+.deals .edge-head h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
+.wd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); }
+.wd-grid.is-single { grid-template-columns: minmax(0, 620px); justify-content: center; }
+.wd-card { display: flex; flex-direction: column; min-width: 0; border-radius: 24px; overflow: hidden; border: 1px solid #e4be8055; }
+.wd-card[hidden] { display: none; }
+.wd-slayer { background: linear-gradient(140deg, #ffd56f, #fbb846); color: #0b1535; border-color: #f2ae35; }
+.wd-heavy { background: radial-gradient(ellipse at 85% 0%, #1d2b5e, #0b1535 62%); color: #f7f3e9; }
+.wd-art { position: relative; padding: clamp(14px, 1.6vw, 22px) clamp(14px, 1.6vw, 22px) 0; }
+.wd-site { width: 100%; height: auto; aspect-ratio: 1162 / 652; object-fit: cover; border-radius: 14px; box-shadow: 0 22px 40px -22px #000c; }
+.wd-mascot { position: absolute; z-index: 1; right: clamp(8px, 1.4vw, 20px); bottom: -62px; width: auto; height: clamp(124px, 13vw, 176px); filter: drop-shadow(0 12px 14px #0007); pointer-events: none; }
+.wd-body { display: flex; flex-direction: column; flex: 1; padding: clamp(18px, 2.4vw, 34px); }
+.wd-name { align-self: flex-start; margin: 0 0 14px; padding: 6px 14px; border-radius: 999px; font-family: var(--display); font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; line-height: 1.4; }
+.wd-slayer .wd-name { background: #0b1535; color: #ffd56f; }
+.wd-heavy .wd-name { background: #f7bc45; color: #0b1535; }
+.wd-price { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0 0 22px; }
+.wd-price strong { font-family: var(--display); font-size: clamp(3rem, 5.2vw, 4.9rem); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
+.wd-price > span { flex: 1 1 8.5rem; max-width: 17rem; font-size: .92rem; font-weight: 700; line-height: 1.4; }
+.wd-price s { text-decoration-thickness: 2px; }
+.wd-heavy .wd-price > span { color: #f7cd74; }
+.wd-ticks { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin: 0 0 22px; padding: 0; }
+.wd-ticks li { position: relative; padding-left: 28px; font-size: .9rem; font-weight: 700; line-height: 1.4; }
+.wd-ticks li::before { content: "✓"; position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; font-size: .68rem; font-weight: 800; }
+.wd-slayer .wd-ticks li::before { background: #0b1535; color: #ffd56f; }
+.wd-heavy .wd-ticks li::before { background: #f7bc45; color: #0b1535; }
+.wd-small { margin: 0 0 24px; padding-top: 16px; border-top: 1px solid #0b153533; font-size: .82rem; line-height: 1.65; }
+.wd-heavy .wd-small { border-color: #f7f3e933; color: #c6cde0; }
+.wd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: auto; }
+.wd-wa { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 12px 24px; border-radius: 999px; font-size: .86rem; font-weight: 800; transition: transform .25s, filter .25s; }
+.wd-slayer .wd-wa { background: #0f7037; color: #fff; }
+.wd-heavy .wd-wa { background: #f7bc45; color: #0b1535; }
+.wd-wa:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.wd-more { display: inline-flex; gap: 8px; min-height: 44px; align-items: center; font-size: .86rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.wd-card a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.deals-note { margin: 20px 0 0; color: var(--muted); font-size: .8rem; }
+@media (max-width: 860px) { .wd-grid, .wd-grid.is-single { grid-template-columns: minmax(0, 620px); justify-content: center; } }
+@media (max-width: 480px) {
+  .wd-ticks { grid-template-columns: minmax(0, 1fr); }
+  .wd-mascot { bottom: -52px; height: 112px; }
+  .wd-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .wd-more { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .wd-wa { transition: none; } .wd-wa:hover { transform: none; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main"><span data-i18n="skip" >Skip to content</span></a>
@@ -3417,7 +3463,7 @@ html:has(body.has-promo) { scroll-padding-top: 144px; }
     <div class="menu-shell">
       <div class="menu-top"><a href="#home" class="brand"><img class="brand-mark" src="assets/images/aurelion-full-night.webp" data-dark-src="assets/images/aurelion-full-night.webp" data-light-src="assets/images/aurelion-full-day.webp" alt="Aurelion"></a><button id="menu-close" class="close-button" aria-label="Close menu" type="button">×</button></div>
       <div class="menu-body">
-        <div><h2 data-i18n="menu-title" id="menu-title">Explore Aurelion</h2><nav aria-label="Expanded navigation"><a href="#home"><span data-i18n="rail-home">Home</span></a><a href="hrd-courses.html"><span data-i18n="nav-programmes">HRD Courses</span></a><a href="team-performance.html"><span data-i18n="nav-team">Team Performance</span></a><a href="https://insights.aurelion-earth.com"><span data-i18n="nav-insights">Aurelion Insights</span></a><a href="#grow" class="nav-grow"><span data-i18n="nav-grow">AI for Business</span></a><a href="about-aurelion.html"><span data-i18n="nav-about">About Aurelion</span></a><a href="partnerships.html"><span data-i18n="nav-partnerships">Partnerships &amp; CSR</span></a><a href="#inquiry"><span data-i18n="nav-contact">Contact us</span></a></nav></div>
+        <div><h2 data-i18n="menu-title" id="menu-title">Explore Aurelion</h2><nav aria-label="Expanded navigation"><a href="#home"><span data-i18n="rail-home">Home</span></a><a href="hrd-courses.html"><span data-i18n="nav-programmes">HRD Courses</span></a><a href="team-performance.html"><span data-i18n="nav-team">Team Performance</span></a><a href="https://insights.aurelion-earth.com"><span data-i18n="nav-insights">Aurelion Insights</span></a><a href="#grow" class="nav-grow"><span data-i18n="nav-grow">AI for Business</span></a><a href="#website-deals"><span data-i18n="nav-websites">Websites</span></a><a href="about-aurelion.html"><span data-i18n="nav-about">About Aurelion</span></a><a href="partnerships.html"><span data-i18n="nav-partnerships">Partnerships &amp; CSR</span></a><a href="#inquiry"><span data-i18n="nav-contact">Contact us</span></a></nav></div>
         <div class="menu-aside">
           <p data-i18n="menu-shortcuts-title" class="eyebrow">QUICK LINKS</p>
           <div class="menu-shortcuts">
@@ -3430,7 +3476,7 @@ html:has(body.has-promo) { scroll-padding-top: 144px; }
       <div class="menu-bottom"><span>KUALA LUMPUR · MALAYSIA</span><a href="https://wa.me/601110541499" target="_blank" rel="noopener noreferrer">+60 11-1054 1499 ↗</a></div>
     </div>
   </dialog>
-  <nav class="chapter-rail" aria-label="Homepage sections"><a href="#home" data-section="home" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="rail-home">Home</span></a><a href="#edge" data-section="edge" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="rail-edge">What we do</span></a><a href="#programmes" data-section="programmes" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="nav-programmes">HRD Courses</span></a><a href="#in-practice" data-section="in-practice" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="rail-practice">In practice</span></a><a href="#grow" data-section="grow" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="nav-grow">AI for Business</span></a><a href="#founders" data-section="founders" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="rail-founders">Founders</span></a><a href="#about" data-section="about" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="nav-about">About Aurelion</span></a><a href="#inquiry" data-section="inquiry" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="nav-contact">Contact us</span></a></nav>
+  <nav class="chapter-rail" aria-label="Homepage sections"><a href="#home" data-section="home" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="rail-home">Home</span></a><a href="#edge" data-section="edge" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="rail-edge">What we do</span></a><a href="#website-deals" data-section="website-deals" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="nav-websites">Websites</span></a><a href="#programmes" data-section="programmes" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="nav-programmes">HRD Courses</span></a><a href="#in-practice" data-section="in-practice" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="rail-practice">In practice</span></a><a href="#grow" data-section="grow" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="nav-grow">AI for Business</span></a><a href="#founders" data-section="founders" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="rail-founders">Founders</span></a><a href="#about" data-section="about" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="nav-about">About Aurelion</span></a><a href="#inquiry" data-section="inquiry" class="chapter-link"><i aria-hidden="true"></i><span data-i18n="nav-contact">Contact us</span></a></nav>
   <main id="main" tabindex="-1" data-view="home">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <video class="ambient-film hero-film" data-motion data-clip="horizon-2026" muted loop playsinline preload="none" poster="assets/images/horizon-2026.webp" aria-hidden="true"></video>
@@ -3531,6 +3577,51 @@ html:has(body.has-promo) { scroll-padding-top: 144px; }
         </div>
         <p class="edge-help"><span data-i18n="edge-help">Not sure where to start?</span> <a href="https://wa.me/601110541499?text=Hi%20Aurelion%2C%20can%20you%20recommend%20a%20programme%20for%20my%20team%3F%20Team%20size%3A%20%2C%20Goal%3A%20" target="_blank" rel="noopener noreferrer"><span data-i18n="edge-help-cta">Get a programme recommendation</span><span aria-hidden="true">↗</span></a></p>
       </div>
+    </section>
+    <section class="deals section-space" id="website-deals" aria-labelledby="deals-title">
+      <div class="shell">
+        <div class="edge-head deals-head" data-reveal>
+          <p class="eyebrow" data-i18n="deals-kicker">WEBSITE DEALS</p>
+          <h2 id="deals-title"><span data-i18n="deals-title-a">Need a website?</span> <em data-i18n="deals-title-b">Pick your fighter.</em></h2>
+          <p class="edge-deck" data-i18n="deals-deck">For businesses with no website, or one that isn't working.</p>
+        </div>
+        <div class="wd-grid">
+          <article class="wd-card wd-slayer" id="wd-slayer">
+            <div class="wd-art">
+              <img class="wd-site" src="assets/images/website-promo/rimau.webp" width="1162" height="652" alt="Sample one-page website design for a fitness coach, headline Train Hungry" loading="lazy">
+              <img class="wd-mascot" src="assets/images/website-promo/mascot-slayer.webp" alt="" loading="lazy">
+            </div>
+            <div class="wd-body">
+              <h3 class="wd-name" data-i18n="gs-name">The Giant Slayer deal</h3>
+              <p class="wd-price"><strong>RM200</strong><span data-i18n="gs-cond">to build, then RM100 a month for 12 months</span></p>
+              <ul class="wd-ticks"><li data-i18n="gs-t1">One-page website</li><li data-i18n="gs-t2">WhatsApp button built in</li><li data-i18n="gs-t3">Words + hooks written</li><li data-i18n="gs-t4">Monthly: 2 updates, 1 fresh hook, upkeep and fixes</li></ul>
+              <p class="wd-small" data-i18n="gs-small">Year one: RM1,400 in total. Domain and hosting not included: use your own, or we set it up (usually RM250 to 450 a year). Founding 13 places, in return for an honest testimonial. Not for you? Leave within the first 30 days.</p>
+              <div class="wd-actions"><a class="wd-wa" href="https://wa.me/601110541499?text=Hi%20Aurelion%21%20I%20want%20a%20Founding%2013%20place%20for%20the%20Giant%20Slayer%20website%20%28RM200%29." target="_blank" rel="noopener noreferrer"><span data-i18n="gs-wa">Claim a Founding 13 place</span><span aria-hidden="true">↗</span></a><a class="wd-more" href="/website/#pricing"><span data-i18n="deals-designs">See designs</span><span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+          <article class="wd-card wd-heavy" id="wd-heavy">
+            <div class="wd-art">
+              <img class="wd-site" src="assets/images/website-promo/langit.webp" width="1162" height="652" alt="Sample custom website design for a property developer, headline Above It All" loading="lazy">
+              <img class="wd-mascot" src="assets/images/website-promo/mascot-heavyweight.webp" alt="" loading="lazy">
+            </div>
+            <div class="wd-body">
+              <h3 class="wd-name" data-i18n="hw-name">The Heavyweight deal</h3>
+              <p class="wd-price"><strong>RM2,500</strong><span><span data-i18n="hw-cond-a">once, normally</span> <s>RM3,500</s><span data-i18n="hw-cond-b">, until 20 Feb 2027</span></span></p>
+              <ul class="wd-ticks"><li data-i18n="hw-t1">Custom design, your logo</li><li data-i18n="hw-t2">See a mockup first</li><li data-i18n="hw-t3">.com + hosting, year one</li><li data-i18n="hw-t4">No monthly fee</li></ul>
+              <p class="wd-small" data-i18n="hw-small">RM1,250 to start, RM1,250 when it goes live. 1 week to 1 month. Includes a standard .com worth up to RM80 a year; you pay only the difference for a pricier name. From year two, a yearly renewal, quoted upfront. Wording by us: from RM300.</p>
+              <div class="wd-actions"><a class="wd-wa" href="https://wa.me/601110541499?text=Hi%20Aurelion%21%20I%20want%20the%20Heavyweight%20website%20%28RM2%2C500%29." target="_blank" rel="noopener noreferrer"><span data-i18n="hw-wa">Ask for Heavyweight</span><span aria-hidden="true">↗</span></a><a class="wd-more" href="/website/#pricing"><span data-i18n="deals-designs">See designs</span><span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+        </div>
+        <p class="deals-note" data-i18n="deals-note">Designs shown are our concepts with sample brands. Motion, 3D, booking and shops are quoted separately.</p>
+      </div>
+      <script>
+        // Heavyweight price ends 20 Feb 2027 (Malaysia time): drop that card, Giant Slayer stays.
+        if (Date.now() > Date.parse("2027-02-20T23:59:59+08:00")) {
+          document.getElementById("wd-heavy").hidden = true;
+          document.querySelector("#website-deals .wd-grid").classList.add("is-single");
+        }
+      </script>
     </section>
     <section class="programmes section-space" id="programmes">
       <div class="shell">
@@ -5914,6 +6005,15 @@ window.AURELION_TRANSLATIONS = {
 })();
 
 </script>
+  <script>
+// Website deals copy (en, zh-Hans, zh-Hant, ms).
+(() => {
+  Object.assign(window.AURELION_TRANSLATIONS["en"], {"nav-websites": "Websites", "deals-kicker": "WEBSITE DEALS", "deals-title-a": "Need a website?", "deals-title-b": "Pick your fighter.", "deals-deck": "For businesses with no website, or one that isn't working.", "gs-name": "The Giant Slayer deal", "gs-cond": "to build, then RM100 a month for 12 months", "gs-t1": "One-page website", "gs-t2": "WhatsApp button built in", "gs-t3": "Words + hooks written", "gs-t4": "Monthly: 2 updates, 1 fresh hook, upkeep and fixes", "gs-small": "Year one: RM1,400 in total. Domain and hosting not included: use your own, or we set it up (usually RM250 to 450 a year). Founding 13 places, in return for an honest testimonial. Not for you? Leave within the first 30 days.", "gs-wa": "Claim a Founding 13 place", "hw-name": "The Heavyweight deal", "hw-cond-a": "once, normally", "hw-cond-b": ", until 20 Feb 2027", "hw-t1": "Custom design, your logo", "hw-t2": "See a mockup first", "hw-t3": ".com + hosting, year one", "hw-t4": "No monthly fee", "hw-small": "RM1,250 to start, RM1,250 when it goes live. 1 week to 1 month. Includes a standard .com worth up to RM80 a year; you pay only the difference for a pricier name. From year two, a yearly renewal, quoted upfront. Wording by us: from RM300.", "hw-wa": "Ask for Heavyweight", "deals-designs": "See designs", "deals-note": "Designs shown are our concepts with sample brands. Motion, 3D, booking and shops are quoted separately."});
+  Object.assign(window.AURELION_TRANSLATIONS["zh-Hans"], {"nav-websites": "网站", "deals-kicker": "网站优惠", "deals-title-a": "需要网站？", "deals-title-b": "选你的战将。", "deals-deck": "给还没有网站、或网站没带来效果的生意。", "gs-name": "Giant Slayer 优惠", "gs-cond": "为建站费，之后每月 RM100，为期 12 个月", "gs-t1": "单页网站", "gs-t2": "内置 WhatsApp 按钮", "gs-t3": "文案和吸睛标题由我们撰写", "gs-t4": "每月：2 次更新、1 个新标题、维护与修复", "gs-small": "首年总额 RM1,400。不含域名和主机：可用你自己的，或由我们代办（通常每年 RM250 至 450）。创始名额 13 个，条件是给我们一则真实的使用评价。不适合？可在首 30 天内退出。", "gs-wa": "抢创始 13 名额", "hw-name": "Heavyweight 优惠", "hw-cond-a": "一次付清，原价", "hw-cond-b": "，优惠至 2027 年 2 月 20 日", "hw-t1": "量身设计，配你的标志", "hw-t2": "先看设计样稿", "hw-t3": "首年含 .com 域名和主机", "hw-t4": "没有月费", "hw-small": "开工付 RM1,250，上线时付 RM1,250。1 周至 1 个月完成。含价值每年最高 RM80 的标准 .com 域名；选更贵的域名只需补差价。第二年起按年续费，费用事先报价。由我们代写文案：RM300 起。", "hw-wa": "咨询 Heavyweight", "deals-designs": "查看设计", "deals-note": "图中为我们的概念设计，品牌为虚构示例。动效、3D、预订和网店功能另行报价。"});
+  Object.assign(window.AURELION_TRANSLATIONS["zh-Hant"], {"nav-websites": "網站", "deals-kicker": "網站優惠", "deals-title-a": "需要網站？", "deals-title-b": "選你的戰將。", "deals-deck": "給還沒有網站、或網站沒帶來效果的生意。", "gs-name": "Giant Slayer 優惠", "gs-cond": "為建站費，之後每月 RM100，為期 12 個月", "gs-t1": "單頁網站", "gs-t2": "內建 WhatsApp 按鈕", "gs-t3": "文案和吸睛標題由我們撰寫", "gs-t4": "每月：2 次更新、1 個新標題、維護與修復", "gs-small": "首年總額 RM1,400。不含網域和主機：可用你自己的，或由我們代辦（通常每年 RM250 至 450）。創始名額 13 個，條件是給我們一則真實的使用評價。不適合？可在首 30 天內退出。", "gs-wa": "搶創始 13 名額", "hw-name": "Heavyweight 優惠", "hw-cond-a": "一次付清，原價", "hw-cond-b": "，優惠至 2027 年 2 月 20 日", "hw-t1": "量身設計，配你的標誌", "hw-t2": "先看設計樣稿", "hw-t3": "首年含 .com 網域和主機", "hw-t4": "沒有月費", "hw-small": "開工付 RM1,250，上線時付 RM1,250。1 週至 1 個月完成。含價值每年最高 RM80 的標準 .com 網域；選更貴的網域只需補差價。第二年起按年續費，費用事先報價。由我們代寫文案：RM300 起。", "hw-wa": "諮詢 Heavyweight", "deals-designs": "查看設計", "deals-note": "圖中為我們的概念設計，品牌為虛構示例。動效、3D、預訂和網店功能另行報價。"});
+  Object.assign(window.AURELION_TRANSLATIONS["ms"], {"nav-websites": "Laman web", "deals-kicker": "TAWARAN LAMAN WEB", "deals-title-a": "Perlukan laman web?", "deals-title-b": "Pilih jaguh anda.", "deals-deck": "Untuk perniagaan yang belum ada laman web, atau yang laman webnya tidak membuahkan hasil.", "gs-name": "Tawaran Giant Slayer", "gs-cond": "untuk bina, kemudian RM100 sebulan selama 12 bulan", "gs-t1": "Laman web satu halaman", "gs-t2": "Butang WhatsApp disertakan", "gs-t3": "Ayat dan hook ditulis untuk anda", "gs-t4": "Setiap bulan: 2 kemas kini, 1 hook baharu, penyelenggaraan dan pembaikan", "gs-small": "Tahun pertama: RM1,400 semuanya. Domain dan hosting tidak termasuk: guna milik anda, atau kami uruskan (biasanya RM250 hingga 450 setahun). 13 tempat perintis, sebagai balasan testimoni yang jujur. Tidak sesuai? Boleh berhenti dalam 30 hari pertama.", "gs-wa": "Rebut tempat Founding 13", "hw-name": "Tawaran Heavyweight", "hw-cond-a": "sekali sahaja, harga biasa", "hw-cond-b": ", sehingga 20 Feb 2027", "hw-t1": "Reka bentuk khas, dengan logo anda", "hw-t2": "Lihat mockup dahulu", "hw-t3": ".com + hosting untuk tahun pertama", "hw-t4": "Tiada yuran bulanan", "hw-small": "RM1,250 untuk mula, RM1,250 apabila laman disiarkan. 1 minggu hingga 1 bulan. Termasuk .com biasa bernilai sehingga RM80 setahun; bayar perbezaannya sahaja untuk nama yang lebih mahal. Mulai tahun kedua, yuran pembaharuan tahunan, disebut harga awal. Penulisan teks oleh kami: dari RM300.", "hw-wa": "Tanya tentang Heavyweight", "deals-designs": "Lihat reka bentuk", "deals-note": "Reka bentuk yang dipaparkan ialah konsep kami dengan jenama contoh. Animasi, 3D, tempahan dan kedai dalam talian disebut harga berasingan."});
+})();
+  </script>
   <script>
 (function () {
   function localized(english, simplified, traditional) {
