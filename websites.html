@@ -282,6 +282,8 @@ p { margin:0; }
 }
 @media (prefers-reduced-motion: reduce) { .wd-wa { transition: none; } .wd-wa:hover { transform: none; } }
   
+.wd-ticks .wd-no { color:#f3d19b; }
+.wd-ticks .wd-no::before { content:"–"; background:#f7f3e91a; color:#f3d19b; }
 /* larger screens: folded text is always open, so its handle is not a control */
 @media(min-width:701px) { .wd-terms > summary { display:none; } .ws-how summary { list-style:none; pointer-events:none; } .ws-how summary::-webkit-details-marker { display:none; } }
 @media(max-width:700px) {
@@ -350,8 +352,8 @@ p { margin:0; }
             <div class="wd-body">
               <h3 class="wd-name" data-i18n="gs-name">The Giant Slayer deal</h3>
               <p class="wd-price"><strong>RM200</strong><span data-i18n="gs-cond">to build, then RM100 a month for 12 months</span></p>
-              <ul class="wd-ticks"><li data-i18n="gs-t1">One-page website, .com + hosting included</li><li data-i18n="gs-t2">WhatsApp button built in</li><li data-i18n="gs-t3">Words + hooks written</li><li data-i18n="gs-t4">Monthly: 2 small updates, 1 fresh hook, upkeep and fixes</li></ul>
-              <details class="wd-terms fold"><summary><span data-i18n="terms">Terms and renewal</span></summary><p class="wd-small" data-i18n="gs-small">Includes hosting and a standard .com worth up to RM80 for the first 12 months; you pay only the difference for a pricier name. After that, a yearly renewal, quoted upfront. Founding 13 places, in return for an honest testimonial. Small updates means photos, prices, dates and details; bigger changes are quoted separately. Not for you? Leave within the first 30 days.</p></details>
+              <ul class="wd-ticks"><li data-i18n="gs-t1">One-page website, hosting included</li><li data-i18n="gs-t2">WhatsApp button built in</li><li data-i18n="gs-t3">Words + hooks written</li><li data-i18n="gs-t4">Monthly: 2 small updates, 1 fresh hook, upkeep and fixes</li><li class="wd-no" data-i18n="gs-no">Domain name not included</li></ul>
+              <details class="wd-terms fold"><summary><span data-i18n="terms">Terms and renewal</span></summary><p class="wd-small" data-i18n="gs-small">Hosting is included for the first 12 months, then a yearly renewal, quoted upfront. Domain name not included: use your own, or we help you buy one at extra cost. Founding 13 places, in return for an honest testimonial. Small updates means photos, prices, dates and details; bigger changes are quoted separately. Not for you? Leave within the first 30 days.</p></details>
               <div class="wd-actions"><a class="wd-wa" href="https://wa.me/601110541499?text=Hi%20Aurelion%21%20I%20want%20a%20Founding%2013%20place%20for%20the%20Giant%20Slayer%20website%20%28RM200%29." target="_blank" rel="noopener noreferrer"><span data-i18n="gs-wa">Claim a Founding 13 place</span><span aria-hidden="true">↗</span></a><a class="wd-more" href="/website/#collection"><span data-i18n="deals-designs">See designs</span><span aria-hidden="true">→</span></a></div>
             </div>
           </article>
@@ -401,11 +403,11 @@ p { margin:0; }
   "deals-kicker": "WEBSITE DEALS",
   "gs-name": "The Giant Slayer deal",
   "gs-cond": "to build, then RM100 a month for 12 months",
-  "gs-t1": "One-page website, .com + hosting included",
+  "gs-t1": "One-page website, hosting included",
   "gs-t2": "WhatsApp button built in",
   "gs-t3": "Words + hooks written",
   "gs-t4": "Monthly: 2 small updates, 1 fresh hook, upkeep and fixes",
-  "gs-small": "Includes hosting and a standard .com worth up to RM80 for the first 12 months; you pay only the difference for a pricier name. After that, a yearly renewal, quoted upfront. Founding 13 places, in return for an honest testimonial. Small updates means photos, prices, dates and details; bigger changes are quoted separately. Not for you? Leave within the first 30 days.",
+  "gs-small": "Hosting is included for the first 12 months, then a yearly renewal, quoted upfront. Domain name not included: use your own, or we help you buy one at extra cost. Founding 13 places, in return for an honest testimonial. Small updates means photos, prices, dates and details; bigger changes are quoted separately. Not for you? Leave within the first 30 days.",
   "gs-wa": "Claim a Founding 13 place",
   "hw-name": "The Heavyweight deal",
   "hw-cond-a": "once, normally",
@@ -442,17 +444,18 @@ p { margin:0; }
   "s3": "Go live",
   "s3p": "People find you, look, and message you on WhatsApp.",
   "terms": "Terms and renewal",
-  "ask": "Not sure which one? Ask us on WhatsApp."
+  "ask": "Not sure which one? Ask us on WhatsApp.",
+  "gs-no": "Domain name not included"
  },
  "zh-Hans": {
   "deals-kicker": "网站优惠",
   "gs-name": "Giant Slayer 优惠",
   "gs-cond": "为建站费，之后每月 RM100，为期 12 个月",
-  "gs-t1": "单页网站，含 .com 域名和主机",
+  "gs-t1": "单页网站，含主机",
   "gs-t2": "内置 WhatsApp 按钮",
   "gs-t3": "文案和吸睛标题由我们撰写",
   "gs-t4": "每月：2 次小改动、1 个新标题、维护与修复",
-  "gs-small": "首 12 个月含主机和价值最高 RM80 的标准 .com 域名；选更贵的域名只需补差价。之后按年续费，费用事先报价。创始名额 13 个，条件是给我们一则真实的使用评价。小改动指换照片、价钱、日期和资料；较大的改动另外报价。不适合？可在首 30 天内退出。",
+  "gs-small": "首 12 个月含主机，之后按年续费，费用事先报价。不含域名：可用你自己的，或由我们帮你买，费用另计。创始名额 13 个，条件是给我们一则真实的使用评价。小改动指换照片、价钱、日期和资料；较大的改动另外报价。不适合？可在首 30 天内退出。",
   "gs-wa": "抢创始 13 名额",
   "hw-name": "Heavyweight 优惠",
   "hw-cond-a": "一次付清，原价",
@@ -489,17 +492,18 @@ p { margin:0; }
   "s3": "网站上线",
   "s3p": "客人找到你、看完，就能用 WhatsApp 问你。",
   "terms": "条件和续费",
-  "ask": "不知道选哪个？WhatsApp 问我们。"
+  "ask": "不知道选哪个？WhatsApp 问我们。",
+  "gs-no": "不含域名（网址名字）"
  },
  "zh-Hant": {
   "deals-kicker": "網站優惠",
   "gs-name": "Giant Slayer 優惠",
   "gs-cond": "為建站費，之後每月 RM100，為期 12 個月",
-  "gs-t1": "單頁網站，含 .com 網域和主機",
+  "gs-t1": "單頁網站，含主機",
   "gs-t2": "內建 WhatsApp 按鈕",
   "gs-t3": "文案和吸睛標題由我們撰寫",
   "gs-t4": "每月：2 次小改動、1 個新標題、維護與修復",
-  "gs-small": "首 12 個月含主機和價值最高 RM80 的標準 .com 網域；選更貴的網域只需補差價。之後按年續費，費用事先報價。創始名額 13 個，條件是給我們一則真實的使用評價。小改動指換照片、價錢、日期和資料；較大的改動另外報價。不適合？可在首 30 天內退出。",
+  "gs-small": "首 12 個月含主機，之後按年續費，費用事先報價。不含網域：可用你自己的，或由我們幫你買，費用另計。創始名額 13 個，條件是給我們一則真實的使用評價。小改動指換照片、價錢、日期和資料；較大的改動另外報價。不適合？可在首 30 天內退出。",
   "gs-wa": "搶創始 13 名額",
   "hw-name": "Heavyweight 優惠",
   "hw-cond-a": "一次付清，原價",
@@ -536,17 +540,18 @@ p { margin:0; }
   "s3": "網站上線",
   "s3p": "客人找到你、看完，就能用 WhatsApp 問你。",
   "terms": "條件和續費",
-  "ask": "不知道選哪個？WhatsApp 問我們。"
+  "ask": "不知道選哪個？WhatsApp 問我們。",
+  "gs-no": "不含網域（網址名字）"
  },
  "ms": {
   "deals-kicker": "TAWARAN LAMAN WEB",
   "gs-name": "Tawaran Giant Slayer",
   "gs-cond": "untuk bina, kemudian RM100 sebulan selama 12 bulan",
-  "gs-t1": "Laman web satu halaman, termasuk .com + hosting",
+  "gs-t1": "Laman web satu halaman, termasuk hosting",
   "gs-t2": "Butang WhatsApp disertakan",
   "gs-t3": "Ayat dan hook ditulis untuk anda",
   "gs-t4": "Setiap bulan: 2 kemas kini kecil, 1 hook baharu, penyelenggaraan dan pembaikan",
-  "gs-small": "Termasuk hosting dan .com biasa bernilai sehingga RM80 untuk 12 bulan pertama; bayar perbezaannya sahaja untuk nama yang lebih mahal. Selepas itu, yuran pembaharuan tahunan, disebut harga awal. 13 tempat perintis, sebagai balasan testimoni yang jujur. Kemas kini kecil bermaksud foto, harga, tarikh dan butiran; perubahan besar disebut harga berasingan. Tidak sesuai? Boleh berhenti dalam 30 hari pertama.",
+  "gs-small": "Hosting termasuk untuk 12 bulan pertama, kemudian yuran pembaharuan tahunan, disebut harga awal. Nama domain tidak termasuk: guna milik anda, atau kami bantu beli dengan kos tambahan. 13 tempat perintis, sebagai balasan testimoni yang jujur. Kemas kini kecil bermaksud foto, harga, tarikh dan butiran; perubahan besar disebut harga berasingan. Tidak sesuai? Boleh berhenti dalam 30 hari pertama.",
   "gs-wa": "Rebut tempat Founding 13",
   "hw-name": "Tawaran Heavyweight",
   "hw-cond-a": "sekali sahaja, harga biasa",
@@ -583,7 +588,8 @@ p { margin:0; }
   "s3": "Laman disiarkan",
   "s3p": "Pelanggan jumpa anda, lihat, dan terus WhatsApp.",
   "terms": "Terma dan pembaharuan",
-  "ask": "Tidak pasti yang mana? Tanya kami di WhatsApp."
+  "ask": "Tidak pasti yang mana? Tanya kami di WhatsApp.",
+  "gs-no": "Nama domain tidak termasuk"
  }
 };
   const code = { en: "EN", ms: "BM", "zh-Hans": "简", "zh-Hant": "繁" };
