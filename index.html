@@ -2927,7 +2927,8 @@ dialog::backdrop { background: #030b13c7; backdrop-filter: blur(8px); }
 .hero .hero-h1-gold { color: #ecd0a0; }
 .hero .hero-sub { max-width: 40rem; margin-top: 18px; font-size: clamp(1.05rem, 1.6vw, 1.4rem); line-height: 1.4; }
 .hero .hero-lower { margin-top: clamp(22px, 3vw, 36px); }
-.hero-web { display: inline-flex; justify-self: start; align-items: center; gap: .4em; min-height: 44px; margin-top: 18px; color: #fff7e5; font-size: .92rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.hero-web { display: inline-flex; justify-self: start; align-items: center; gap: .4em; min-height: 44px; margin-top: 0; color: #fff7e5; font-size: .92rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 420px) { .hero-web { font-size: .84rem; } }
 .hero-web:focus-visible { outline: 2px solid #fff7e5; outline-offset: 3px; }
 .proof { background: var(--surface); border-bottom: 1px solid var(--line); }
 .proof-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -3126,6 +3127,7 @@ html:has(body.has-promo) { scroll-padding-top: 144px; }
   .promo-short { display: inline; }
   .promo-cta { padding: 7px 12px; }
   body.has-promo .site-header { top: 48px; }
+  body.has-promo .hero .hero-content { padding-top: 138px; }
 }
 @media (max-width: 420px) { .promo-spark { display: none; } .promo-cta span:last-child { display: none; } }
 </style>
@@ -3433,7 +3435,7 @@ html:has(body.has-promo) { scroll-padding-top: 144px; }
               <p id="hero-rec-note" data-i18n="hero-rec-note">Tell us your team size and goal on WhatsApp. We’ll suggest where to start.</p>
             </div>
           </div>
-          <a class="hero-web" href="#website-deals"><span><span data-i18n="deals-head-a">Websites for small businesses,</span> <span data-i18n="deals-head-b">from RM200.</span></span><span aria-hidden="true">↓</span></a>
+          <a class="hero-web" href="#website-deals"><span data-i18n="hero-web">Small business websites: RM200 + RM100 a month</span><span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="hero-bottom shell">
@@ -5948,12 +5950,12 @@ window.AURELION_TRANSLATIONS = {
 })();
   </script>
   <script>
-// Website deals headline (new keys; the hero link reuses deals-head-a/b).
+// Website deals headline and the hero link to it.
 (() => {
-  Object.assign(window.AURELION_TRANSLATIONS["en"], {"deals-head-a": "Websites for small businesses,", "deals-head-b": "from RM200.", "deals-deck-a": "RM200 to build, then RM100 a month for 12 months (RM1,400 in year one).", "deals-deck-b": "Or pay once: RM2,500."});
-  Object.assign(window.AURELION_TRANSLATIONS["zh-Hans"], {"deals-head-a": "帮小生意做网站，", "deals-head-b": "RM200 起。", "deals-deck-a": "建站 RM200，之后每月 RM100，为期 12 个月（首年共 RM1,400）。", "deals-deck-b": "也可以一次付清：RM2,500。"});
-  Object.assign(window.AURELION_TRANSLATIONS["zh-Hant"], {"deals-head-a": "幫小生意做網站，", "deals-head-b": "RM200 起。", "deals-deck-a": "建站 RM200，之後每月 RM100，為期 12 個月（首年共 RM1,400）。", "deals-deck-b": "也可以一次付清：RM2,500。"});
-  Object.assign(window.AURELION_TRANSLATIONS["ms"], {"deals-head-a": "Laman web untuk perniagaan kecil,", "deals-head-b": "dari RM200.", "deals-deck-a": "RM200 untuk bina, kemudian RM100 sebulan selama 12 bulan (RM1,400 pada tahun pertama).", "deals-deck-b": "Atau bayar sekali: RM2,500."});
+  Object.assign(window.AURELION_TRANSLATIONS["en"], {"deals-head-a": "Websites for small businesses,", "deals-head-b": "from RM200.", "deals-deck-a": "RM200 to build, then RM100 a month for 12 months (RM1,400 in year one).", "deals-deck-b": "Or pay once: RM2,500.", "hero-web": "Small business websites: RM200 + RM100 a month"});
+  Object.assign(window.AURELION_TRANSLATIONS["zh-Hans"], {"deals-head-a": "帮小生意做网站，", "deals-head-b": "RM200 起。", "deals-deck-a": "建站 RM200，之后每月 RM100，为期 12 个月（首年共 RM1,400）。", "deals-deck-b": "也可以一次付清：RM2,500。", "hero-web": "帮小生意做网站：RM200，加每月 RM100"});
+  Object.assign(window.AURELION_TRANSLATIONS["zh-Hant"], {"deals-head-a": "幫小生意做網站，", "deals-head-b": "RM200 起。", "deals-deck-a": "建站 RM200，之後每月 RM100，為期 12 個月（首年共 RM1,400）。", "deals-deck-b": "也可以一次付清：RM2,500。", "hero-web": "幫小生意做網站：RM200，加每月 RM100"});
+  Object.assign(window.AURELION_TRANSLATIONS["ms"], {"deals-head-a": "Laman web untuk perniagaan kecil,", "deals-head-b": "dari RM200.", "deals-deck-a": "RM200 untuk bina, kemudian RM100 sebulan selama 12 bulan (RM1,400 pada tahun pertama).", "deals-deck-b": "Atau bayar sekali: RM2,500.", "hero-web": "Laman web untuk perniagaan kecil: RM200 + RM100 sebulan"});
 })();
   </script>
   <script>
