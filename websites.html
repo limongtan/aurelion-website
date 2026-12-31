@@ -281,7 +281,43 @@ p { margin:0; }
   .wd-more { justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .wd-wa { transition: none; } .wd-wa:hover { transform: none; } }
-  </style>
+  
+/* larger screens: folded text is always open, so its handle is not a control */
+@media(min-width:701px) { .wd-terms > summary { display:none; } .ws-how summary { list-style:none; pointer-events:none; } .ws-how summary::-webkit-details-marker { display:none; } }
+@media(max-width:700px) {
+  .ws { padding:28px 0; }
+  .ws h1 { font-size:clamp(1.8rem,8.6vw,2.3rem); }
+  .ws-deck { margin:10px 0 22px; font-size:1rem; line-height:1.6; }
+  .wd-grid { gap:18px; }
+  .wd-card { border-radius:20px; }
+  .wd-art { padding:0; }
+  .wd-site { border-radius:0; box-shadow:none; aspect-ratio:16/8; object-position:top; }
+  .wd-body { padding:20px 18px 14px; }
+  .wd-name { margin-bottom:8px; }
+  .wd-price { margin-bottom:16px; }
+  .wd-ticks { gap:9px; margin-bottom:14px; }
+  .wd-ticks li { font-weight:600; }
+  .wd-actions { margin-top:4px; gap:2px; }
+  .fold > summary { display:flex; align-items:center; justify-content:space-between; min-height:46px; list-style:none; cursor:pointer; }
+  .fold > summary::-webkit-details-marker { display:none; }
+  .fold > summary::after { content:"+"; color:var(--gold); font-size:1.3rem; line-height:1; }
+  .fold[open] > summary::after { content:"−"; }
+  .wd-terms { margin-bottom:14px; border-block:1px solid #f7f3e926; }
+  .wd-terms > summary { color:#c6cde0; font-size:.86rem; font-weight:600; }
+  .wd-terms > summary::after { color:#e4be80; }
+  .wd-small { margin:0; padding:0 0 14px; border:0; }
+  .deals-note { margin-top:14px; font-size:.74rem; line-height:1.6; }
+  .ws-how { padding:10px 0 26px; }
+  .ws-how h2 { font-size:1.15rem; letter-spacing:-.02em; }
+  .ws-how ol { gap:16px; margin:8px 0 20px; }
+  .ws-how h3 { font-size:1rem; }
+  .ws-how p { margin-top:2px; font-size:.92rem; }
+  .ws-how .btn { width:100%; margin-top:12px; border-radius:999px; }
+  .websites-page .footer-nav { display:none; }
+  .websites-page .page-footer { padding:18px 0; }
+  .websites-page .footer-note { padding-top:0; font-size:.7rem; letter-spacing:.02em; text-align:center; }
+}
+</style>
   
 </head>
 <body class="websites-page">
@@ -315,7 +351,7 @@ p { margin:0; }
               <h3 class="wd-name" data-i18n="gs-name">The Giant Slayer deal</h3>
               <p class="wd-price"><strong>RM200</strong><span data-i18n="gs-cond">to build, then RM100 a month for 12 months</span></p>
               <ul class="wd-ticks"><li data-i18n="gs-t1">One-page website, .com + hosting included</li><li data-i18n="gs-t2">WhatsApp button built in</li><li data-i18n="gs-t3">Words + hooks written</li><li data-i18n="gs-t4">Monthly: 2 small updates, 1 fresh hook, upkeep and fixes</li></ul>
-              <p class="wd-small" data-i18n="gs-small">Includes hosting and a standard .com worth up to RM80 for the first 12 months; you pay only the difference for a pricier name. After that, a yearly renewal, quoted upfront. Founding 13 places, in return for an honest testimonial. Small updates means photos, prices, dates and details; bigger changes are quoted separately. Not for you? Leave within the first 30 days.</p>
+              <details class="wd-terms fold"><summary><span data-i18n="terms">Terms and renewal</span></summary><p class="wd-small" data-i18n="gs-small">Includes hosting and a standard .com worth up to RM80 for the first 12 months; you pay only the difference for a pricier name. After that, a yearly renewal, quoted upfront. Founding 13 places, in return for an honest testimonial. Small updates means photos, prices, dates and details; bigger changes are quoted separately. Not for you? Leave within the first 30 days.</p></details>
               <div class="wd-actions"><a class="wd-wa" href="https://wa.me/601110541499?text=Hi%20Aurelion%21%20I%20want%20a%20Founding%2013%20place%20for%20the%20Giant%20Slayer%20website%20%28RM200%29." target="_blank" rel="noopener noreferrer"><span data-i18n="gs-wa">Claim a Founding 13 place</span><span aria-hidden="true">↗</span></a><a class="wd-more" href="/website/#collection"><span data-i18n="deals-designs">See designs</span><span aria-hidden="true">→</span></a></div>
             </div>
           </article>
@@ -327,7 +363,7 @@ p { margin:0; }
               <h3 class="wd-name" data-i18n="hw-name">The Heavyweight deal</h3>
               <p class="wd-price"><strong>RM2,500</strong><span><span data-i18n="hw-cond-a">once, normally</span> <s>RM3,500</s><span data-i18n="hw-cond-b">, until 20 Feb 2027</span></span></p>
               <ul class="wd-ticks"><li data-i18n="hw-t1">Custom design, your logo</li><li data-i18n="hw-t2">See a mockup first</li><li data-i18n="hw-t3">.com + hosting, year one</li><li data-i18n="hw-t4">No monthly fee</li></ul>
-              <p class="wd-small" data-i18n="hw-small">RM1,250 to start, RM1,250 when it goes live. 1 week to 1 month. Includes a standard .com worth up to RM80 a year; you pay only the difference for a pricier name. From year two, a yearly renewal, quoted upfront. Wording by us: from RM300.</p>
+              <details class="wd-terms fold"><summary><span data-i18n="terms">Terms and renewal</span></summary><p class="wd-small" data-i18n="hw-small">RM1,250 to start, RM1,250 when it goes live. 1 week to 1 month. Includes a standard .com worth up to RM80 a year; you pay only the difference for a pricier name. From year two, a yearly renewal, quoted upfront. Wording by us: from RM300.</p></details>
               <div class="wd-actions"><a class="wd-wa" href="https://wa.me/601110541499?text=Hi%20Aurelion%21%20I%20want%20the%20Heavyweight%20website%20%28RM2%2C500%29." target="_blank" rel="noopener noreferrer"><span data-i18n="hw-wa">Ask for Heavyweight</span><span aria-hidden="true">↗</span></a><a class="wd-more" href="/website/#collection"><span data-i18n="deals-designs">See designs</span><span aria-hidden="true">→</span></a></div>
             </div>
           </article>
@@ -343,12 +379,20 @@ p { margin:0; }
       </script>
     </div></section>
     <section class="ws ws-how" aria-labelledby="how-title"><div class="shell">
-      <h2 id="how-title" data-i18n="how">How it works</h2>
-      <ol><li><h3 data-i18n="s1">Tell us</h3><p data-i18n="s1p">WhatsApp us what your business needs.</p></li><li><h3 data-i18n="s2">Send content</h3><p data-i18n="s2p">Your logo, photos and prices. We write the words for you on the RM200 plan.</p></li><li><h3 data-i18n="s3">Go live</h3><p data-i18n="s3p">People find you, look, and message you on WhatsApp.</p></li></ol>
+      <details class="fold"><summary><h2 id="how-title" data-i18n="how">How it works</h2></summary>
+      <ol><li><h3 data-i18n="s1">Tell us</h3><p data-i18n="s1p">WhatsApp us what your business needs.</p></li><li><h3 data-i18n="s2">Send content</h3><p data-i18n="s2p">Your logo, photos and prices. We write the words for you on the RM200 plan.</p></li><li><h3 data-i18n="s3">Go live</h3><p data-i18n="s3p">People find you, look, and message you on WhatsApp.</p></li></ol></details>
       <a class="btn btn-ghost" href="https://wa.me/601110541499?text=Hi%20Aurelion%21%20I%20need%20a%20website%20for%20my%20business.%20Which%20plan%20fits%20me%3F" target="_blank" rel="noopener noreferrer"><span data-i18n="ask">Not sure which one? Ask us on WhatsApp.</span><span aria-hidden="true">↗</span></a>
     </div></section>
   </main>
   <footer class="page-footer"><div class="shell"><nav class="footer-nav" aria-label="Footer navigation"><a href="index.html"><span data-i18n="home">Home</span></a><a href="hrd-courses.html"><span data-i18n="n1">HRD Courses</span></a><a href="team-performance.html"><span data-i18n="n2">Team Performance</span></a><a href="https://insights.aurelion-earth.com">Aurelion Insights</a><a href="index.html#grow" class="nav-grow"><span data-i18n="n4">AI for Business</span></a><a href="websites.html" aria-current="page"><span data-i18n="n5">Websites</span></a><a href="about-aurelion.html"><span data-i18n="n6">About Aurelion</span></a><a href="partnerships.html"><span data-i18n="n7">Partnerships &amp; CSR</span></a><a href="index.html#inquiry"><span data-i18n="contact">Contact us</span></a></nav><div class="footer-note"><span>© 2026 AURELION SDN BHD · KUALA LUMPUR, MALAYSIA · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span><span><a href="mailto:andy.tan@aurelion-earth.com">andy.tan@aurelion-earth.com</a> · <a href="https://wa.me/601110541499">WhatsApp +60 11-1054 1499</a></span></div></div></footer>
+<script>
+(() => {
+  // Phones start with the long text folded; larger screens show it all.
+  const phone = matchMedia("(max-width: 700px)");
+  const sync = () => document.querySelectorAll(".fold").forEach(d => { d.open = !phone.matches; });
+  sync(); phone.addEventListener("change", sync);
+})();
+</script>
 <script>
 (() => {
   // One page, four languages: ?lang= first, then the visitor's saved choice.
@@ -397,6 +441,7 @@ p { margin:0; }
   "s2p": "Your logo, photos and prices. We write the words for you on the RM200 plan.",
   "s3": "Go live",
   "s3p": "People find you, look, and message you on WhatsApp.",
+  "terms": "Terms and renewal",
   "ask": "Not sure which one? Ask us on WhatsApp."
  },
  "zh-Hans": {
@@ -443,6 +488,7 @@ p { margin:0; }
   "s2p": "你的标志、照片和价钱。RM200 配套由我们帮你写文案。",
   "s3": "网站上线",
   "s3p": "客人找到你、看完，就能用 WhatsApp 问你。",
+  "terms": "条件和续费",
   "ask": "不知道选哪个？WhatsApp 问我们。"
  },
  "zh-Hant": {
@@ -489,6 +535,7 @@ p { margin:0; }
   "s2p": "你的標誌、照片和價錢。RM200 配套由我們幫你寫文案。",
   "s3": "網站上線",
   "s3p": "客人找到你、看完，就能用 WhatsApp 問你。",
+  "terms": "條件和續費",
   "ask": "不知道選哪個？WhatsApp 問我們。"
  },
  "ms": {
@@ -535,6 +582,7 @@ p { margin:0; }
   "s2p": "Logo, foto dan harga anda. Untuk pelan RM200, kami tulis ayatnya.",
   "s3": "Laman disiarkan",
   "s3p": "Pelanggan jumpa anda, lihat, dan terus WhatsApp.",
+  "terms": "Terma dan pembaharuan",
   "ask": "Tidak pasti yang mana? Tanya kami di WhatsApp."
  }
 };
