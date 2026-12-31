@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="assets/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a111a">
+  <meta name="description" content="Websites for small Malaysian businesses. RM200 to build, then RM100 a month for 12 months, or RM2,500 once.">
+  <meta property="og:title" content="Websites for small businesses | Aurelion">
+  <meta property="og:description" content="Websites for small Malaysian businesses. RM200 to build, then RM100 a month for 12 months, or RM2,500 once.">
+  <meta property="og:image" content="assets/images/website-promo/bakery.webp">
+  <title>Websites for small businesses | Aurelion</title>
+  <script>
+(() => {
+  const root = document.documentElement;
+  const search = new URLSearchParams(location.search);
+  let storedTheme;
+  try { storedTheme = localStorage.getItem("aurelion-theme"); } catch {}
+  const requested = search.get("theme");
+  root.dataset.theme = (["light", "dark"].includes(requested) ? requested : storedTheme) === "light" ? "light" : "dark";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const control = document.querySelector(".static-theme-toggle");
+    const logo = document.querySelector(".page-logo img");
+    const color = document.querySelector('meta[name="theme-color"]');
+    const pageLinks = [...document.querySelectorAll("a[href]")].filter(link =>
+      /^(?:[\w-]+\.html(?:[?#]|$))/.test(link.getAttribute("href")));
+
+    function setTheme(theme) {
+      const light = theme === "light";
+      root.dataset.theme = theme;
+      const label = light ? "Switch to dark theme" : "Switch to light theme";
+      control.setAttribute("aria-label", label);
+      control.setAttribute("aria-pressed", String(light));
+      control.title = label;
+      control.firstElementChild.textContent = light ? "◐" : "☼";
+      logo.src = light ? logo.dataset.lightSrc : logo.dataset.darkSrc;
+      color.content = light ? "#faf7f0" : "#0a111a";
+      try { localStorage.setItem("aurelion-theme", theme); } catch {}
+      for (const link of pageLinks) {
+        const relativePath = link.getAttribute("href").split(/[?#]/)[0];
+        const target = new URL(link.href);
+        target.searchParams.set("theme", theme);
+        link.setAttribute("href", relativePath + target.search + target.hash);
+      }
+    }
+    setTheme(root.dataset.theme);
+    control.addEventListener("click", () => setTheme(root.dataset.theme === "light" ? "dark" : "light"));
+    for (const link of document.querySelectorAll(".page-langs [data-language]")) {
+      link.addEventListener("click", () => {
+        try { localStorage.setItem("aurelion-language", link.dataset.language); } catch {}
+      });
+    }
+  });
+})();
+
+</script>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root { --ink:#f7f3e9; --muted:#c5d0d2; --gold:#e4be80; --bg:#0a111a; --edge:#ffffff2b; --gutter:clamp(22px,5.5vw,92px); }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
+body { margin:0; color:var(--ink); background:var(--bg); font:400 17px/1.7 'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; }
+img { display:block; max-width:100%; }
+a { color:inherit; text-decoration:none; }
+a:focus-visible, summary:focus-visible { outline:2px solid var(--gold); outline-offset:5px; }
+::selection { background:var(--gold); color:#0a111a; }
+.shell { width:min(calc(100% - 2 * var(--gutter)),1360px); margin-inline:auto; }
+.skip { position:absolute; top:-100px; left:20px; z-index:99; background:var(--gold); color:#101821; padding:10px 16px; }
+.skip:focus { top:12px; }
+.page-header { position:relative; z-index:20; display:flex; align-items:center; gap:25px; min-height:91px; padding:0 var(--gutter); background:#081019f2; border-bottom:1px solid var(--edge); }
+.page-logo { flex:none; display:inline-flex; align-items:center; }
+.page-logo .brand-service { max-width: 13ch; font-size: .7rem; font-weight: 650; line-height: 1.3; margin-left: 9px; }
+@media(max-width:1190px) {
+  .page-logo { flex-direction: column; }
+  .page-logo .brand-service { margin: -3px 0 7px; font-size:.6rem; max-width:none; }
+  .page-header .page-logo img { width:100px; height:52px; }
+}
+.page-logo img { width:136px; height:76px; object-fit:contain; }
+.page-nav { display:flex; align-items:center; justify-content:center; flex:1; gap:clamp(13px,2.4vw,36px); }
+.page-nav a,.page-menu a { font-size:.72rem; font-weight:700; letter-spacing:.025em; white-space:nowrap; }
+.page-nav a:hover,.page-nav a[aria-current=page],.page-menu a:hover { color:var(--gold); }
+.page-langs { display:flex; align-items:center; gap:12px; flex:none; }
+.page-langs a { color:#a6b0b4; font-size:.68rem; font-weight:750; }
+.page-langs a:hover,.page-langs a[aria-current] { color:#f5efe1; border-bottom:1px solid var(--gold); }
+.header-contact { flex:none; font-size:.7rem; font-weight:800; letter-spacing:.04em; border:1px solid #e4be8080; padding:10px 15px; }
+.header-contact:hover { background:var(--gold); color:#111b24; }
+.page-menu { display:none; }
+.eyebrow { margin:0 0 16px; color:var(--gold); font-size:.66rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+h1,h2,h3 { font-family:'Manrope',sans-serif; text-wrap:balance; }
+h1 { margin:0; max-width:980px; font-size:clamp(3.5rem,7.5vw,8.8rem); line-height:.99; font-weight:600; letter-spacing:-.071em; }
+h2 { font-size:clamp(2.45rem,5vw,5.4rem); line-height:1.06; font-weight:600; letter-spacing:-.062em; margin:0; }
+h3 { font-size:clamp(1.4rem,2.1vw,2rem); line-height:1.25; font-weight:650; letter-spacing:-.035em; margin:0; }
+p { margin:0; }
+.hero { position:relative; min-height:min(720px,86vh); display:flex; align-items:end; isolation:isolate; background:#14202a; overflow:hidden; }
+.hero > img { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
+.hero::before { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,#07111af0 0%,#08121ac9 46%,#09121a24 100%),linear-gradient(0deg,#07111aed,transparent 68%); }
+.hero-inner { padding-top:100px; padding-bottom:clamp(62px,8vw,115px); }
+.breadcrumb { display:flex; gap:12px; align-items:center; margin-bottom:clamp(42px,6vw,85px); color:#e0d5be; font-size:.69rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+.breadcrumb a { border-bottom:1px solid #e0d5be65; }
+.hero .deck { max-width:680px; margin-top:23px; color:#edf0ee; font-size:clamp(1.1rem,1.6vw,1.45rem); line-height:1.55; }
+.hero-actions,.inline-actions { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin-top:29px; }
+.btn { display:inline-flex; align-items:center; justify-content:space-between; gap:28px; min-height:52px; padding:13px 18px; font-size:.76rem; line-height:1.3; font-weight:800; border:1px solid var(--gold); }
+.btn-gold { background:var(--gold); color:#111b24; }
+.btn-gold:hover { background:#f7d7a4; border-color:#f7d7a4; }
+.btn-ghost:hover { background:#e4be8026; }
+.page-intro { padding:clamp(75px,9vw,145px) 0; background:radial-gradient(ellipse at 83% 6%,#aa814429,transparent 40%),repeating-linear-gradient(90deg,transparent 0 12%,#ffffff04 12.05% 12.1%),linear-gradient(125deg,#101c27,#0a121a); }
+.intro-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(40px,8vw,140px); align-items:start; }
+.intro-grid p { color:var(--muted); font-size:clamp(1.05rem,1.45vw,1.3rem); line-height:1.75; }
+.intro-grid p+p { margin-top:20px; }
+.chapter { padding:clamp(75px,9vw,140px) 0; background:radial-gradient(ellipse at 10% 95%,#49718324,transparent 48%),linear-gradient(135deg,#101a22,#19242a 55%,#101820); }
+.chapter.alt { background:radial-gradient(ellipse at 95% 85%,#bd8e4b20,transparent 45%),linear-gradient(145deg,#0b131d,#14222d); }
+.section-top { display:grid; grid-template-columns:1fr .8fr; gap:30px 70px; align-items:end; margin-bottom:clamp(35px,5vw,68px); }
+.section-top p:last-child { color:var(--muted); max-width:570px; font-size:1.1rem; }
+.numbered-list { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--edge); border:1px solid var(--edge); }
+.numbered-list article { background:#12212a; padding:clamp(24px,3.5vw,48px); min-height:280px; }
+.numbered-list .num { display:block; margin-bottom:65px; color:var(--gold); font-size:.7rem; letter-spacing:.14em; font-weight:700; }
+.numbered-list p { color:var(--muted); margin-top:16px; font-size:.94rem; }
+.catalogue { display:grid; grid-template-columns:repeat(2,1fr); border-top:1px solid var(--edge); }
+.course { display:grid; grid-template-columns:80px 1fr; gap:18px; padding:30px 35px 36px 0; border-bottom:1px solid var(--edge); }
+.course:nth-child(2n) { padding-left:35px; border-left:1px solid var(--edge); }
+.course .code { color:var(--gold); font-size:.7rem; font-weight:800; letter-spacing:.08em; }
+.hrd-credential { display:flex; gap:10px; align-items:center; margin-block:18px; }
+.hrd-credential img { flex:none; width:40px; height:40px; object-fit:contain; }
+.hrd-credential strong,.hrd-credential span { display:block; font-size:.78rem; line-height:1.45; }
+.hrd-credential span { color:var(--muted); }
+.course .audience { color:var(--gold); font-size:.72rem; font-weight:700; letter-spacing:.04em; margin-top:12px; text-transform:uppercase; }
+.course p { color:var(--muted); margin-top:13px; max-width:540px; }
+.course a { display:inline-block; color:#f3d19b; border-bottom:1px solid #f3d19b60; margin-top:20px; font-size:.8rem; font-weight:700; }
+.image-band { display:grid; grid-template-columns:1.35fr .65fr; gap:8px; height:clamp(360px,52vw,670px); background:#111a20; }
+.image-band img { width:100%; height:100%; object-fit:cover; }
+.image-band img:first-child { object-position:center 35%; }
+.quote { border-left:2px solid var(--gold); padding:5px 0 5px clamp(20px,3vw,40px); color:#eae9de; font:500 clamp(1.55rem,2.7vw,3rem)/1.45 'Manrope',sans-serif; letter-spacing:-.04em; max-width:1050px; }
+.proof-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.proof-grid figure { margin:0; }
+.proof-grid img { width:100%; aspect-ratio:1.18; object-fit:cover; }
+.proof-grid figcaption { padding:12px 0 0; color:var(--muted); font-size:.75rem; }
+.partner-list { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:35px; }
+.partner-list > div { border-top:1px solid #d6b6789b; padding:16px 10px 5px 0; }
+.partner-list span { color:var(--gold); font-size:.65rem; letter-spacing:.13em; font-weight:800; text-transform:uppercase; }
+.partner-list strong { display:block; margin-top:20px; font:600 clamp(1.35rem,2vw,2rem)/1.2 'Manrope',sans-serif; letter-spacing:-.04em; }
+.poster { display:grid; grid-template-columns:.7fr 1.3fr; align-items:center; gap:clamp(35px,6vw,90px); }
+.poster img { width:100%; border:1px solid #e4be8055; box-shadow:0 20px 65px #0007; }
+.poster p { color:var(--muted); margin-top:18px; }
+.page-footer { padding:75px 0 25px; background:#080e15; border-top:1px solid #e4be8050; }
+.footer-cta { display:flex; align-items:end; justify-content:space-between; gap:25px; padding-bottom:75px; }
+.footer-cta h2 { max-width:790px; }
+.footer-nav { display:flex; flex-wrap:wrap; gap:16px 28px; border-top:1px solid var(--edge); padding-top:25px; font-size:.76rem; color:#d1d8d6; }
+.footer-nav a:hover { color:var(--gold); }
+.footer-note { display:flex; justify-content:space-between; gap:15px; padding-top:38px; color:#a8b6b9; font-size:.69rem; letter-spacing:.08em; }
+@media(max-width:1050px) { .page-nav { gap:13px; } .page-nav a { font-size:.65rem; } }
+@media(max-width:850px) { .page-nav,.header-contact { display:none; } .page-menu { display:block; margin-left:auto; position:relative; } .page-menu summary { cursor:pointer; list-style:none; font-size:.72rem; font-weight:800; border:1px solid var(--edge); padding:10px 16px; } .page-menu summary::-webkit-details-marker { display:none; } .page-menu .menu-links { position:absolute; right:0; top:calc(100% + 12px); width:min(80vw,310px); padding:13px; display:grid; gap:3px; background:#101b25; border:1px solid #e4be8080; box-shadow:0 20px 40px #000a; } .page-menu a { display:block; padding:10px; } .intro-grid,.section-top,.poster { grid-template-columns:1fr; } .numbered-list { grid-template-columns:1fr; } .numbered-list article { min-height:0; } .numbered-list .num { margin-bottom:25px; } .partner-list { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:600px) { body { font-size:16px; } .page-header { min-height:72px; gap:12px; } .page-logo img { width:105px; height:62px; } .page-langs { margin-left:auto; gap:10px; } .page-menu { margin-left:0; } .hero { min-height:670px; } .hero::before { background:linear-gradient(0deg,#07111af5 0%,#08121ac9 55%,#09121a55 100%); } .hero-inner { padding-top:45px; padding-bottom:55px; } .breadcrumb { margin-bottom:55px; } h1 { font-size:clamp(3.2rem,13vw,5rem); } .catalogue { grid-template-columns:1fr; } .course,.course:nth-child(2n) { padding:26px 0; border-left:0; } .course { grid-template-columns:45px 1fr; } .image-band { grid-template-columns:1fr; height:auto; } .image-band img { height:290px; } .image-band img:nth-child(2) { display:none; } .proof-grid { grid-template-columns:1fr 1fr; } .proof-grid figure:first-child { grid-column:1/-1; } .proof-grid figure:first-child img { aspect-ratio:1.6; } .partner-list { gap:10px; } .footer-cta { display:block; } .footer-cta .btn { margin-top:30px; } .footer-note { display:block; } .footer-note span { display:block; margin-top:8px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+.static-theme-toggle {
+  display:inline-grid;
+  place-items:center;
+  flex:none;
+  width:44px;
+  height:44px;
+  padding:0;
+  color:inherit;
+  background:transparent;
+  border:1px solid var(--edge);
+  font:400 1.5rem/1 sans-serif;
+  cursor:pointer;
+}
+.static-theme-toggle:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+:root[data-theme="light"] {
+  color-scheme:light;
+  --ink:#192c37;
+  --muted:#435761;
+  --gold:#755013;
+  --bg:#faf7f0;
+  --edge:#293b4833;
+}
+:root[data-theme="light"] .page-header,
+:root[data-theme="light"] .page-menu .menu-links { background:#faf7f0; }
+:root[data-theme="light"] .page-langs a { color:var(--muted); }
+:root[data-theme="light"] .page-langs a[aria-current],
+:root[data-theme="light"] .page-langs a:hover { color:var(--gold); }
+:root[data-theme="light"] .header-contact:hover { color:#fff; }
+:root[data-theme="light"] .hero {
+  --ink:#fffaf2;
+  --gold:#e4be80;
+  color:var(--ink);
+}
+:root[data-theme="light"] .page-intro {
+  background:radial-gradient(ellipse at 83% 6%,#d3b98038,transparent 48%),linear-gradient(130deg,#faf8f2,#f0ece2);
+}
+:root[data-theme="light"] .chapter {
+  background:radial-gradient(ellipse at 10% 95%,#b0c8ca44,transparent 48%),linear-gradient(140deg,#f5f4ec,#e7efec);
+}
+:root[data-theme="light"] .chapter.alt {
+  background:radial-gradient(ellipse at 95% 80%,#cfb78645,transparent 45%),linear-gradient(145deg,#f8f4e9,#f1eadd);
+}
+:root[data-theme="light"] .numbered-list article { background:#fbf9f3; }
+:root[data-theme="light"] .course a { color:var(--gold); border-color:var(--gold); }
+:root[data-theme="light"] .btn-gold { background:#e6c287; color:#192832; border-color:#c19c5f; }
+:root[data-theme="light"] .page-footer { background:#eee9df; }
+:root[data-theme="light"] :is(.quote,.footer-nav,.footer-note) { color:var(--muted); }
+:root[data-theme="light"] .about-route-map { color:#846124; }
+@media (min-width:851px) and (max-width:1330px) {
+  .page-header { flex-wrap:wrap; column-gap:16px; padding-block:8px; }
+  .page-nav { order:2; flex:0 0 100%; justify-content:flex-start; gap:22px; }
+  .page-langs { margin-left:auto; }
+}
+@media(max-width:600px) {
+  .page-header { padding-inline:14px; gap:7px; }
+  .page-logo .brand-service { font-size:.56rem; }
+  .page-langs { gap:8px; }
+  .page-menu summary { padding:12px 9px; }
+}
+
+
+.page-nav .nav-grow,.page-menu .nav-grow { color:var(--gold); }
+.page-nav a[aria-current=page] { box-shadow:inset 0 -2px 0 var(--gold); padding-bottom:4px; }
+
+/* ---- compact language picker ---- */
+.lang-pick { position:relative; flex:none; }
+.lang-pick > summary { display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:6px 10px; border:1px solid var(--edge); border-radius:999px; list-style:none; cursor:pointer; font-size:.74rem; font-weight:800; letter-spacing:.04em; }
+.lang-pick > summary::-webkit-details-marker { display:none; }
+.lang-pick > summary svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.6; }
+.lang-pick[open] > summary,.lang-pick > summary:hover { border-color:var(--gold); color:var(--gold); }
+.lang-caret { font-size:.62rem; opacity:.7; }
+.page-header .lang-menu { position:absolute; right:0; top:calc(100% + 10px); z-index:60; display:grid; gap:2px; min-width:220px; padding:6px; border-radius:16px; background:#0e1924f7; border:1px solid #e4be8066; box-shadow:0 24px 50px #000a; }
+.page-header .lang-menu a { display:flex; align-items:center; gap:12px; padding:9px 12px; border-radius:10px; border:0; color:#f7f3e9; font-size:.88rem; font-weight:600; }
+.page-header .lang-menu a b { display:inline-grid; place-items:center; min-width:30px; height:26px; border-radius:8px; background:#ffffff12; font-size:.72rem; }
+.page-header .lang-menu a:hover { background:#ffffff10; color:#f7f3e9; border:0; }
+.page-header .lang-menu a[aria-current] { background:#e4be801f; color:#f3d19b; border:0; }
+.page-header .lang-menu a[aria-current] b { background:#e4be80; color:#111b24; }
+.page-header .lang-menu small { padding:6px 12px 4px; color:#9fb0b3; font-size:.7rem; line-height:1.35; }
+:root[data-theme="light"] .page-header .lang-menu { background:#faf7f0f7; }
+:root[data-theme="light"] .page-header .lang-menu a { color:#192c37; }
+@media(max-width:600px) { .lang-pick { margin-left:auto; } .lang-pick > summary { padding:6px 8px; } }
+
+/* ---- page: small business websites ---- */
+:root { --display:'Manrope',sans-serif; }
+.ws { padding:clamp(38px,5vw,76px) 0; }
+.ws h1 { max-width:20ch; font-size:clamp(2.1rem,4.6vw,4rem); line-height:1.08; letter-spacing:-.045em; }
+.ws h2 { font-size:clamp(1.6rem,3vw,2.4rem); letter-spacing:-.04em; }
+.ws-deck { max-width:62ch; margin:16px 0 clamp(26px,3.4vw,44px); color:var(--muted); font-size:clamp(1.05rem,1.4vw,1.25rem); }
+.ws-how { border-top:1px solid var(--edge); }
+.ws-how ol { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,3vw,44px); margin:26px 0 34px; padding:0; }
+.ws-how p { margin-top:8px; color:var(--muted); }
+.ws-how h3 { font-size:1.2rem; }
+.websites-page .page-footer { padding-top:20px; }
+.websites-page .footer-nav { border-top:0; }
+:lang(zh) .ws h1 > span { white-space:nowrap; }
+@media(max-width:350px) { .page-header { gap:4px; padding-inline:10px; } .page-logo img { width:84px; } .page-logo .brand-service { display:none; } .static-theme-toggle { width:40px; } .page-menu summary { padding-inline:7px; } }
+@media(max-width:700px) { .ws-how ol { grid-template-columns:minmax(0,1fr); } }
+/* ---- website deals: two calm navy cards in both themes ---- */
+.wd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); }
+.wd-grid.is-single { grid-template-columns: minmax(0, 620px); justify-content: center; }
+.wd-card { display: flex; flex-direction: column; min-width: 0; border-radius: 24px; overflow: hidden; border: 1px solid #e4be8055; background: #0f1b33; color: #f7f3e9; }
+.wd-card[hidden] { display: none; }
+.wd-art { padding: clamp(14px, 1.6vw, 22px) clamp(14px, 1.6vw, 22px) 0; }
+.wd-site { width: 100%; height: auto; aspect-ratio: 1162 / 652; object-fit: cover; border-radius: 14px; box-shadow: 0 12px 24px -18px #000a; }
+.wd-body { display: flex; flex-direction: column; flex: 1; padding: clamp(18px, 2.4vw, 34px); }
+.wd-name { align-self: flex-start; margin: 0 0 14px; padding: 0; color: #e4be80; font-family: var(--display); font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; line-height: 1.4; }
+.wd-price { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0 0 22px; }
+.wd-price strong { font-family: var(--display); font-size: clamp(2.4rem, 3.8vw, 3.5rem); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
+.wd-price > span { flex: 1 1 8.5rem; max-width: 17rem; font-size: .92rem; font-weight: 700; line-height: 1.4; color: #f3d19b; }
+.wd-price s { text-decoration-thickness: 2px; }
+.wd-ticks { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin: 0 0 22px; padding: 0; }
+.wd-ticks li { position: relative; padding-left: 28px; font-size: .9rem; font-weight: 700; line-height: 1.4; }
+.wd-ticks li::before { content: "✓"; position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; font-size: .68rem; font-weight: 800; background: #e4be8026; color: #e4be80; }
+.wd-small { margin: 0 0 24px; padding-top: 16px; border-top: 1px solid #f7f3e933; color: #c6cde0; font-size: .82rem; line-height: 1.65; }
+.wd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: auto; }
+.wd-wa { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 12px 24px; border-radius: 999px; font-size: .86rem; font-weight: 800; transition: transform .25s, filter .25s; }
+.wd-slayer .wd-wa { background: #0f7037; color: #fff; }
+.wd-heavy .wd-wa { background: transparent; border: 1px solid #e4be80; color: #f7f3e9; }
+.wd-wa:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.wd-more { display: inline-flex; gap: 8px; min-height: 44px; align-items: center; font-size: .86rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.wd-card a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.deals-note { margin: 20px 0 0; color: var(--muted); font-size: .8rem; }
+@media (max-width: 860px) { .wd-grid, .wd-grid.is-single { grid-template-columns: minmax(0, 620px); justify-content: center; } }
+@media (max-width: 480px) {
+  .wd-ticks { grid-template-columns: minmax(0, 1fr); }
+  .wd-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .wd-more { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .wd-wa { transition: none; } .wd-wa:hover { transform: none; } }
+  
+.wd-ticks .wd-no { color:#f3d19b; }
+.wd-ticks .wd-no::before { content:"–"; background:#f7f3e91a; color:#f3d19b; }
+/* larger screens: folded text is always open, so its handle is not a control */
+@media(min-width:701px) { .wd-terms > summary { display:none; } .ws-how summary { list-style:none; pointer-events:none; } .ws-how summary::-webkit-details-marker { display:none; } }
+@media(max-width:700px) {
+  .ws { padding:28px 0; }
+  .ws h1 { font-size:clamp(1.8rem,8.6vw,2.3rem); }
+  .ws-deck { margin:10px 0 22px; font-size:1rem; line-height:1.6; }
+  .wd-grid { gap:18px; }
+  .wd-card { border-radius:20px; }
+  .wd-art { padding:0; }
+  .wd-site { border-radius:0; box-shadow:none; aspect-ratio:16/8; object-position:top; }
+  .wd-body { padding:20px 18px 14px; }
+  .wd-name { margin-bottom:8px; }
+  .wd-price { margin-bottom:16px; }
+  .wd-ticks { gap:9px; margin-bottom:14px; }
+  .wd-ticks li { font-weight:600; }
+  .wd-actions { margin-top:4px; gap:2px; }
+  .fold > summary { display:flex; align-items:center; justify-content:space-between; min-height:46px; list-style:none; cursor:pointer; }
+  .fold > summary::-webkit-details-marker { display:none; }
+  .fold > summary::after { content:"+"; color:var(--gold); font-size:1.3rem; line-height:1; }
+  .fold[open] > summary::after { content:"−"; }
+  .wd-terms { margin-bottom:14px; border-block:1px solid #f7f3e926; }
+  .wd-terms > summary { color:#c6cde0; font-size:.86rem; font-weight:600; }
+  .wd-terms > summary::after { color:#e4be80; }
+  .wd-small { margin:0; padding:0 0 14px; border:0; }
+  .deals-note { margin-top:14px; font-size:.74rem; line-height:1.6; }
+  .ws-how { padding:10px 0 26px; }
+  .ws-how h2 { font-size:1.15rem; letter-spacing:-.02em; }
+  .ws-how ol { gap:16px; margin:8px 0 20px; }
+  .ws-how h3 { font-size:1rem; }
+  .ws-how p { margin-top:2px; font-size:.92rem; }
+  .ws-how .btn { width:100%; margin-top:12px; border-radius:999px; }
+  .websites-page .footer-nav { display:none; }
+  .websites-page .page-footer { padding:18px 0; }
+  .websites-page .footer-note { padding-top:0; font-size:.7rem; letter-spacing:.02em; text-align:center; }
+}
+</style>
+  
+</head>
+<body class="websites-page">
+  <a class="skip" href="#main"><span data-i18n="skip">Skip to content</span></a>
+  <header class="page-header">
+    <a class="page-logo" href="index.html" aria-label="Aurelion home"><img src="assets/images/aurelion-full-night.webp" data-dark-src="assets/images/aurelion-full-night.webp" data-light-src="assets/images/aurelion-full-day.webp" alt="Aurelion" width="136" height="76"><span class="brand-service" data-i18n="brand">Corporate Training &amp; Consulting</span></a>
+    <nav class="page-nav" aria-label="Main navigation"><a href="hrd-courses.html"><span data-i18n="n1">HRD Courses</span></a><a href="team-performance.html"><span data-i18n="n2">Team Performance</span></a><a href="https://insights.aurelion-earth.com">Aurelion Insights</a><a href="index.html#grow" class="nav-grow"><span data-i18n="n4">AI for Business</span></a><a href="websites.html" aria-current="page"><span data-i18n="n5">Websites</span></a><a href="about-aurelion.html"><span data-i18n="n6">About Aurelion</span></a></nav>
+    <details class="lang-pick">
+      <summary aria-label="Language / Bahasa / 语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>EN</span><span class="lang-caret" aria-hidden="true">▾</span></summary>
+      <nav class="page-langs lang-menu" aria-label="Language">
+        <a href="websites.html?lang=en" data-language="en" lang="en" aria-current="true"><b>EN</b>English</a>
+        <a href="websites.html?lang=ms" data-language="ms" lang="ms"><b>BM</b>Bahasa Malaysia</a>
+        <a href="websites.html?lang=zh-Hans" data-language="zh-Hans" lang="zh-Hans"><b>简</b>简体中文</a>
+        <a href="websites.html?lang=zh-Hant" data-language="zh-Hant" lang="zh-Hant"><b>繁</b>繁體中文</a>
+      </nav>
+    </details>
+    <button class="static-theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme" title="Switch to light theme"><span aria-hidden="true">☼</span></button>
+    <a class="header-contact" href="index.html#inquiry"><span data-i18n="contact">Contact us</span> <span aria-hidden="true">↗</span></a>
+    <details class="page-menu"><summary><span data-i18n="menu">Menu</span></summary><nav class="menu-links" aria-label="Mobile navigation"><a href="index.html"><span data-i18n="home">Home</span></a><a href="hrd-courses.html"><span data-i18n="n1">HRD Courses</span></a><a href="team-performance.html"><span data-i18n="n2">Team Performance</span></a><a href="https://insights.aurelion-earth.com">Aurelion Insights</a><a href="index.html#grow" class="nav-grow"><span data-i18n="n4">AI for Business</span></a><a href="websites.html" aria-current="page"><span data-i18n="n5">Websites</span></a><a href="about-aurelion.html"><span data-i18n="n6">About Aurelion</span></a><a href="partnerships.html"><span data-i18n="n7">Partnerships &amp; CSR</span></a><a href="index.html#inquiry"><span data-i18n="contact">Contact us</span></a></nav></details>
+  </header>
+  <main id="main">
+    <section class="ws" id="website-deals" aria-labelledby="page-title"><div class="shell">
+      <h1 id="page-title"><span data-i18n="deals-head-a">Websites for small businesses,</span> <span data-i18n="deals-head-b">from RM200.</span></h1>
+      <p class="ws-deck"><span data-i18n="deals-deck-a">RM200 to build, then RM100 a month for 12 months.</span> <span id="deals-deck-heavy" data-i18n="deals-deck-b">Or pay once: RM2,500.</span></p>
+        <div class="wd-grid">
+          <article class="wd-card wd-slayer" id="wd-slayer">
+            <div class="wd-art">
+              <img class="wd-site" src="assets/images/website-promo/bakery.webp" width="1162" height="652" alt="Sample website design for a bakery" loading="lazy">
+            </div>
+            <div class="wd-body">
+              <h3 class="wd-name" data-i18n="gs-name">The Giant Slayer deal</h3>
+              <p class="wd-price"><strong>RM200</strong><span data-i18n="gs-cond">to build, then RM100 a month for 12 months</span></p>
+              <ul class="wd-ticks"><li data-i18n="gs-t1">One-page website, hosting included</li><li data-i18n="gs-t2">WhatsApp button built in</li><li data-i18n="gs-t3">Words + hooks written</li><li data-i18n="gs-t4">Monthly: 2 small updates, 1 fresh hook, upkeep and fixes</li><li class="wd-no" data-i18n="gs-no">Domain name not included</li></ul>
+              <details class="wd-terms fold"><summary><span data-i18n="terms">Terms and renewal</span></summary><p class="wd-small" data-i18n="gs-small">Hosting is included for the first 12 months, then a yearly renewal, quoted upfront. Domain name not included: use your own, or we help you buy one at extra cost. Founding 13 places, in return for an honest testimonial. Small updates means photos, prices, dates and details; bigger changes are quoted separately. Not for you? Leave within the first 30 days.</p></details>
+              <div class="wd-actions"><a class="wd-wa" href="https://wa.me/601110541499?text=Hi%20Aurelion%21%20I%20want%20a%20Founding%2013%20place%20for%20the%20Giant%20Slayer%20website%20%28RM200%29." target="_blank" rel="noopener noreferrer"><span data-i18n="gs-wa">Claim a Founding 13 place</span><span aria-hidden="true">↗</span></a><a class="wd-more" href="/website/#collection"><span data-i18n="deals-designs">See designs</span><span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+          <article class="wd-card wd-heavy" id="wd-heavy">
+            <div class="wd-art">
+              <img class="wd-site" src="assets/images/website-promo/clinic.webp" width="1162" height="652" alt="Sample website design for a vet clinic" loading="lazy">
+            </div>
+            <div class="wd-body">
+              <h3 class="wd-name" data-i18n="hw-name">The Heavyweight deal</h3>
+              <p class="wd-price"><strong>RM2,500</strong><span><span data-i18n="hw-cond-a">once, normally</span> <s>RM3,500</s><span data-i18n="hw-cond-b">, until 20 Feb 2027</span></span></p>
+              <ul class="wd-ticks"><li data-i18n="hw-t1">Custom design, your logo</li><li data-i18n="hw-t2">See a mockup first</li><li data-i18n="hw-t3">.com + hosting, year one</li><li data-i18n="hw-t4">No monthly fee</li></ul>
+              <details class="wd-terms fold"><summary><span data-i18n="terms">Terms and renewal</span></summary><p class="wd-small" data-i18n="hw-small">RM1,250 to start, RM1,250 when it goes live. 1 week to 1 month. Includes a standard .com worth up to RM80 a year; you pay only the difference for a pricier name. From year two, a yearly renewal, quoted upfront. Wording by us: from RM300.</p></details>
+              <div class="wd-actions"><a class="wd-wa" href="https://wa.me/601110541499?text=Hi%20Aurelion%21%20I%20want%20the%20Heavyweight%20website%20%28RM2%2C500%29." target="_blank" rel="noopener noreferrer"><span data-i18n="hw-wa">Ask for Heavyweight</span><span aria-hidden="true">↗</span></a><a class="wd-more" href="/website/#collection"><span data-i18n="deals-designs">See designs</span><span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+        </div>
+        <p class="deals-note" data-i18n="deals-note">Designs shown are our concepts with sample brands. Motion, 3D, booking and shops are quoted separately.</p>
+      <script>
+        // Heavyweight price ends 20 Feb 2027 (Malaysia time): drop that card, Giant Slayer stays.
+        if (Date.now() > Date.parse("2027-02-20T23:59:59+08:00")) {
+          document.getElementById("wd-heavy").hidden = true;
+          document.getElementById("deals-deck-heavy").hidden = true;
+          document.querySelector(".wd-grid").classList.add("is-single");
+        }
+      </script>
+    </div></section>
+    <section class="ws ws-how" aria-labelledby="how-title"><div class="shell">
+      <details class="fold"><summary><h2 id="how-title" data-i18n="how">How it works</h2></summary>
+      <ol><li><h3 data-i18n="s1">Tell us</h3><p data-i18n="s1p">WhatsApp us what your business needs.</p></li><li><h3 data-i18n="s2">Send content</h3><p data-i18n="s2p">Your logo, photos and prices. We write the words for you on the RM200 plan.</p></li><li><h3 data-i18n="s3">Go live</h3><p data-i18n="s3p">People find you, look, and message you on WhatsApp.</p></li></ol></details>
+      <a class="btn btn-ghost" href="https://wa.me/601110541499?text=Hi%20Aurelion%21%20I%20need%20a%20website%20for%20my%20business.%20Which%20plan%20fits%20me%3F" target="_blank" rel="noopener noreferrer"><span data-i18n="ask">Not sure which one? Ask us on WhatsApp.</span><span aria-hidden="true">↗</span></a>
+    </div></section>
+  </main>
+  <footer class="page-footer"><div class="shell"><nav class="footer-nav" aria-label="Footer navigation"><a href="index.html"><span data-i18n="home">Home</span></a><a href="hrd-courses.html"><span data-i18n="n1">HRD Courses</span></a><a href="team-performance.html"><span data-i18n="n2">Team Performance</span></a><a href="https://insights.aurelion-earth.com">Aurelion Insights</a><a href="index.html#grow" class="nav-grow"><span data-i18n="n4">AI for Business</span></a><a href="websites.html" aria-current="page"><span data-i18n="n5">Websites</span></a><a href="about-aurelion.html"><span data-i18n="n6">About Aurelion</span></a><a href="partnerships.html"><span data-i18n="n7">Partnerships &amp; CSR</span></a><a href="index.html#inquiry"><span data-i18n="contact">Contact us</span></a></nav><div class="footer-note"><span>© 2026 AURELION SDN BHD · KUALA LUMPUR, MALAYSIA · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span><span><a href="mailto:andy.tan@aurelion-earth.com">andy.tan@aurelion-earth.com</a> · <a href="https://wa.me/601110541499">WhatsApp +60 11-1054 1499</a></span></div></div></footer>
+<script>
+(() => {
+  // Phones start with the long text folded; larger screens show it all.
+  const phone = matchMedia("(max-width: 700px)");
+  const sync = () => document.querySelectorAll(".fold").forEach(d => { d.open = !phone.matches; });
+  sync(); phone.addEventListener("change", sync);
+})();
+</script>
+<script>
+(() => {
+  // One page, four languages: ?lang= first, then the visitor's saved choice.
+  const T = {
+ "en": {
+  "deals-kicker": "WEBSITE DEALS",
+  "gs-name": "The Giant Slayer deal",
+  "gs-cond": "to build, then RM100 a month for 12 months",
+  "gs-t1": "One-page website, hosting included",
+  "gs-t2": "WhatsApp button built in",
+  "gs-t3": "Words + hooks written",
+  "gs-t4": "Monthly: 2 small updates, 1 fresh hook, upkeep and fixes",
+  "gs-small": "Hosting is included for the first 12 months, then a yearly renewal, quoted upfront. Domain name not included: use your own, or we help you buy one at extra cost. Founding 13 places, in return for an honest testimonial. Small updates means photos, prices, dates and details; bigger changes are quoted separately. Not for you? Leave within the first 30 days.",
+  "gs-wa": "Claim a Founding 13 place",
+  "hw-name": "The Heavyweight deal",
+  "hw-cond-a": "once, normally",
+  "hw-cond-b": ", until 20 Feb 2027",
+  "hw-t1": "Custom design, your logo",
+  "hw-t2": "See a mockup first",
+  "hw-t3": ".com + hosting, year one",
+  "hw-t4": "No monthly fee",
+  "hw-small": "RM1,250 to start, RM1,250 when it goes live. 1 week to 1 month. Includes a standard .com worth up to RM80 a year; you pay only the difference for a pricier name. From year two, a yearly renewal, quoted upfront. Wording by us: from RM300.",
+  "hw-wa": "Ask for Heavyweight",
+  "deals-designs": "See designs",
+  "deals-note": "Designs shown are our concepts with sample brands. Motion, 3D, booking and shops are quoted separately.",
+  "deals-head-a": "Websites for small businesses,",
+  "deals-head-b": "from RM200.",
+  "deals-deck-a": "RM200 to build, then RM100 a month for 12 months.",
+  "deals-deck-b": "Or pay once: RM2,500.",
+  "title": "Websites for small businesses | Aurelion",
+  "n1": "HRD Courses",
+  "n2": "Team Performance",
+  "n4": "AI for Business",
+  "n5": "Websites",
+  "n6": "About Aurelion",
+  "n7": "Partnerships & CSR",
+  "home": "Home",
+  "contact": "Contact us",
+  "menu": "Menu",
+  "brand": "Corporate Training & Consulting",
+  "skip": "Skip to content",
+  "how": "How it works",
+  "s1": "Tell us",
+  "s1p": "WhatsApp us what your business needs.",
+  "s2": "Send content",
+  "s2p": "Your logo, photos and prices. We write the words for you on the RM200 plan.",
+  "s3": "Go live",
+  "s3p": "People find you, look, and message you on WhatsApp.",
+  "terms": "Terms and renewal",
+  "ask": "Not sure which one? Ask us on WhatsApp.",
+  "gs-no": "Domain name not included"
+ },
+ "zh-Hans": {
+  "deals-kicker": "网站优惠",
+  "gs-name": "Giant Slayer 优惠",
+  "gs-cond": "为建站费，之后每月 RM100，为期 12 个月",
+  "gs-t1": "单页网站，含主机",
+  "gs-t2": "内置 WhatsApp 按钮",
+  "gs-t3": "文案和吸睛标题由我们撰写",
+  "gs-t4": "每月：2 次小改动、1 个新标题、维护与修复",
+  "gs-small": "首 12 个月含主机，之后按年续费，费用事先报价。不含域名：可用你自己的，或由我们帮你买，费用另计。创始名额 13 个，条件是给我们一则真实的使用评价。小改动指换照片、价钱、日期和资料；较大的改动另外报价。不适合？可在首 30 天内退出。",
+  "gs-wa": "抢创始 13 名额",
+  "hw-name": "Heavyweight 优惠",
+  "hw-cond-a": "一次付清，原价",
+  "hw-cond-b": "，优惠至 2027 年 2 月 20 日",
+  "hw-t1": "量身设计，配你的标志",
+  "hw-t2": "先看设计样稿",
+  "hw-t3": "首年含 .com 域名和主机",
+  "hw-t4": "没有月费",
+  "hw-small": "开工付 RM1,250，上线时付 RM1,250。1 周至 1 个月完成。含价值每年最高 RM80 的标准 .com 域名；选更贵的域名只需补差价。第二年起按年续费，费用事先报价。由我们代写文案：RM300 起。",
+  "hw-wa": "咨询 Heavyweight",
+  "deals-designs": "查看设计",
+  "deals-note": "图中为我们的概念设计，品牌为虚构示例。动效、3D、预订和网店功能另行报价。",
+  "deals-head-a": "帮小生意做网站，",
+  "deals-head-b": "RM200 起。",
+  "deals-deck-a": "建站 RM200，之后每月 RM100，为期 12 个月。",
+  "deals-deck-b": "也可以一次付清：RM2,500。",
+  "title": "小生意网站 | Aurelion",
+  "n1": "HRD 培训课程",
+  "n2": "团队效能",
+  "n4": "企业 AI",
+  "n5": "网站",
+  "n6": "认识 Aurelion",
+  "n7": "合作与社会责任",
+  "home": "首页",
+  "contact": "联系我们",
+  "menu": "菜单",
+  "brand": "企业培训与咨询",
+  "skip": "跳到内容",
+  "how": "怎样开始",
+  "s1": "告诉我们",
+  "s1p": "用 WhatsApp 告诉我们你的生意需要什么。",
+  "s2": "给资料",
+  "s2p": "你的标志、照片和价钱。RM200 配套由我们帮你写文案。",
+  "s3": "网站上线",
+  "s3p": "客人找到你、看完，就能用 WhatsApp 问你。",
+  "terms": "条件和续费",
+  "ask": "不知道选哪个？WhatsApp 问我们。",
+  "gs-no": "不含域名（网址名字）"
+ },
+ "zh-Hant": {
+  "deals-kicker": "網站優惠",
+  "gs-name": "Giant Slayer 優惠",
+  "gs-cond": "為建站費，之後每月 RM100，為期 12 個月",
+  "gs-t1": "單頁網站，含主機",
+  "gs-t2": "內建 WhatsApp 按鈕",
+  "gs-t3": "文案和吸睛標題由我們撰寫",
+  "gs-t4": "每月：2 次小改動、1 個新標題、維護與修復",
+  "gs-small": "首 12 個月含主機，之後按年續費，費用事先報價。不含網域：可用你自己的，或由我們幫你買，費用另計。創始名額 13 個，條件是給我們一則真實的使用評價。小改動指換照片、價錢、日期和資料；較大的改動另外報價。不適合？可在首 30 天內退出。",
+  "gs-wa": "搶創始 13 名額",
+  "hw-name": "Heavyweight 優惠",
+  "hw-cond-a": "一次付清，原價",
+  "hw-cond-b": "，優惠至 2027 年 2 月 20 日",
+  "hw-t1": "量身設計，配你的標誌",
+  "hw-t2": "先看設計樣稿",
+  "hw-t3": "首年含 .com 網域和主機",
+  "hw-t4": "沒有月費",
+  "hw-small": "開工付 RM1,250，上線時付 RM1,250。1 週至 1 個月完成。含價值每年最高 RM80 的標準 .com 網域；選更貴的網域只需補差價。第二年起按年續費，費用事先報價。由我們代寫文案：RM300 起。",
+  "hw-wa": "諮詢 Heavyweight",
+  "deals-designs": "查看設計",
+  "deals-note": "圖中為我們的概念設計，品牌為虛構示例。動效、3D、預訂和網店功能另行報價。",
+  "deals-head-a": "幫小生意做網站，",
+  "deals-head-b": "RM200 起。",
+  "deals-deck-a": "建站 RM200，之後每月 RM100，為期 12 個月。",
+  "deals-deck-b": "也可以一次付清：RM2,500。",
+  "title": "小生意網站 | Aurelion",
+  "n1": "HRD 培訓課程",
+  "n2": "團隊效能",
+  "n4": "企業 AI",
+  "n5": "網站",
+  "n6": "認識 Aurelion",
+  "n7": "合作與社會責任",
+  "home": "首頁",
+  "contact": "聯絡我們",
+  "menu": "選單",
+  "brand": "企業培訓與顧問服務",
+  "skip": "跳到內容",
+  "how": "怎樣開始",
+  "s1": "告訴我們",
+  "s1p": "用 WhatsApp 告訴我們你的生意需要什麼。",
+  "s2": "給資料",
+  "s2p": "你的標誌、照片和價錢。RM200 配套由我們幫你寫文案。",
+  "s3": "網站上線",
+  "s3p": "客人找到你、看完，就能用 WhatsApp 問你。",
+  "terms": "條件和續費",
+  "ask": "不知道選哪個？WhatsApp 問我們。",
+  "gs-no": "不含網域（網址名字）"
+ },
+ "ms": {
+  "deals-kicker": "TAWARAN LAMAN WEB",
+  "gs-name": "Tawaran Giant Slayer",
+  "gs-cond": "untuk bina, kemudian RM100 sebulan selama 12 bulan",
+  "gs-t1": "Laman web satu halaman, termasuk hosting",
+  "gs-t2": "Butang WhatsApp disertakan",
+  "gs-t3": "Ayat dan hook ditulis untuk anda",
+  "gs-t4": "Setiap bulan: 2 kemas kini kecil, 1 hook baharu, penyelenggaraan dan pembaikan",
+  "gs-small": "Hosting termasuk untuk 12 bulan pertama, kemudian yuran pembaharuan tahunan, disebut harga awal. Nama domain tidak termasuk: guna milik anda, atau kami bantu beli dengan kos tambahan. 13 tempat perintis, sebagai balasan testimoni yang jujur. Kemas kini kecil bermaksud foto, harga, tarikh dan butiran; perubahan besar disebut harga berasingan. Tidak sesuai? Boleh berhenti dalam 30 hari pertama.",
+  "gs-wa": "Rebut tempat Founding 13",
+  "hw-name": "Tawaran Heavyweight",
+  "hw-cond-a": "sekali sahaja, harga biasa",
+  "hw-cond-b": ", sehingga 20 Feb 2027",
+  "hw-t1": "Reka bentuk khas, dengan logo anda",
+  "hw-t2": "Lihat mockup dahulu",
+  "hw-t3": ".com + hosting untuk tahun pertama",
+  "hw-t4": "Tiada yuran bulanan",
+  "hw-small": "RM1,250 untuk mula, RM1,250 apabila laman disiarkan. 1 minggu hingga 1 bulan. Termasuk .com biasa bernilai sehingga RM80 setahun; bayar perbezaannya sahaja untuk nama yang lebih mahal. Mulai tahun kedua, yuran pembaharuan tahunan, disebut harga awal. Penulisan teks oleh kami: dari RM300.",
+  "hw-wa": "Tanya tentang Heavyweight",
+  "deals-designs": "Lihat reka bentuk",
+  "deals-note": "Reka bentuk yang dipaparkan ialah konsep kami dengan jenama contoh. Animasi, 3D, tempahan dan kedai dalam talian disebut harga berasingan.",
+  "deals-head-a": "Laman web untuk perniagaan kecil,",
+  "deals-head-b": "dari RM200.",
+  "deals-deck-a": "RM200 untuk bina, kemudian RM100 sebulan selama 12 bulan.",
+  "deals-deck-b": "Atau bayar sekali: RM2,500.",
+  "title": "Laman web untuk perniagaan kecil | Aurelion",
+  "n1": "Kursus HRD",
+  "n2": "Prestasi Pasukan",
+  "n4": "AI untuk Perniagaan",
+  "n5": "Laman web",
+  "n6": "Mengenai Aurelion",
+  "n7": "Perkongsian & CSR",
+  "home": "Laman Utama",
+  "contact": "Hubungi kami",
+  "menu": "Menu",
+  "brand": "Latihan & Perundingan Korporat",
+  "skip": "Terus ke kandungan",
+  "how": "Cara ia berfungsi",
+  "s1": "Beritahu kami",
+  "s1p": "WhatsApp kami keperluan perniagaan anda.",
+  "s2": "Hantar kandungan",
+  "s2p": "Logo, foto dan harga anda. Untuk pelan RM200, kami tulis ayatnya.",
+  "s3": "Laman disiarkan",
+  "s3p": "Pelanggan jumpa anda, lihat, dan terus WhatsApp.",
+  "terms": "Terma dan pembaharuan",
+  "ask": "Tidak pasti yang mana? Tanya kami di WhatsApp.",
+  "gs-no": "Nama domain tidak termasuk"
+ }
+};
+  const code = { en: "EN", ms: "BM", "zh-Hans": "简", "zh-Hant": "繁" };
+  let saved; try { saved = localStorage.getItem("aurelion-language"); } catch {}
+  const asked = new URLSearchParams(location.search).get("lang");
+  const pick = document.querySelector(".lang-pick");
+  function set(lang) {
+    document.documentElement.lang = lang;
+    document.title = T[lang].title;
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T[lang][el.dataset.i18n]; });
+    pick.querySelector("summary > span").textContent = code[lang];
+    pick.querySelectorAll("[data-language]").forEach(a => a.dataset.language === lang ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    document.querySelectorAll('a[href^="index.html"]').forEach(a => { const u = new URL(a.href); u.searchParams.set("lang", lang); a.href = "index.html" + u.search + u.hash; });
+  }
+  set(Object.hasOwn(T, asked) ? asked : Object.hasOwn(T, saved) ? saved : "en");
+  pick.querySelectorAll("[data-language]").forEach(a => a.addEventListener("click", event => {
+    event.preventDefault(); set(a.dataset.language); pick.open = false; pick.querySelector("summary").focus();
+  }));
+})();
+</script>
+<script src="/assets/site-analytics.js" defer></script>
+</body>
+</html>
