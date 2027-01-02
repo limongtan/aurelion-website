@@ -6,7 +6,7 @@
 <link rel="preload" as="image" href="/sample/fleurs-at-marrakesh/blush.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;700&display=swap">
 <style>
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body,p,h1,h2,h3,figure{margin:0}button{font:inherit;color:inherit;cursor:pointer}img{display:block}
+*{box-sizing:border-box;min-width:0}body,p,h1,h2,h3,figure{margin:0}button{font:inherit;color:inherit;cursor:pointer}img{display:block}
 :root{color-scheme:light;--olive:#232c14;--clay:#d4947c;--deep:#9c5742;--page:#fffaf4;--saffron:#f3b23a;--line:#d9cbbd}
 body{font:400 18px/1.5 Figtree,system-ui,sans-serif;color:var(--olive);background:var(--page);overflow-x:clip}
 h1,h2,h3,.name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700}h1,h2{line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
@@ -56,9 +56,24 @@ section.pad{padding-block:76px}
 }
 @media(min-width:700px) and (max-height:500px){.hero{grid-template-columns:1fr minmax(0,250px);padding-block:14px 28px;row-gap:16px}.brand{padding-top:10px;font-size:26px}h1{font-size:38px}.sub{margin-top:8px;font-size:18px}.sw{gap:5px}.sw button{font-size:16px;gap:5px}.sw i{width:13px;height:13px}h1{font-size:46px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+html.js .view:not(.on){display:none}html.js:not([data-view=home]) .homeonly{display:none}html:not(.js) .back,html:not(.js) .short{display:none}
+h1:focus{outline:none;box-shadow:none}
+.back{display:inline-flex;align-items:center;min-height:48px;margin-top:6px;font-weight:500;color:inherit;text-decoration:underline;text-underline-offset:5px}
+.short{text-align:center;font-size:14px;padding:18px 22px 26px;border-top:1px solid #0000001f}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:640px;margin:0 auto;padding:0 22px 36px}
+.tiles a{display:flex;flex-direction:column;text-decoration:none;color:inherit;text-align:center;line-height:1.25;overflow:hidden}
+.tiles img{width:100%;height:110px;object-fit:cover}.tiles span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px}
+.tiles .wide{grid-column:1/-1}
+.next{text-align:center;margin-top:24px}
+html.js .view.on:not([data-v=home]){display:flex;flex-direction:column;min-height:calc(100vh - 50px)}html.js .view.on>.short{margin-top:auto}
+.tiles{padding-top:24px}.tiles a{background:#f3e7da;border-radius:18px;font-weight:700}
+.view>.pad{padding-top:10px}.view h1{font-size:clamp(40px,10vw,60px)}
+.view .find{margin-top:6px;padding-block:34px}.view>.back{color:var(--olive)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.grid img{height:310px}.tiles img{height:140px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="key" clipPathUnits="objectBoundingBox"><path d="M.09 1V.64C.035.585 0 .51 0 .42C0 .23.21.085.5 0C.79.085 1 .23 1 .42C1 .51.965.585.91.64V1Z"/></clipPath></defs></svg>
 <div class="strip">Sample by Aurelion. Not Fleurs At Marrakesh's official website.</div>
+<div class="view" id="home" data-title="Fleurs At Marrakesh sample homepage">
 <div class="wall-clay">
 <header class="w brand name">Fleurs At Marrakesh</header>
 <main class="w hero">
@@ -70,12 +85,21 @@ section.pad{padding-block:76px}
 </div></div></div><div class="sill"></div><div class="sw" role="group" aria-label="Flower colour" data-k="c"></div></div>
 <div class="act"><a class="btn" href="#order">Order on WhatsApp</a></div>
 </main></div>
-<section class="pad" id="order"><div class="w two"><div><h2>Pick, and we'll arrange it</h2>
+<nav class="tiles" aria-label="Pages"><a href="#order"><img src="/sample/fleurs-at-marrakesh/held.webp" alt="" style="object-position:50% 45%"><span>Order flowers</span></a><a href="#ideas"><img src="/sample/fleurs-at-marrakesh/box.webp" alt="" style="object-position:50% 55%"><span>Bouquet ideas</span></a><a class="wide" href="#find"><span>Find us at Sunway Pyramid</span></a></nav>
+</div>
+<div class="view" id="order" data-title="Order flowers | Fleurs At Marrakesh sample">
+<div class="w"><a class="back" href="#home">&larr; Back to Fleurs At Marrakesh</a></div>
+<section class="pad"><div class="w two"><div><h1>Pick, and we'll arrange it</h1>
 <fieldset><legend>Occasion</legend><div class="chips" data-k="o"></div></fieldset>
 <fieldset><legend>Colour</legend><div class="chips" data-k="c"></div></fieldset>
 <fieldset><legend>Delivery day</legend><div class="chips" data-k="d"></div></fieldset></div>
 <div class="chat"><p class="msg" id="msg" aria-live="polite"></p><button type="button" class="btn" id="send">Send on WhatsApp</button><p class="note" id="note" role="status"></p></div></div></section>
-<section class="pad" style="padding-top:0"><div class="w"><h2>Bouquet ideas</h2>
+
+<footer class="short">Sample by Aurelion. Photos are stock photos.</footer>
+</div>
+<div class="view" id="ideas" data-title="Bouquet ideas | Fleurs At Marrakesh sample">
+<div class="w"><a class="back" href="#home">&larr; Back to Fleurs At Marrakesh</a></div>
+<section class="pad"><div class="w"><h1>Bouquet ideas</h1>
 <div class="grid">
 <figure><img style="--h:104" src="/sample/fleurs-at-marrakesh/box.webp" width="520" height="650" loading="lazy" alt="Pink roses in a round pink box"><figcaption><span class="name">Pink roses in a box</span><span class="price">Your price</span></figcaption></figure>
 <figure><img style="--h:122" src="/sample/fleurs-at-marrakesh/vase.webp" width="520" height="650" loading="lazy" alt="Orange and yellow flowers in a glass vase"><figcaption><span class="name">Orange and yellow in glass</span><span class="price">Your price</span></figcaption></figure>
@@ -83,11 +107,21 @@ section.pad{padding-block:76px}
 <figure><img style="--h:104" src="/sample/fleurs-at-marrakesh/lilac.webp" width="520" height="650" loading="lazy" alt="Small pink roses wrapped in lilac paper"><figcaption><span class="name">Pink roses in lilac wrap</span><span class="price">Your price</span></figcaption></figure>
 <figure><img style="--h:104;object-position:50% 80%" src="/sample/fleurs-at-marrakesh/orchid.webp" width="520" height="650" loading="lazy" alt="Orange orchids and peach roses against blue shutters"><figcaption><span class="name">Orange orchids, peach roses</span><span class="price">Your price</span></figcaption></figure>
 <figure><img style="--h:122" src="/sample/fleurs-at-marrakesh/green.webp" width="520" height="650" loading="lazy" alt="Pale green ruffled flowers on a wooden bench"><figcaption><span class="name">Pale green ruffles</span><span class="price">Your price</span></figcaption></figure>
-</div></div></section>
-<section class="pad wall-clay find"><div class="w"><h2>Find us at Sunway Pyramid</h2><p>Visit the shop, or order online for same-day delivery.</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Fleurs+At+Marrakesh+Sunway+Pyramid">Open in Google Maps</a></div></section>
-<p class="like" style="padding-top:26px">Like it? Reply to our email and we'll make it yours.</p>
+</div><p class="next"><a class="btn" href="#order">Order flowers</a></p></div></section>
+
+<footer class="short">Sample by Aurelion. Photos are stock photos.</footer>
+</div>
+<div class="view" id="find" data-title="Find us | Fleurs At Marrakesh sample">
+<div class="w"><a class="back" href="#home">&larr; Back to Fleurs At Marrakesh</a></div>
+<section class="pad wall-clay find"><div class="w"><h1>Find us at Sunway Pyramid</h1><p>Visit the shop, or order online for same-day delivery.</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Fleurs+At+Marrakesh+Sunway+Pyramid">Open in Google Maps</a></div></section>
+
+<footer class="short">Sample by Aurelion. Photos are stock photos.</footer>
+</div>
+<div class="homeonly">
+<p class="like">Like it? Reply to our email and we'll make it yours.</p>
 <footer><div class="w"><p>Sample made by Aurelion. The real facts here: Fleurs At Marrakesh is a florist with a shop in Sunway Pyramid, sells online and offers same-day delivery. Everything else, including the bouquet names and choices, is for illustration. This page sends nothing you choose.</p>
 <p>All photos are stock photos from Pexels, not the shop's own bouquets. Photos by Natalie Bond, Ivanna Lebediuk, Gaidashz, Irina Iriser, Fong nhj, Anna Khomutova, Anastasiia Perminova, Leeloo The First and Fenn.</p></div></footer>
+</div>
 <script>{
 const Q={c:[['Blush','blush','#f2a7a0'],['White','white','#fff'],['Sunset','sunset','linear-gradient(135deg,#f08a1d,#d9455f)']],o:[['Birthday','for a birthday'],['Anniversary','for an anniversary'],['Thank you','to say thank you'],['Just because','just because']],d:[['Today','today'],['Tomorrow','tomorrow']]},S={c:0,o:0,d:0};
 const groups=document.querySelectorAll('[data-k]'),imgs=document.querySelectorAll('#open img'),msg=document.getElementById('msg'),note=document.getElementById('note');
@@ -96,4 +130,7 @@ groups.forEach(g=>{const k=g.dataset.k;Q[k].forEach((q,i)=>{const b=document.cre
 document.getElementById('send').onclick=()=>{note.textContent='In your real website this opens your WhatsApp.'};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.getElementById('open').classList.add('anim');
 draw();
-}</script></body></html>
+}</script>
+<script>{const V=[...document.querySelectorAll('.view')],D=document.documentElement;V.forEach(v=>{v.dataset.v=v.id;v.removeAttribute('id')});D.classList.add('js');history.scrollRestoration='manual';
+const show=f=>{const v=V.find(x=>x.dataset.v===location.hash.slice(1))||V[0];V.forEach(x=>x.classList.toggle('on',x===v));D.dataset.view=v.dataset.v;document.title=v.dataset.title;scrollTo({top:0,behavior:'instant'});if(f||v!==V[0]){const h=v.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}};
+addEventListener('hashchange',()=>show(true));show(false)}</script></body></html>

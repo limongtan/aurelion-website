@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lollipop Educare Bandar Puteri sample homepage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="/sample/lollipop-educare/reading.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body,p,h1,h2,h3,figure{margin:0}button{font:inherit;color:inherit;cursor:pointer}img{display:block;max-width:100%;height:auto}
+:root{color-scheme:light;--ink:#17324d;--sky:#cdeafa;--coral:#ff8f7d;--sun:#ffd54a}
+body{font:400 18px/1.55 Nunito,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;font-weight:700;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(40px,11.4vw,56px)}h2{font-size:clamp(31px,8.4vw,46px)}h3{font-size:24px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.w{max-width:1100px;margin-inline:auto;padding-inline:22px;width:100%}
+.strip{background:var(--sky);text-align:center;font-size:13px;line-height:1.35;padding:7px 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:12px}
+.brand{font:700 21px/1.05 "Baloo 2",Nunito,sans-serif;display:flex;align-items:center;gap:10px}.brand i{flex:none;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--sun) 0 34%,var(--coral) 36% 100%)}
+.lang{display:flex;flex:none;background:#eef4f8;border-radius:99px;padding:3px}.lang button{min-height:44px;min-width:50px;padding:0 10px;border:0;background:none;border-radius:99px;font-weight:800;font-size:15px}.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hero{display:grid;justify-items:center;text-align:center;gap:14px;padding-block:6px 34px}
+.pic{position:relative;width:min(78vw,300px,44svh);min-width:220px;aspect-ratio:1;margin-block:6px}
+.pic img{position:relative;width:100%;height:100%;object-fit:cover;object-position:58% 50%;border-radius:50%;border:8px solid #fff;box-shadow:0 0 0 2px var(--sky)}
+.pic b{position:absolute;border-radius:50%}.pic b:nth-of-type(1){width:46%;height:46%;background:var(--sun);left:-9%;top:-3%}.pic b:nth-of-type(2){width:38%;height:38%;background:var(--coral);right:-9%;bottom:2%}.pic b:nth-of-type(3){width:24%;height:24%;background:var(--sky);right:-2%;top:2%}
+.sub{max-width:24em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:99px;background:var(--coral);font-weight:800;text-decoration:none;color:var(--ink)}
+.ways{background:var(--sky);padding-block:40px}
+.ways .g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.ways figure{background:#fff;border-radius:22px;overflow:hidden}.ways img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ways figcaption{padding:12px 12px 16px;line-height:1.35;font-size:16px}.ways h3{margin-bottom:4px;font-size:21px}.ways .price{display:block;margin-top:8px;font-weight:800}
+.ask{padding-block:42px}
+fieldset{border:0;margin:20px 0 0;padding:0}legend{padding:0;font-weight:800;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:46px;min-width:46px;padding:0 16px;border:2px solid #c9dbe8;background:#fff;border-radius:14px;font-weight:600}.chips button[aria-pressed=true]{background:var(--sun);border-color:var(--ink);font-weight:800}
+.age{display:flex;align-items:center;gap:14px}.age button{width:52px;height:52px;border-radius:50%;border:0;background:var(--sky);font-size:28px;font-weight:800;line-height:1}.age output{font:700 36px/1 "Baloo 2",sans-serif;min-width:2ch;text-align:center}
+.chat{margin-top:24px;background:#fff6d6;border-radius:26px;padding:18px}#msg{background:#fff;border-radius:16px 16px 16px 4px;padding:16px;min-height:6.4em}
+.chat .btn{width:100%;margin-top:12px}#note{text-align:center;font-weight:800;margin-top:10px;line-height:1.35}
+.find{position:relative;background:var(--coral);text-align:center;padding-block:38px}.find p{margin:10px auto 0;max-width:24em}.find .btn{background:#fff;margin-top:18px}
+.like{text-align:center;padding:28px 22px;font-weight:600}
+footer{background:#eef4f8;font-size:14px;padding-block:22px 28px}footer p+p{margin-top:10px}
+.cred{display:flex;flex-wrap:wrap;column-gap:16px}.cred a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+@media(min-width:780px){
+.brand{font-size:28px}.hero{grid-template-columns:1fr minmax(0,460px);column-gap:80px;text-align:left;justify-items:start;align-items:center;padding-block:40px 72px}
+.pic{width:100%}h1{font-size:clamp(52px,6vw,76px)}.sub{font-size:21px;margin-top:18px}.copy .btn{margin-top:26px}
+.ways{padding-block:72px}.ways .g{gap:32px;margin-top:32px}.ways figcaption{padding:20px 24px 26px;font-size:18px}.ways h3{font-size:28px}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-block:76px}.chat{margin:0}
+}
+@media(min-width:780px) and (max-height:500px){.hero{grid-template-columns:1fr 260px;padding-block:10px 40px}h1{font-size:44px}}
+@media(max-width:359px){.brand{font-size:17px}.brand i{display:none}.ways .g{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+[hidden]{display:none!important}[tabindex="-1"]:focus{outline:none}
+.bar a.back{display:inline-flex;align-items:center;min-height:46px;font-weight:700;color:inherit;text-decoration:none}
+.mini{text-align:center;font-size:14px;padding:20px 20px 26px}
+.tiles{display:grid;gap:10px;padding-block:22px 26px}
+.tiles a{display:grid;grid-template-columns:104px 1fr;align-items:center;text-decoration:none;color:inherit;overflow:hidden;min-height:84px}
+.tiles img{width:104px;height:84px;object-fit:cover}.tiles span{padding:10px 16px;line-height:1.25;display:flex;justify-content:space-between;gap:8px;align-items:center}.tiles span::after{content:"\203A";font-size:26px;line-height:1}
+@media(min-width:780px){.tiles{grid-template-columns:repeat(var(--n),1fr);gap:24px;padding-block:var(--tp,48px) 32px}.tiles a{grid-template-columns:1fr;align-content:start}.tiles img{width:100%;height:var(--th,200px)}.tiles span{min-height:64px;padding:14px 20px}}
+.bar a.back{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15}.bar{flex:1}
+.tiles a{background:#eef4f8;border-radius:20px}.tiles span{font-weight:800}
+.ask{padding-block:10px 30px}.ask h1,.ways h1,.find h1{font-size:clamp(32px,8.6vw,50px)}.ways{padding-block:26px 34px}.next{text-align:center;margin-top:22px}.next .btn{background:var(--coral)}
+.find{padding-block:56px 64px}.mini{background:#eef4f8}
+@media(min-width:780px){.hero{padding-block:20px 10px}.tiles{--th:170px;--tp:24px}.ask{padding-block:40px 64px}.ways{padding-block:40px 56px}.ways .g{max-width:860px;margin-inline:auto}.ways h1,.next{text-align:center}.find{padding-block:110px}}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}main{flex:1 0 auto;display:flex;flex-direction:column}main>[data-view]:not(#home){flex:1 0 auto}
+</style></head><body>
+<div class="strip" data-t="strip">Sample by Aurelion. Not Lollipop Educare Bandar Puteri's official website.</div>
+<header class="w top"><span class="brand" data-home><i></i><span>Lollipop Educare<br>Bandar Puteri</span></span><nav class="bar" hidden><a class="back" href="#home"><span>‹ <span data-t="back">Back to</span> Lollipop Educare</span></a></nav>
+<div class="lang" role="group" aria-label="Language / 语言"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="zh" aria-pressed="false" lang="zh-CN">简体中文</button></div></header>
+<main>
+<div id="home" data-view>
+<section class="w hero"><div class="pic"><b></b><b></b><b></b><img src="/sample/lollipop-educare/reading.webp" width="900" height="863" data-a="a1" alt="A child smiling while reading a picture book on a sofa"></div>
+<div class="copy" style="grid-row:auto"><h1 data-t="h1">Learning they look forward to.</h1><p class="sub" data-t="sub">Tuition centre in Bandar Puteri Puchong, with online classes too.</p><p style="margin-top:16px"><a class="btn" href="#order" data-t="cta">Ask on WhatsApp</a></p></div></section>
+<nav class="w tiles" style="--n:3" aria-label="Pages"><a href="#ideas"><img src="/sample/lollipop-educare/centre.webp" width="900" height="600" alt=""><span data-t="ways">Centre or online</span></a><a href="#order"><img src="/sample/lollipop-educare/online.webp" width="900" height="645" alt=""><span data-t="t2">Ask about a class</span></a><a href="#find"><img src="/sample/lollipop-educare/reading.webp" width="900" height="863" alt=""><span data-t="t3">Find us</span></a></nav>
+<p class="like" data-t="like">Like it? Reply to our email and we'll make it yours.</p>
+<footer><div class="w"><p data-t="facts">Sample made by Aurelion. The real facts here: Lollipop Educare Bandar Puteri is a tuition centre in Bandar Puteri Puchong and also offers online classes. Everything else, including the choices, is for illustration. This page sends nothing you choose.</p>
+<p data-t="stock">All photos are stock photos from Pexels. They are not the centre or its students.</p>
+<p class="cred"><a href="https://www.pexels.com/photo/positive-black-boy-reading-fairytale-with-bright-pictures-6437460/" target="_blank" rel="noopener" data-t="p1">Photo: reading</a><a href="https://www.pexels.com/photo/kids-sitting-looking-at-the-books-8923152/" target="_blank" rel="noopener" data-t="p2">Photo: classroom</a><a href="https://www.pexels.com/photo/girl-using-laptop-and-doing-homework-5934555/" target="_blank" rel="noopener" data-t="p3">Photo: online learning</a></p></div></footer>
+</div>
+<section class="w ask" id="order" data-view><div><h1 data-t="ask">Tell us about your child</h1>
+<fieldset><legend data-t="mode">Where</legend><div class="chips" data-k="m"></div></fieldset>
+<fieldset><legend data-t="age">Child's age</legend><div class="age"><button type="button" id="down" data-a="less" aria-label="Younger">−</button><output id="age" aria-live="polite">8</output><button type="button" id="up" data-a="more" aria-label="Older">+</button></div></fieldset>
+<fieldset><legend data-t="time">Best time to call you</legend><div class="chips" data-k="t"></div></fieldset></div>
+<div class="chat"><p id="msg" aria-live="polite"></p><button type="button" class="btn" id="send" data-t="send">Send on WhatsApp</button><p id="note" role="status"></p></div></section>
+<section class="ways" id="ideas" data-view><div class="w"><h1 data-t="ways">Two ways to learn</h1><div class="g">
+<figure><img src="/sample/lollipop-educare/centre.webp" width="900" height="600" loading="lazy" data-a="a2" alt="Two children reading at a white table in a bright classroom"><figcaption><h3 data-t="c">At the centre</h3><span data-t="cp">Come to us in Bandar Puteri Puchong.</span><span class="price" data-t="price">Your price</span></figcaption></figure>
+<figure><img src="/sample/lollipop-educare/online.webp" width="900" height="645" loading="lazy" data-a="a3" alt="A child with headphones learning at a laptop"><figcaption><h3 data-t="o">Online</h3><span data-t="op">Join a class from home.</span><span class="price" data-t="price">Your price</span></figcaption></figure></div><p class="next"><a class="btn" href="#order" data-t="t2">Ask about a class</a></p></div></section>
+<section class="find" id="find" data-view><div class="w"><h1 data-t="find">Find us in Bandar Puteri Puchong</h1><p data-t="findp">Learn at the centre, or join online.</p><a class="btn" target="_blank" rel="noopener" data-t="map" href="https://www.google.com/maps/search/?api=1&amp;query=Lollipop+Educare+Bandar+Puteri+Puchong">Open in Google Maps</a></div></section>
+</main>
+<footer class="mini" hidden data-t="mini">Sample by Aurelion. Photos are stock photos.</footer>
+<script>{
+
+const zh={back:'返回',t2:'询问课程',t3:'找到我们',mini:'Aurelion 示范页面。照片均为图库照片。',strip:'Aurelion 制作的示范页面，并非 Lollipop Educare Bandar Puteri 的官方网站。',h1:'让孩子期待上课的地方。',sub:'位于蒲种 Bandar Puteri 的补习中心，也提供线上课程。',cta:'用 WhatsApp 询问',ways:'两种上课方式',c:'到中心上课',cp:'欢迎到蒲种 Bandar Puteri 找我们。',o:'线上课程',op:'在家就能上课。',price:'您的价格',ask:'说说您的孩子',mode:'上课方式',age:'孩子年龄',time:'方便通电话的时间',send:'发送到 WhatsApp',find:'我们在蒲种 Bandar Puteri',findp:'到中心上课，或线上参加。',map:'在 Google 地图打开',like:'喜欢吗？回复我们的电邮，我们帮您做成自己的网站。',facts:'本示范页面由 Aurelion 制作。页面上属实的资料：Lollipop Educare Bandar Puteri 是蒲种 Bandar Puteri 的补习中心，也提供线上课程。其余内容（包括选项）仅作示范。本页面不会发送您的任何选择。',stock:'所有照片均为 Pexels 的图库照片，并非本中心或其学生。',p1:'照片：阅读',p2:'照片：课室',p3:'照片：线上学习',a1:'孩子在沙发上开心地看图画书',a2:'两个孩子在明亮的课室里看书',a3:'戴耳机的孩子在电脑前学习',less:'减小年龄',more:'增加年龄'};
+const els=document.querySelectorAll('[data-t]'),alts=document.querySelectorAll('[data-a]'),en={};
+els.forEach(e=>en[e.dataset.t]=e.textContent);alts.forEach(e=>en[e.dataset.a]=e.alt||e.getAttribute('aria-label'));
+const Q={m:{en:['At the centre','Online'],zh:['到中心','线上']},t:{en:['Morning','Afternoon','Evening'],zh:['早上','下午','晚上']}},S={m:0,t:2};
+let L='en',age=8,sent=false;
+const $=i=>document.getElementById(i),groups=document.querySelectorAll('[data-k]');
+const draw=()=>{
+groups.forEach(g=>[...g.children].forEach((b,i)=>{b.textContent=Q[g.dataset.k][L][i];b.setAttribute('aria-pressed',i===S[g.dataset.k])}));
+$('age').textContent=age;
+$('msg').textContent=L==='en'?`Hello Lollipop Educare! I'm asking about ${S.m?'online classes':'classes at the centre'} for my child, age ${age}. Please call me in the ${Q.t.en[S.t].toLowerCase()}.`:`您好 Lollipop Educare！我想了解${S.m?'线上课程':'中心课程'}，我的孩子 ${age} 岁。请在${Q.t.zh[S.t]}打电话给我。`;
+$('note').textContent=sent?(L==='en'?'In your real website this opens your WhatsApp.':'在您的正式网站上，这里会打开您的 WhatsApp。'):''};
+groups.forEach(g=>Q[g.dataset.k].en.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.onclick=()=>{S[g.dataset.k]=i;draw()};g.append(b)}));
+$('down').onclick=()=>{age=Math.max(4,age-1);draw()};$('up').onclick=()=>{age=Math.min(17,age+1);draw()};
+$('send').onclick=()=>{sent=true;draw()};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{L=b.dataset.l;const D=L==='zh'?zh:en;document.documentElement.lang=L==='zh'?'zh-CN':'en';els.forEach(e=>e.textContent=D[e.dataset.t]);alts.forEach(e=>e.alt!==undefined?e.alt=D[e.dataset.a]:e.setAttribute('aria-label',D[e.dataset.a]));document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();show(false)});
+draw();
+const V=[...document.querySelectorAll('[data-view]')],base=document.title,bar=document.querySelector('.bar'),mini=document.querySelector('.mini');
+const show=focus=>{const v=V.find(e=>e.id===location.hash.slice(1))||V[0],home=v===V[0];V.forEach(e=>e.hidden=e!==v);bar.hidden=mini.hidden=home;document.querySelectorAll('[data-home]').forEach(e=>e.hidden=!home);
+const h=v.querySelector('h1');document.title=home?base:h.textContent+' | Lollipop Educare';h.tabIndex=-1;scrollTo(0,0);if(focus)h.focus({preventScroll:true})};
+addEventListener('hashchange',()=>show(true));addEventListener('load',()=>scrollTo(0,0));show(!!location.hash);
+}</script></body></html>

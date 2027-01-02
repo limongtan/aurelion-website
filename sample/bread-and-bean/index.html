@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bread &amp; Bean Bakery sample homepage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="/sample/bread-and-bean/loaf.webp"><link rel="preload" as="image" href="/sample/bread-and-bean/soy.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&family=Young+Serif&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body,p,h1,h2,h3,figure{margin:0}button{font:inherit;color:inherit;cursor:pointer}img{display:block}
+:root{color-scheme:light;--crust:#43240f;--bean:#46602f;--oat:#f3e9d8;--cream:#fcf7ec;--line:#d8c6a8}
+body{font:400 17px/1.55 "Work Sans",system-ui,sans-serif;color:var(--crust);background:var(--oat);overflow-x:clip}
+h1,h2,.brand{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,10vw,52px)}h2{font-size:clamp(30px,8vw,44px)}
+:focus-visible{outline:3px solid var(--crust);outline-offset:3px}
+.w{max-width:1120px;margin-inline:auto;padding-inline:22px;width:100%}
+.strip{background:var(--cream);text-align:center;font-size:13px;line-height:1.35;padding:7px 14px}
+header{text-align:center;padding-top:14px}.brand{font-size:24px}
+.top{text-align:center;padding-block:12px 16px}.top p{margin-top:8px}
+.split{display:flex;gap:4px;height:clamp(300px,94vw,440px);padding-inline:12px;max-width:1120px;margin:auto}
+.half{flex:1 1 0;position:relative;padding:0;border:0;overflow:hidden;background:var(--line);transition:flex-grow .6s cubic-bezier(.4,0,.2,1),filter .5s}
+.half:first-child{border-radius:170px 6px 6px 6px}.half:last-child{border-radius:6px 170px 6px 6px}
+.half img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.half:last-child img{object-position:74% 15%}
+.half b{position:absolute;left:10px;bottom:10px;min-height:44px;display:flex;align-items:center;padding:0 20px;border-radius:999px;font:400 21px "Young Serif",serif;background:var(--crust);color:#fff}
+.half:last-child b{left:auto;right:10px;background:var(--bean)}
+.half[aria-pressed=true]{flex-grow:2.1}.split.picked .half[aria-pressed=false]{filter:saturate(.75)}
+.tell{text-align:center;min-height:4em;padding:14px 22px 0;max-width:30em;margin:auto}
+.cta{text-align:center;padding-block:8px 34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border:0;border-radius:999px;background:var(--crust);color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.pad{padding-block:42px}.cream{background:var(--cream)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:22px}
+.grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 8px 8px}
+.grid figcaption{padding-top:8px;line-height:1.3;font-weight:600}.grid span{display:block;font-weight:400;font-size:15px}
+fieldset{border:0;margin:20px 0 0;padding:0}legend{padding:0;margin-bottom:8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;padding:0 17px;border:2px solid var(--line);border-radius:999px;background:var(--cream);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--bean);border-color:var(--bean);color:#fff}
+.bag{margin-top:24px;background:#d9b98c;padding:26px 16px 16px;position:relative;border-radius:4px 4px 16px 16px;color:#2c1607}
+.msg{background:var(--cream);border-radius:12px;padding:14px 16px;min-height:6.4em}
+.bag .btn{width:100%;margin-top:12px}.note{margin-top:10px;font-weight:600;text-align:center;line-height:1.35}
+.find{text-align:center}.find p{margin-top:8px}.find a{margin-top:16px;background:none;color:var(--crust);box-shadow:inset 0 0 0 2px var(--crust)}
+.like{text-align:center;padding:0 22px 34px;font:400 21px/1.35 "Young Serif",serif}
+footer{background:var(--crust);color:#fff;font-size:14px;line-height:1.6;padding-block:24px 30px}footer p+p{margin-top:8px}
+@media(min-width:760px){
+header{padding-top:24px}.brand{font-size:30px}
+.top{padding-block:16px 24px}h1{font-size:60px}
+.split{height:520px;max-width:940px;gap:6px;padding-inline:22px}.half:first-child{border-radius:250px 8px 8px 8px}.half:last-child{border-radius:8px 250px 8px 8px}
+.half b{left:20px;bottom:20px;font-size:26px}.half:last-child b{right:20px}
+.tell{min-height:3.6em}.cta{padding-bottom:56px}
+.pad{padding-block:68px}
+.grid{grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.bag{margin:0;padding:32px 24px 24px}
+}
+@media(min-width:600px) and (max-height:500px){.split{height:250px}h1{font-size:34px}header{padding-top:8px}.top{padding-block:6px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+html.js .view:not(.on){display:none}html.js:not([data-view=home]) .homeonly{display:none}html:not(.js) .back,html:not(.js) .short{display:none}
+h1:focus{outline:none;box-shadow:none}
+.back{display:inline-flex;align-items:center;min-height:48px;margin-top:6px;font-weight:500;color:inherit;text-decoration:underline;text-underline-offset:5px}
+.short{text-align:center;font-size:14px;padding:18px 22px 26px;border-top:1px solid #0000001f}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:640px;margin:0 auto;padding:0 22px 36px}
+.tiles a{display:flex;flex-direction:column;text-decoration:none;color:inherit;text-align:center;line-height:1.25;overflow:hidden}
+.tiles img{width:100%;height:110px;object-fit:cover}.tiles span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px}
+.tiles .wide{grid-column:1/-1}
+.next{text-align:center;margin-top:24px}
+html.js .view.on:not([data-v=home]){display:flex;flex-direction:column;min-height:calc(100vh - 50px)}html.js .view.on>.short{margin-top:auto}
+.tiles{padding-top:4px}.tiles a{background:var(--cream);border:2px solid var(--line);border-radius:18px;font-weight:600}
+.view>.pad{padding-top:10px}.cta{padding-bottom:20px}
+@media(min-width:760px){.cta{padding-bottom:26px}.split{height:440px}.tiles img{height:140px}}
+</style></head><body>
+<div class="strip">Sample by Aurelion. Not Bread &amp; Bean Bakery's official website.</div>
+<div class="view" id="home" data-title="Bread &amp; Bean Bakery sample homepage">
+<header class="w"><div class="brand">Bread &amp; Bean Bakery</div></header>
+<div class="w top"><h1>Fresh bread. Handmade soy milk.</h1><p>In Bandar Damai Perdana.</p></div>
+<main>
+<div class="split" id="split" role="group" aria-label="Bread or Bean">
+<button type="button" class="half" aria-pressed="false" data-t="Bread: fresh bread from the bakery."><img src="/sample/bread-and-bean/loaf.webp" width="720" height="960" alt="A golden braided loaf on a marble table"><b>Bread</b></button>
+<button type="button" class="half" aria-pressed="false" data-t="Bean: handcrafted soy milk, made from soybeans."><img src="/sample/bread-and-bean/soy.webp" width="720" height="960" alt="A glass of soy milk beside a bowl of soybeans"><b>Bean</b></button>
+</div>
+<p class="tell" id="tell" aria-live="polite">Tap Bread or Bean.</p>
+<div class="cta"><a class="btn" href="#order">Order on WhatsApp</a></div>
+</main>
+<nav class="tiles" aria-label="Pages"><a href="#order"><img src="/sample/bread-and-bean/rolls.webp" alt="" style="object-position:50% 65%"><span>Order ahead</span></a><a href="#ideas"><img src="/sample/bread-and-bean/buns.webp" alt="" style="object-position:50% 70%"><span>From the counter</span></a><a class="wide" href="#find"><span>Find us in Bandar Damai Perdana</span></a></nav>
+</div>
+<div class="view" id="order" data-title="Order ahead | Bread &amp; Bean Bakery sample">
+<div class="w"><a class="back" href="#home">&larr; Back to Bread &amp; Bean Bakery</a></div>
+<section class="pad"><div class="w two"><div><h1>Set aside for you</h1>
+<fieldset><legend>What would you like?</legend><div class="chips" data-k="i"></div></fieldset>
+<fieldset><legend>Pick up in the</legend><div class="chips" data-k="t"></div></fieldset></div>
+<div class="bag"><p class="msg" id="msg" aria-live="polite"></p><button type="button" class="btn" id="send">Send on WhatsApp</button><p class="note" id="note" role="status"></p></div></div></section>
+
+<footer class="short">Sample by Aurelion. Photos are stock photos.</footer>
+</div>
+<div class="view" id="ideas" data-title="From the counter | Bread &amp; Bean Bakery sample">
+<div class="w"><a class="back" href="#home">&larr; Back to Bread &amp; Bean Bakery</a></div>
+<section class="pad"><div class="w"><h1>From the counter</h1>
+<div class="grid">
+<figure><img src="/sample/bread-and-bean/rolls.webp" width="560" height="700" loading="lazy" alt="Glossy bread rolls in a woven basket"><figcaption>Soft rolls<span>Your price</span></figcaption></figure>
+<figure><img src="/sample/bread-and-bean/buns.webp" width="560" height="700" loading="lazy" alt="Golden sesame buns on a baking tray"><figcaption>Sesame buns<span>Your price</span></figcaption></figure>
+<figure><img src="/sample/bread-and-bean/crust.webp" width="560" height="700" loading="lazy" alt="A dark crusty loaf on a wooden board"><figcaption>Crusty brown loaf<span>Your price</span></figcaption></figure>
+<figure><img src="/sample/bread-and-bean/beans.webp" width="560" height="700" loading="lazy" alt="A bowl of soybeans next to a glass of soy milk"><figcaption>Soy milk<span>Your price</span></figcaption></figure>
+</div><p class="next"><a class="btn" href="#order">Order ahead</a></p></div></section>
+
+<footer class="short">Sample by Aurelion. Photos are stock photos.</footer>
+</div>
+<div class="view" id="find" data-title="Find us | Bread &amp; Bean Bakery sample">
+<div class="w"><a class="back" href="#home">&larr; Back to Bread &amp; Bean Bakery</a></div>
+<section class="pad find"><div class="w"><h1>Bandar Damai Perdana</h1><p>Open the map to find the bakery.</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Bread+%26+Bean+Bakery+Bandar+Damai+Perdana">Open in Google Maps</a></div></section>
+
+<footer class="short">Sample by Aurelion. Photos are stock photos.</footer>
+</div>
+<div class="homeonly">
+<p class="like">Like it? Reply to our email and we'll make it yours.</p>
+<footer><div class="w"><p>Sample made by Aurelion. The real facts here: Bread &amp; Bean Bakery makes fresh bread and handcrafted soy milk in Bandar Damai Perdana. Everything else, including the item names and choices, is for illustration. This page sends nothing you choose.</p>
+<p>All photos are stock photos from Pexels, not the bakery's own food. Photos by Ilaria M, Polina Tankilevitch, Cats Coming, zahara and Evgeniy Petkevich.</p></div></footer>
+</div>
+<script>{
+const halves=document.querySelectorAll('.half'),split=document.getElementById('split'),tell=document.getElementById('tell');
+halves.forEach(h=>h.onclick=()=>{halves.forEach(o=>o.setAttribute('aria-pressed',o===h));split.classList.add('picked');tell.textContent=h.dataset.t});
+const Q={i:['Bread loaf','Soft rolls','Sesame buns','Soy milk'],t:['Morning','Afternoon','Evening']},items=new Set([0,3]);let time=0;
+const msg=document.getElementById('msg'),note=document.getElementById('note'),gi=document.querySelector('[data-k=i]'),gt=document.querySelector('[data-k=t]');
+const draw=()=>{[...gi.children].forEach((b,i)=>b.setAttribute('aria-pressed',items.has(i)));[...gt.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===time));
+const l=Q.i.filter((_,i)=>items.has(i)).map(s=>s==='Bread loaf'?'a bread loaf':s.toLowerCase());
+msg.textContent=l.length?`Hello Bread & Bean! I'd like to order ${l.length>1?l.slice(0,-1).join(', ')+' and '+l.at(-1):l[0]}, and pick up in the ${Q.t[time].toLowerCase()}. What is the price?`:'Choose at least one item and your message writes itself.'};
+const add=(g,q,f)=>q.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{f(i);note.textContent='';draw()};g.append(b)});
+add(gi,Q.i,i=>items.has(i)?items.delete(i):items.add(i));add(gt,Q.t,i=>time=i);
+document.getElementById('send').onclick=()=>{note.textContent=items.size?'In your real website this opens your WhatsApp.':'Choose at least one item first.'};
+draw();
+}</script>
+<script>{const V=[...document.querySelectorAll('.view')],D=document.documentElement;V.forEach(v=>{v.dataset.v=v.id;v.removeAttribute('id')});D.classList.add('js');history.scrollRestoration='manual';
+const show=f=>{const v=V.find(x=>x.dataset.v===location.hash.slice(1))||V[0];V.forEach(x=>x.classList.toggle('on',x===v));D.dataset.view=v.dataset.v;document.title=v.dataset.title;scrollTo({top:0,behavior:'instant'});if(f||v!==V[0]){const h=v.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}};
+addEventListener('hashchange',()=>show(true));show(false)}</script></body></html>
