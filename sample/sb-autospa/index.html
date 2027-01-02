@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SB Autospa &amp; Detailing sample homepage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="/sample/sb-autospa/beads.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body,p,h1,h2,h3,figure{margin:0}button{font:inherit;color:inherit;cursor:pointer}img{display:block;max-width:100%;height:auto}
+:root{color-scheme:light;--ink:#101a2b;--blue:#0b3a8f;--grey:#edf0f4;--line:#ccd4df}
+body{font:400 17px/1.55 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--grey);overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}h1{font-size:clamp(40px,11.4vw,56px)}h2{font-size:clamp(30px,8vw,44px)}h3{font-size:19px;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.w{max-width:1120px;margin-inline:auto;padding-inline:20px;width:100%}
+.strip{background:#fff;text-align:center;font-size:13px;line-height:1.35;padding:7px 14px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:14px;font-weight:800;line-height:1.15}.top span+span{font-weight:400;font-size:15px;color:#4a566b;text-align:right}
+.macro{width:100%;height:min(66vw,40svh);min-height:190px;object-fit:cover}
+.lead{background:#fff;padding-block:24px 30px}.lead p{margin-top:12px;max-width:28em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none}
+.lead .btn{margin-top:18px}
+.block{padding-block:40px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.svc figure{background:#fff;border-radius:14px;overflow:hidden}.svc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.svc figcaption{padding:12px 12px 14px;line-height:1.35}.svc figcaption span{display:block;font-size:15px;color:#4a566b;margin-top:4px}
+.book{background:var(--blue);color:#fff}
+fieldset{border:0;margin:20px 0 0;padding:0}legend{padding:0;font-weight:800;margin-bottom:8px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chips button{min-height:48px;padding:4px 8px;border:1px solid #ffffff73;background:none;border-radius:10px;line-height:1.25}.chips button[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff;font-weight:800}
+.book :focus-visible{outline-color:#fff}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:18px;margin-top:24px}#msg{min-height:4.8em;font-size:19px;line-height:1.45}
+.card .btn{width:100%;margin-top:14px}.card :focus-visible{outline-color:var(--blue)}#note{text-align:center;font-weight:800;margin-top:10px;line-height:1.35}
+.find{text-align:center}.find .btn{background:none;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue);margin-top:16px}
+.like{text-align:center;padding:0 20px 32px;font-weight:600}
+footer{background:#fff;font-size:14px;padding-block:22px 28px}footer p+p{margin-top:10px}
+.cred{display:flex;flex-wrap:wrap;column-gap:16px}.cred a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+@media(min-width:780px){
+.hero{position:relative}.macro{height:min(600px,78vh);min-height:300px;object-position:50% 55%}
+.lead{position:absolute;left:max(24px,calc((100% - 1080px)/2));bottom:-36px;width:470px;border-radius:16px;padding:34px 36px;box-shadow:0 24px 60px -30px #101a2b80}.lead .w{padding:0}h1{font-size:60px}
+.block{padding-block:72px}.first{padding-top:100px}.svc{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.two }
+@media(min-width:780px) and (max-height:500px){.macro{height:330px}.lead{bottom:-20px;padding:18px 24px;width:400px}h1{font-size:36px}.lead .btn{margin-top:10px;min-height:46px}.lead p{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+[hidden]{display:none!important}[tabindex="-1"]:focus{outline:none}
+.bar a.back{display:inline-flex;align-items:center;min-height:46px;font-weight:700;color:inherit;text-decoration:none}
+.mini{text-align:center;font-size:14px;padding:20px 20px 26px}
+.tiles{display:grid;gap:10px;padding-block:22px 26px}
+.tiles a{display:grid;grid-template-columns:104px 1fr;align-items:center;text-decoration:none;color:inherit;overflow:hidden;min-height:84px}
+.tiles img{width:104px;height:84px;object-fit:cover}.tiles span{padding:10px 16px;line-height:1.25;display:flex;justify-content:space-between;gap:8px;align-items:center}.tiles span::after{content:"\203A";font-size:26px;line-height:1}
+@media(min-width:780px){.tiles{grid-template-columns:repeat(var(--n),1fr);gap:24px;padding-block:var(--tp,48px) 32px}.tiles a{grid-template-columns:1fr;align-content:start}.tiles img{width:100%;height:var(--th,200px)}.tiles span{min-height:64px;padding:14px 20px}}
+.tiles a{background:#fff;border-radius:14px}.tiles span{font-weight:800}
+.block h1{font-size:clamp(32px,8.6vw,48px)}.block{padding-block:14px 36px}.book.block{padding-block:26px 34px}.next{text-align:center;margin-top:22px}
+.find img{width:100%;max-width:640px;margin:20px auto 0;border-radius:14px}.find .btn{margin-top:20px}.mini{background:#fff}.like{padding-bottom:26px}
+@media(min-width:780px){.block{padding-block:28px 56px}.book.block{padding-block:56px 64px}.svc{grid-template-columns:repeat(4,1fr)}.tiles{--th:170px;--tp:72px}.macro{height:min(500px,62vh)}.find img{max-width:560px}}
+@media(min-width:780px) and (max-height:500px){.tiles{--tp:44px}}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}main{flex:1 0 auto;display:flex;flex-direction:column}main>[data-view]:not(#home){flex:1 0 auto}
+</style></head><body>
+<div class="strip">Sample by Aurelion. Not SB Autospa &amp; Detailing's official website.</div>
+<header class="w top" data-home><span>SB Autospa &amp; Detailing</span><span>Shah Alam</span></header>
+<nav class="w bar" hidden><a class="back" href="#home">‹ Back to SB Autospa &amp; Detailing</a></nav>
+<main>
+<div id="home" data-view>
+<div class="hero"><img class="macro" src="/sample/sb-autospa/beads.webp" width="1400" height="934" alt="Close-up of round water beads on white and black car paint">
+<div class="lead"><div class="w"><h1>Your car, properly clean.</h1><p>Premium wash, interior detailing, polishing and ceramic coating.</p><a class="btn" href="#order">Book on WhatsApp</a></div></div></div>
+<nav class="w tiles" style="--n:3" aria-label="Pages"><a href="#ideas"><img src="/sample/sb-autospa/coat.webp" width="800" height="650" alt=""><span>Our services</span></a><a href="#order"><img src="/sample/sb-autospa/polish.webp" width="800" height="556" alt=""><span>Book a slot</span></a><a href="#find"><img src="/sample/sb-autospa/wash.webp" width="800" height="540" alt=""><span>Find us</span></a></nav>
+<p class="like">Like it? Reply to our email and we'll make it yours.</p>
+<footer><div class="w"><p>Sample made by Aurelion. The real facts here: SB Autospa &amp; Detailing is in Shah Alam and offers premium wash, interior detailing, polishing and ceramic coating. Everything else, including the choices, is for illustration. This page sends nothing you choose.</p>
+<p>All photos are stock photos from Pexels, not the shop or its customers' cars.</p>
+<p class="cred"><a href="https://www.pexels.com/photo/water-drop-metal-and-plastic-car-parts-17216298/" target="_blank" rel="noopener">Photo: water beads</a><a href="https://www.pexels.com/photo/car-covered-in-foam-in-a-car-wash-5693659/" target="_blank" rel="noopener">Photo: wash</a><a href="https://www.pexels.com/photo/a-person-deep-cleaning-a-car-seat-5233285/" target="_blank" rel="noopener">Photo: interior</a><a href="https://www.pexels.com/photo/a-person-buffing-a-car-14542677/" target="_blank" rel="noopener">Photo: polishing</a><a href="https://www.pexels.com/photo/water-droplets-on-car-surface-reflecting-sky-32081745/" target="_blank" rel="noopener">Photo: paint</a></p></div></footer>
+</div>
+<section class="book block" id="order" data-view><div class="w two"><div><h1>Book your slot</h1>
+<fieldset><legend>Service</legend><div class="chips" data-k="s"></div></fieldset>
+<fieldset><legend>Car size</legend><div class="chips" data-k="c"></div></fieldset>
+<fieldset><legend>Day</legend><div class="chips" data-k="d"></div></fieldset></div>
+<div class="card"><p id="msg" aria-live="polite"></p><button type="button" class="btn" id="send">Send on WhatsApp</button><p id="note" role="status"></p></div></div></section>
+<section class="w block" id="ideas" data-view><h1>What we do</h1><div class="svc">
+<figure><img src="/sample/sb-autospa/wash.webp" width="800" height="540" loading="lazy" alt="Car wheel and door covered in white wash foam"><figcaption><h3>Premium wash</h3><span>Your price</span></figcaption></figure>
+<figure><img src="/sample/sb-autospa/interior.webp" width="800" height="530" loading="lazy" alt="A hand cleaning a fabric car seat with an extraction tool"><figcaption><h3>Interior detailing</h3><span>Your price</span></figcaption></figure>
+<figure><img src="/sample/sb-autospa/polish.webp" width="800" height="556" loading="lazy" alt="Machine polisher working on a pale car panel"><figcaption><h3>Polishing</h3><span>Your price</span></figcaption></figure>
+<figure><img src="/sample/sb-autospa/coat.webp" width="800" height="650" loading="lazy" alt="Water running off glossy dark car paint"><figcaption><h3>Ceramic coating</h3><span>Your price</span></figcaption></figure>
+</div><p class="next"><a class="btn" href="#order">Book a slot</a></p></section>
+<section class="w block find" id="find" data-view><h1>Find us in Shah Alam</h1><img src="/sample/sb-autospa/beads.webp" width="1400" height="934" alt="Water beads on car paint"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=SB+Autospa+%26+Detailing+Shah+Alam">Open in Google Maps</a></section>
+</main>
+<footer class="mini" hidden>Sample by Aurelion. Photos are stock photos.</footer>
+<script>{
+
+const Q={s:[['Premium wash','a premium wash'],['Interior detailing','interior detailing'],['Polishing','polishing'],['Ceramic coating','ceramic coating']],c:[['Small','small car'],['Sedan','sedan'],['SUV','SUV'],['MPV','MPV']],d:[['Today','today'],['Tomorrow','tomorrow'],['Weekday','on a weekday'],['Weekend','this weekend']]},S={s:0,c:1,d:1};
+const groups=document.querySelectorAll('[data-k]'),msg=document.getElementById('msg'),note=document.getElementById('note');
+const draw=()=>{groups.forEach(g=>[...g.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S[g.dataset.k])));msg.textContent=`Hello SB Autospa! I'd like to book ${Q.s[S.s][1]} for my ${Q.c[S.c][1]}, ${Q.d[S.d][1]}. What is the price?`};
+groups.forEach(g=>{const k=g.dataset.k;Q[k].forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=q[0];b.onclick=()=>{S[k]=i;draw()};g.append(b)})});
+document.getElementById('send').onclick=()=>{note.textContent='In your real website this opens your WhatsApp.'};
+draw();
+const V=[...document.querySelectorAll('[data-view]')],base=document.title,bar=document.querySelector('.bar'),mini=document.querySelector('.mini');
+const show=focus=>{const v=V.find(e=>e.id===location.hash.slice(1))||V[0],home=v===V[0];V.forEach(e=>e.hidden=e!==v);bar.hidden=mini.hidden=home;document.querySelectorAll('[data-home]').forEach(e=>e.hidden=!home);
+const h=v.querySelector('h1');document.title=home?base:h.textContent+' | SB Autospa';h.tabIndex=-1;scrollTo(0,0);if(focus)h.focus({preventScroll:true})};
+addEventListener('hashchange',()=>show(true));addEventListener('load',()=>scrollTo(0,0));show(!!location.hash);
+}</script></body></html>

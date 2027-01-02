@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Keesho sample homepage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="/sample/keesho/crumb.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Karla:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body,p,h1,h2,h3,figure{margin:0}button{font:inherit;color:inherit;cursor:pointer}img{display:block;max-width:100%;height:auto}
+:root{color-scheme:light;--forest:#1f3a2c;--almond:#eee3d0;--paper:#f8f2e7;--rule:#cbbb9d}
+body{font:400 18px/1.55 Karla,system-ui,sans-serif;color:var(--forest);background:var(--almond);overflow-x:clip}
+h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:300}h1,h2{line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(44px,12.4vw,60px)}h2{font-size:clamp(34px,9vw,52px)}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.w{max-width:1100px;margin-inline:auto;padding-inline:24px;width:100%}
+.strip{background:var(--forest);color:var(--paper);text-align:center;font-size:13px;line-height:1.35;padding:7px 14px}
+.crumb{width:100%;height:min(82vw,46svh);min-height:220px;object-fit:cover;object-position:50% 50%}
+.intro{padding-block:24px 40px}.brand{font:italic 300 30px/1 Newsreader,Georgia,serif;margin-bottom:16px}
+.intro p.sub{margin-top:14px;max-width:24em}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;margin-top:20px;border:0;border-radius:4px;background:var(--forest);color:var(--paper);font-weight:700;text-decoration:none}
+.order{padding-block:46px}
+fieldset{border:0;margin:20px 0 0;padding:0}legend{padding:0;font-weight:700;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;column-gap:6px;row-gap:8px}
+.opts button{min-height:46px;min-width:46px;padding:0 14px;background:none;border:1px solid var(--rule);border-radius:4px}
+.opts button[aria-pressed=true]{background:var(--paper);border-color:var(--forest);box-shadow:inset 0 -3px 0 var(--forest);font-weight:700}
+.note-card{background:var(--paper);padding:24px 22px;margin-top:28px;border-radius:4px;box-shadow:0 18px 40px -26px #3b2c1266}
+#msg{font:italic 300 26px/1.35 Newsreader,Georgia,serif;min-height:5.4em}
+.price{display:flex;justify-content:space-between;border-block:1px solid var(--rule);padding:10px 0;margin-top:16px}
+.note-card .go{width:100%;margin-top:16px}#note{font-weight:700;text-align:center;margin-top:10px;line-height:1.35}
+.like{text-align:center;padding:0 24px 38px;font:300 24px/1.35 Newsreader,Georgia,serif}
+footer{background:var(--paper);font-size:14px;line-height:1.55;padding-block:24px 30px}footer p+p{margin-top:10px}
+.cred{display:flex;flex-wrap:wrap;column-gap:16px}.cred a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+@media(min-width:780px){
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:min(660px,88vh);background:linear-gradient(var(--almond),var(--almond))}
+.crumb{order:2;height:100%;position:absolute;inset:0}.shot{order:2;position:relative;min-height:440px}
+.intro{align-self:center;justify-self:end;max-width:560px;padding:40px 56px}.brand{margin-bottom:44px}h1{font-size:clamp(52px,5.6vw,78px)}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-block:72px}.note-card{margin:0}
+}
+@media(max-height:500px) and (min-width:780px){.hero{min-height:0}h1{font-size:46px}.brand{margin-bottom:16px}.intro{padding-block:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+[hidden]{display:none!important}[tabindex="-1"]:focus{outline:none}
+.bar a.back{display:inline-flex;align-items:center;min-height:46px;font-weight:700;color:inherit;text-decoration:none}
+.mini{text-align:center;font-size:14px;padding:20px 20px 26px}
+.tiles{display:grid;gap:10px;padding-block:22px 26px}
+.tiles a{display:grid;grid-template-columns:104px 1fr;align-items:center;text-decoration:none;color:inherit;overflow:hidden;min-height:84px}
+.tiles img{width:104px;height:84px;object-fit:cover}.tiles span{padding:10px 16px;line-height:1.25;display:flex;justify-content:space-between;gap:8px;align-items:center}.tiles span::after{content:"\203A";font-size:26px;line-height:1}
+@media(min-width:780px){.tiles{grid-template-columns:repeat(var(--n),1fr);gap:24px;padding-block:var(--tp,48px) 32px}.tiles a{grid-template-columns:1fr;align-content:start}.tiles img{width:100%;height:var(--th,200px)}.tiles span{min-height:64px;padding:14px 20px}}
+.bar a.back{margin-top:4px}.tiles a{background:var(--paper);border-radius:4px}.tiles span{font:400 22px/1.2 Newsreader,Georgia,serif}
+.order{padding-block:14px 30px}.order h1{font-size:clamp(34px,9vw,52px)}
+.words{padding-block:14px 40px;max-width:720px}.words h1{font-size:clamp(38px,10vw,58px)}
+dl{margin:22px 0 0}dt{font:300 32px/1.2 Newsreader,Georgia,serif;border-top:1px solid var(--rule);padding-top:12px}dd{margin:4px 0 14px}.health{border-top:1px solid var(--rule);padding-top:14px}
+.mini{background:var(--paper)}
+@media(min-width:780px){.order{padding-block:40px 64px}.tiles{max-width:860px;--th:230px;--tp:40px}.hero{min-height:min(560px,76vh)}.shot{min-height:400px}}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}main{flex:1 0 auto;display:flex;flex-direction:column}main>[data-view]:not(#home){flex:1 0 auto}
+</style></head><body>
+<div class="strip">Sample by Aurelion. Not Keesho's official website.</div>
+<nav class="w bar" hidden><a class="back" href="#home">‹ Back to Keesho</a></nav>
+<main>
+<div id="home" data-view>
+<header class="hero">
+<div class="shot"><img class="crumb" src="/sample/keesho/crumb.webp" width="1100" height="756" alt="Close view of the golden, moist crumb of a cut cake"></div>
+<div class="w intro"><p class="brand">Keesho</p><h1>Cake without the flour or the sugar.</h1><p class="sub">Flourless, low carb and sugar-free bakes.</p><a class="go" href="#order">Order on WhatsApp</a></div>
+</header>
+<nav class="w tiles" style="--n:2" aria-label="Pages"><a href="#order"><img src="/sample/keesho/fork.webp" width="700" height="1050" alt=""><span>Order a cake</span></a><a href="#ideas"><img src="/sample/keesho/almonds.webp" width="700" height="1190" alt=""><span>What our words mean</span></a></nav>
+<p class="like">Like it? Reply to our email and we'll make it yours.</p>
+<footer><div class="w"><p>Sample made by Aurelion. The real facts here: Keesho makes flourless, low carb, sugar-free bakes, and we found it on Instagram. Everything else, including the choices, is for illustration. This page sends nothing you choose.</p>
+<p>All photos are stock photos from Pexels, not Keesho's own bakes, and do not show its ingredients.</p>
+<p class="cred"><a href="https://www.pexels.com/photo/a-sliced-of-carrot-cake-on-round-wooden-board-13188972/" target="_blank" rel="noopener">Photo: cake crumb</a><a href="https://www.pexels.com/photo/person-holding-pecan-cake-on-fork-5848134/" target="_blank" rel="noopener">Photo: cake on fork</a><a href="https://www.pexels.com/photo/almond-on-a-spoon-5202282/" target="_blank" rel="noopener">Photo: almonds</a></p></div></footer>
+</div>
+<section class="w order" id="order" data-view><div><h1>Tell us what the cake is for</h1>
+<fieldset><legend>Occasion</legend><div class="opts" data-k="o"></div></fieldset>
+<fieldset><legend>Size</legend><div class="opts" data-k="s"></div></fieldset>
+<fieldset><legend>Day</legend><div class="opts" data-k="d"></div></fieldset></div>
+<div class="note-card"><p id="msg" aria-live="polite"></p><p class="price"><span>Price</span><span>Your price</span></p><button type="button" class="go" id="send">Send on WhatsApp</button><p id="note" role="status"></p></div></section>
+<section class="w words" id="ideas" data-view><h1>What our three words mean</h1>
+<dl><dt>Flourless</dt><dd>Made without flour.</dd><dt>Low carb</dt><dd>Made to keep the carbohydrates low.</dd><dt>Sugar-free</dt><dd>Made without sugar.</dd></dl>
+<p class="health">Ask us about ingredients if you have a health condition.</p><a class="go" href="#order">Order a cake</a></section>
+</main>
+<footer class="mini" hidden>Sample by Aurelion. Photos are stock photos.</footer>
+<script>{
+
+const Q={o:[['Birthday','for a birthday'],['Family meal','for a family meal'],['A gift','as a gift'],['Just for me','just for me']],s:[['Small','small'],['Medium','medium'],['Large','large']],d:[['Today','today'],['Tomorrow','tomorrow'],['This weekend','this weekend']]},S={o:0,s:0,d:1};
+const groups=document.querySelectorAll('[data-k]'),msg=document.getElementById('msg'),note=document.getElementById('note');
+const draw=()=>{groups.forEach(g=>[...g.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S[g.dataset.k])));msg.textContent=`Hello Keesho! I'd like a ${Q.s[S.s][1]} cake ${Q.o[S.o][1]}, for ${Q.d[S.d][1]}. What is the price?`};
+groups.forEach(g=>{const k=g.dataset.k;Q[k].forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=q[0];b.onclick=()=>{S[k]=i;draw()};g.append(b)})});
+document.getElementById('send').onclick=()=>{note.textContent='In your real website this opens your WhatsApp.'};
+draw();
+const V=[...document.querySelectorAll('[data-view]')],base=document.title,bar=document.querySelector('.bar'),mini=document.querySelector('.mini');
+const show=focus=>{const v=V.find(e=>e.id===location.hash.slice(1))||V[0],home=v===V[0];V.forEach(e=>e.hidden=e!==v);bar.hidden=mini.hidden=home;document.querySelectorAll('[data-home]').forEach(e=>e.hidden=!home);
+const h=v.querySelector('h1');document.title=home?base:h.textContent+' | Keesho';h.tabIndex=-1;scrollTo(0,0);if(focus)h.focus({preventScroll:true})};
+addEventListener('hashchange',()=>show(true));addEventListener('load',()=>scrollTo(0,0));show(!!location.hash);
+}</script></body></html>

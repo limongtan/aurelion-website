@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Oye Bakery sample homepage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="/sample/oye-bakery/flour.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body,p,h1,h2,h3,figure,ul{margin:0}button{font:inherit;color:inherit;cursor:pointer}img{display:block;max-width:100%;height:auto}
+:root{color-scheme:light;--tile:#d3e7ee;--flour:#fffdf8;--caramel:#8f531d;--honey:#f2c078;--ink:#2d2a33}
+body{font:400 18px/1.55 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--flour);overflow-x:clip}
+h1,h2,.name,.n{font-family:"Baloo 2",system-ui,sans-serif;font-weight:700}h1,h2{line-height:1.06;text-wrap:balance}h1{text-wrap:wrap}
+h1{font-size:clamp(34px,10vw,56px)}h2{font-size:clamp(32px,8.4vw,46px)}
+:focus-visible{outline:3px solid var(--caramel);outline-offset:3px}
+.w{max-width:1060px;margin-inline:auto;padding-inline:20px;width:100%}
+.strip{text-align:center;font-size:13px;line-height:1.35;padding:7px 14px;background:var(--flour)}
+.tiles{background-color:var(--tile);background-image:linear-gradient(#fff 3px,#0000 3px),linear-gradient(90deg,#fff 3px,#0000 3px);background-size:64px 64px}
+.hero{padding-block:16px 34px;display:grid;justify-items:center}
+.brand{justify-self:start;font-size:27px;line-height:1.2;background:var(--flour);border-radius:999px;padding:6px 18px;margin-bottom:16px}
+.brand span{font:700 18px/1.2 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;color:var(--caramel);margin-left:8px;white-space:nowrap}
+.photo{width:100%;max-width:440px;aspect-ratio:1/1;object-fit:cover;object-position:50% 60%;border-radius:36px;border:8px solid var(--flour)}
+.card{position:relative;background:var(--flour);border-radius:28px;padding:20px 20px 22px;margin-top:-34px;width:calc(100% - 20px);text-align:center;box-shadow:0 10px 26px #23566b26}
+.card p{margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border:2px solid var(--caramel);border-radius:999px;background:var(--caramel);color:#fff;font-weight:700;text-decoration:none}
+.card .btn{margin-top:16px}
+section{padding-block:46px}
+.q{margin-top:22px}.q>p,legend{font-weight:700;padding:0;margin-bottom:8px}fieldset{border:0;margin:22px 0 0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;min-width:54px;padding:0 16px;border:2px solid #b9d3dd;border-radius:999px;background:#fff;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--honey);border-color:var(--caramel);font-weight:700}
+.count{display:flex;align-items:center;gap:14px}
+.count button{width:52px;height:52px;border-radius:50%;border:2px solid var(--caramel);background:#fff;font-size:28px;line-height:1;color:var(--caramel)}
+.count button:disabled{opacity:.35;cursor:default}
+.count output{font:700 34px/1 "Baloo 2",sans-serif;min-width:2ch;text-align:center}
+.bubble{margin-top:24px;background:var(--tile);border-radius:24px;padding:14px}
+.msg{background:#dcf6d0;color:#14280f;border-radius:16px 16px 4px 16px;padding:14px 16px;min-height:5em}
+.bubble .btn{width:100%;margin-top:12px}.note{margin-top:10px;text-align:center;font-weight:700;line-height:1.35}
+ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:14px}
+li{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center;background:#eef6f8;border-radius:24px;padding:10px}
+li img{width:128px;height:128px;object-fit:cover;border-radius:18px}
+.n{display:block;font-size:22px;line-height:1.15}li span:last-child{display:block;font-size:16px;color:#5a4636}
+.find{text-align:center}.find p{margin:8px auto 0;max-width:22em}.find .btn{margin-top:18px;background:var(--flour);color:var(--caramel)}
+.find .w{background:var(--flour);border-radius:28px;padding-block:28px;width:calc(100% - 32px)}
+.like{text-align:center;padding:30px 22px;font-size:20px}
+footer{background:#eef6f8;font-size:14px;line-height:1.55;padding-block:24px 30px}footer p+p{margin-top:8px}
+@media(min-width:780px){
+.hero{grid-template-columns:1fr 1fr;grid-template-areas:"brand brand" "card photo";align-items:center;column-gap:40px;padding-block:24px 56px}
+.brand{grid-area:brand;font-size:32px;margin-bottom:24px}.photo{grid-area:photo;max-width:none}
+.card{grid-area:card;margin:0;width:100%;text-align:left;padding:38px 34px}
+section{padding-block:72px}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.bubble{margin:0}
+ul{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}li{grid-template-columns:1fr;gap:10px;align-content:start;padding:10px 10px 16px}li img{width:100%;height:auto;aspect-ratio:1}
+}
+@media(min-width:780px) and (max-height:500px){.hero{padding-block:10px 30px}.brand{margin-bottom:12px;font-size:24px}.photo{aspect-ratio:4/3}h1{font-size:40px}.card{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--tile-bg:#eef6f8}.btn.alt{background:var(--flour);color:var(--caramel)}.view ul{margin-top:16px}.view .bubble{margin-top:22px}
+@media(min-width:780px){.view .bubble{margin-top:0}}
+.js .view{display:none}.js .view.on{display:block}.js.sub-on #home{display:none}
+h1:focus{outline:none}
+.back{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:inherit;text-decoration:none;margin-top:4px}
+.view h1{font-size:clamp(28px,7.6vw,42px)}.view main{padding-block:10px 30px}
+.tiles3{display:grid;gap:10px;padding-block:22px 0}
+.tiles3 a{display:flex;align-items:center;gap:14px;min-height:84px;padding:8px;border-radius:18px;background:var(--tile-bg);color:var(--ink);font-weight:700;text-decoration:none;line-height:1.25}
+.tiles3 img{width:68px;height:68px;object-fit:cover;border-radius:12px;flex:none}
+.next-page{margin-top:22px;text-align:center}
+.mini{font-size:14px;text-align:center;padding:16px 20px 24px}
+@media(min-width:780px){.tiles3{grid-template-columns:repeat(3,1fr);gap:20px;padding-block:34px 0}.tiles3 a{flex-direction:column;align-items:stretch;text-align:center;padding:10px 10px 14px}.tiles3 img{width:100%;height:170px}.view main{padding-block:16px 48px}}
+</style></head><body>
+<div class="strip">Sample by Aurelion. Not Oye Bakery's official website.</div>
+<div id="home">
+<div class="tiles"><main class="w hero">
+<header class="brand name">Oye Bakery<span lang="zh-Hans">噢耶烘培</span></header>
+<img class="photo" src="/sample/oye-bakery/flour.webp" width="820" height="849" alt="Hands brushing flour over a wooden kitchen counter">
+<div class="card"><h1><span style="display:block">Baked at home,</span> in Cheras.</h1><p>A home-based baker. Tell us what you'd like and which day.</p><a class="btn" href="#order">Start an order</a></div>
+</main></div>
+<nav class="w tiles3" aria-label="Pages"><a href="#order"><img src="/sample/oye-bakery/bread.webp" alt=""><span data-keep>Start an order</span></a><a href="#ideas"><img src="/sample/oye-bakery/loaf.webp" alt=""><span data-keep>From a home oven</span></a><a href="#find"><img src="/sample/oye-bakery/cookies.webp" alt=""><span data-keep>Before you visit</span></a></nav>
+<p class="like">Like it? Reply to our email and we'll make it yours.</p>
+<footer><div class="w"><p>Sample made by Aurelion. The real facts here: Oye Bakery (噢耶烘培) is a home-based baker in Cheras. Everything else, including the items and choices, is for illustration. This page sends nothing you choose.</p>
+<p>All photos are stock photos from Pexels (Pexels licence), not Oye Bakery's own kitchen or bakes. Photo of hands by Yan Krukau. Pexels photo numbers: 6209336, 2932677, 23948797, 6829488, 6205787.</p></div></footer>
+</div>
+<div class="view" id="order"><div class="w"><a class="back" href="#">&#8249; Back &middot; Oye Bakery</a></div>
+<main class="w"><h1>What shall we bake?</h1>
+<div class="order"><div>
+<fieldset><legend>What</legend><div class="chips" data-k="w"></div></fieldset>
+<div class="q"><p id="cl">How many</p><div class="count" role="group" aria-labelledby="cl"><button type="button" id="less" aria-label="One fewer">&minus;</button><output id="num" aria-live="polite">1</output><button type="button" id="more" aria-label="One more">+</button></div></div>
+<fieldset><legend>Which day</legend><div class="chips" data-k="d"></div></fieldset></div>
+<div class="bubble"><p class="msg" id="msg" aria-live="polite"></p><button type="button" class="btn" id="send">Send on WhatsApp</button><p class="note" id="note" role="status"></p></div></div><p class="next-page"><a class="btn alt" href="#ideas">See the ideas</a></p></main>
+<p class="mini">Sample by Aurelion. Photos are stock photos.</p></div>
+<div class="view" id="ideas"><div class="w"><a class="back" href="#">&#8249; Back &middot; Oye Bakery</a></div>
+<main class="w"><h1>From a home oven</h1>
+<ul>
+<li><img src="/sample/oye-bakery/bread.webp" width="520" height="540" alt="Two round bread rolls in a woven basket"><div><span class="n">Bread buns</span><span>Your price</span></div></li>
+<li><img src="/sample/oye-bakery/cookies.webp" width="520" height="520" alt="Chocolate cookies on a wooden board in sunlight"><div><span class="n">Cookies</span><span>Your price</span></div></li>
+<li><img src="/sample/oye-bakery/loaf.webp" width="520" height="562" alt="A loaf cake in its tin on a cooling rack"><div><span class="n">Loaf cake</span><span>Your price</span></div></li>
+<li><img src="/sample/oye-bakery/slice.webp" width="520" height="503" alt="A slice of fruit and nut cake on a white plate"><div><span class="n">Cake slices</span><span>Your price</span></div></li>
+</ul><p class="next-page"><a class="btn" href="#order">Start an order</a></p></main>
+<p class="mini">Sample by Aurelion. Photos are stock photos.</p></div>
+<div class="view" id="find"><div class="w"><a class="back" href="#">&#8249; Back &middot; Oye Bakery</a></div>
+<main class="w"><h1>Baked in Cheras</h1><p style="margin-top:12px">Oye Bakery is a home kitchen, so please send a message before coming over.</p><p style="margin-top:18px"><a class="btn" href="#order">Write your message</a></p></main>
+<p class="mini">Sample by Aurelion. Photos are stock photos.</p></div>
+<script>{
+const Q={w:[['Bread buns','box of bread buns','boxes of bread buns'],['Cookies','jar of cookies','jars of cookies'],['Loaf cake','loaf cake','loaf cakes'],['Cake slices','box of cake slices','boxes of cake slices']],d:[['Mon','Monday'],['Tue','Tuesday'],['Wed','Wednesday'],['Thu','Thursday'],['Fri','Friday'],['Sat','Saturday'],['Sun','Sunday']]},S={w:0,d:5};
+let n=1;const $=id=>document.getElementById(id),groups=document.querySelectorAll('[data-k]');
+const draw=()=>{groups.forEach(g=>[...g.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S[g.dataset.k])));$('num').textContent=n;$('less').disabled=n===1;$('more').disabled=n===20;
+$('msg').textContent=`Hello Oye Bakery! I'd like ${n} ${Q.w[S.w][n===1?1:2]} for ${Q.d[S.d][1]}. What is the price?`;$('note').textContent=''};
+groups.forEach(g=>{const k=g.dataset.k;Q[k].forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=q[0];b.onclick=()=>{S[k]=i;draw()};g.append(b)})});
+$('less').onclick=()=>{n=Math.max(1,n-1);draw()};$('more').onclick=()=>{n=Math.min(20,n+1);draw()};
+$('send').onclick=()=>{$('note').textContent='In your real website this opens your WhatsApp.'};
+draw();
+}</script>
+<script>{
+const views=[...document.querySelectorAll('.view')],home=document.getElementById('home'),base=document.title,root=document.documentElement;
+views.forEach(v=>{v.dataset.v=v.id;v.removeAttribute('id')});root.classList.add('js');
+const show=move=>{const v=views.find(x=>x.dataset.v===location.hash.slice(1));views.forEach(x=>x.classList.toggle('on',x===v));root.classList.toggle('sub-on',!!v);
+document.title=v?v.querySelector('h1').textContent+' | '+'Oye Bakery':base;
+if(move){scrollTo(0,0);const h=(v||home).querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}};
+window.retitle=()=>show(false);addEventListener('hashchange',()=>show(true));show(!!location.hash.slice(1));
+}</script></body></html>
