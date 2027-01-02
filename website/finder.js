@@ -98,7 +98,7 @@ const track = (ev, p) => { try { (window.dataLayer = window.dataLayer || []).pus
 
 root.innerHTML = `
 <div class="fd-head rv in">
-  <div><div class="ex-label mono" style="margin:0"><span data-f="label"></span><span data-f="label2"></span></div><h2 class="ex-h2" data-fh="h2"></h2><div class="fd-promise" data-f-list="prom"></div></div>
+  <div><div class="ex-label mono" style="margin:0"><span data-f="label"></span><span data-f="label2"></span></div><${root.dataset.h || 'h2'} class="ex-h2" data-fh="h2"></${root.dataset.h || 'h2'}><div class="fd-promise" data-f-list="prom"></div></div>
   <p class="ex-lead" data-f="lead"></p>
 </div>
 <div class="fd-grid">
@@ -236,5 +236,4 @@ body.addEventListener('input', e => { const f = e.target; if (!f.name) return; s
 new MutationObserver(() => render()).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
 setInterval(() => { const el = $('.fd-cd'); if (el) el.textContent = countdown(T[langNow()]); }, 30000);
 render();
-if (location.hash === '#finder') setTimeout(() => { const el = step === 3 ? root.querySelector('.fd-panel') : root; const y = el.getBoundingClientRect().top + scrollY - (document.querySelector('.ex-nav')?.offsetHeight || 72) - 56; scrollTo(0, Math.max(0, y)); }, 120);
 })();

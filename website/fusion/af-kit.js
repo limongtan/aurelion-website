@@ -1,5 +1,5 @@
 /* shared sample bar (Back, Prev, Next) */
-(function(){if(window.__snLoaded||window.__snAdded)return;window.__snAdded=1;var s=document.createElement('script');s.src='/website/sample-nav.js?v=1';(document.head||document.documentElement).appendChild(s);})();
+(function(){if(window.__snLoaded||window.__snAdded)return;window.__snAdded=1;var s=document.createElement('script');s.src='/website/sample-nav.js?v=2';(document.head||document.documentElement).appendChild(s);})();
 /* Aurelion sample-site kit: personalises an industry sample from the website finder.
    URL params: n = business name, a = area, l = en|ms|zh, g = enq|book|sell|cred, v = warm|bold|minimal|luxe, embed = 1 (inside the finder frame).
    Load in <head> (no defer) so html attributes are set before first paint:  <script src="/website/fusion/af-kit.js"></script>
@@ -65,7 +65,7 @@
     var b = document.querySelector('.exh-bar'); if (!b || K.embed || !K.personal) return;
     var slug = (location.pathname.split('/').pop() || '').replace('.html', '');
     var q = new URLSearchParams(); ['i', 'g', 'n', 'a', 'l', 'v'].forEach(function (k) { if (p.get(k)) q.set(k, p.get(k)); });
-    var edit = '/website/?' + (q.toString() || 't=' + slug) + '#finder';
+    var edit = '/website/finder/?' + (q.toString() || 't=' + slug);
     var who = K.n || (document.querySelector('[data-af-name]') || {}).textContent || '';
     var lines = ['Hi Aurelion! I used the website finder and like this preview.', '', who ? '• Business: ' + who : '', K.a ? '• Area: ' + K.a : '', '', location.href, '', 'Can you send me a quote and the next step?'];
     var wa = 'https://wa.me/601110541499?text=' + encodeURIComponent(lines.filter(function (x, i, arr) { return x || arr[i - 1]; }).join('\n'));

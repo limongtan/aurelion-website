@@ -830,3 +830,36 @@ body.ex .pal-box input:focus-visible{outline:none;box-shadow:inset 0 -2px 0 var(
 .ex .gs a:focus-visible{outline:2px solid #f3d19b;outline-offset:3px}
 @media(max-width:900px){.gs{grid-template-columns:minmax(0,1fr);max-width:620px}}
 @media(max-width:480px){.gs ul{grid-template-columns:minmax(0,1fr)}.gs .gs-wa{width:100%}}
+
+/* ===== Collection-first front page and the finder / pricing / why pages (2 Jan 2027) ===== */
+.pg-home #collection{padding-top:calc(var(--nav) + 18px);scroll-margin-top:0}
+.pg-home #collection::before{display:none}
+.col-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin:0 0 14px}
+.col-head h1{margin:0}
+#collection .col-head .ex-h2{font-size:clamp(30px,3.1vw,44px);line-height:1.1;letter-spacing:-.035em}
+.col-head .ex-count{margin:0}
+.pg-home #collection .ex-toolbar{margin-bottom:24px}
+.ex .sig-card .design-preview{display:block;aspect-ratio:1200/890;overflow:hidden}
+.ex .sig-card .design-preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.next-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 var(--gut) clamp(56px,7vw,96px)}
+.next-row a{display:grid;gap:4px;align-content:start;padding:20px 22px;border:1px solid var(--line2);border-radius:16px;transition:border-color .2s}
+.next-row a:hover{border-color:var(--txt)}
+.next-row b{font-weight:500;font-size:19px}
+.next-row b::after{content:" →";color:var(--acc-t)}
+.next-row span{color:var(--mut);font-size:14px;line-height:1.5}
+.pg-back{margin:0;padding:calc(var(--nav) + var(--bar,0px) + 8px) var(--gut) 0;font-size:14px}
+.pg-back a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--txt);text-decoration:underline;text-underline-offset:4px}
+.pg-back a:hover{color:var(--acc-t)}
+.pg-why .ex-hero{padding-top:0;min-height:0}
+html.has-bar .pg-why .ex-hero{padding-top:0}
+.pg-why .ex-hero .pg-back{padding-inline:0;margin-bottom:8px}
+.pg-pricing #pricing{padding-top:8px}
+.pg-pricing #pricing::before{display:none}
+@media(max-width:800px){
+  .pg-home #collection .ex-toolbar{flex-wrap:nowrap;gap:8px;padding-block:8px}
+  .pg-home #collection .filters{order:0;flex:1 1 0;min-width:0}
+  .pg-home #collection .tb-search{order:-1;flex:0 0 44px;width:44px;padding:0}
+  .pg-home #collection .tb-search span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .next-row{grid-template-columns:minmax(0,1fr)}
+}
+

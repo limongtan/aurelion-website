@@ -240,24 +240,6 @@ burger.addEventListener('click', () => menu.classList.contains('open') ? closeMe
 $('.menu-x', menu).addEventListener('click', closeMenu);
 $$('.menu-links a, .menu-wa', menu).forEach(a => a.addEventListener('click', closeMenu));
 matchMedia('(min-width:1101px)').addEventListener('change', e => { if (e.matches && menu.classList.contains('open')) closeMenu(); });
-/* wayfinding: the section holding the viewport's middle line is current (none inside the hero).
-   Designs covers the signature row and the collection; Why us covers the SME and comparison sections. */
-const navLinks = $$('.ex-links a, .menu-links a');
-const CHAPS = ['finder', 'fusion', 'collection', 'smes', 'why', 'pricing'];
-const CHAP_LINK = {finder:'#finder', fusion:'#fusion', collection:'#fusion', smes:'#smes', why:'#smes', pricing:'#pricing'};
-const chapEls = CHAPS.map(id => document.getElementById(id));
-let chapI = -2, chapTick = false;
-const chapUpd = () => {
-  chapTick = false;
-  const mid = innerHeight / 2; let cur = -1;
-  chapEls.forEach((el, i) => { if (!el) return; const r = el.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) cur = i; });
-  if (cur === chapI) return; chapI = cur;
-  const want = cur >= 0 ? CHAP_LINK[CHAPS[cur]] : null;
-  navLinks.forEach(l => { const on = l.getAttribute('href') === want; l.classList.toggle('on', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
-};
-const chapReq = () => { if (!chapTick) { chapTick = true; requestAnimationFrame(chapUpd); } };
-addEventListener('scroll', chapReq, {passive:true}); addEventListener('resize', chapReq); addEventListener('load', chapReq); chapUpd();
-
 /* ---------- Reveal ---------- */
 const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } }), {threshold:.12});
 $$('.rv,.how').forEach(el => rvObs.observe(el));
@@ -265,28 +247,59 @@ $$('.rv,.how').forEach(el => rvObs.observe(el));
 /* ---------- Collection cards ---------- */
 /* every design has one short id: the file name, or the world name for the immersive pages */
 const idOf = h => { const m = /^immersive\.html\?world=(\w+)$/.exec(h); if (m) return m[1]; const n = /([\w-]+)\.html$/.exec(h.split('?')[0]); return n ? n[1] : h; };
-const grid = $('.design-grid');
-const cards = $$('.design-card', grid);
-const ITEMS = cards.map((card, i) => {
-  const a = $('.design-preview', card), mini = $('.mini-design', card), href = a.getAttribute('href');
-  const no = 'EXH ' + String(i + 1).padStart(3, '0');
-  const tag = document.createElement('span'); tag.className = 'exh-no'; tag.textContent = no; card.prepend(tag);
-  const sw = mini?.style.getPropertyValue('--paper') || '', acc = mini?.style.getPropertyValue('--accent') || '';
-  return {kind:'card', el:card, href, id:idOf(href), name:$('h3', card).textContent.trim(), type:$('.design-caption p', card)?.textContent.trim() || '',
-          cat:card.dataset.category, no, swatch: sw && acc ? `linear-gradient(135deg,${sw} 50%,${acc} 50%)` : 'linear-gradient(135deg,#2a2a2a,#f7a531)'};
-});
+const grid = $('.design-grid'), onHome = !!grid;
+const FXM = {
+  'lorong-noir': ['Lorong 8, After Dark', {en: 'Café', ms: 'Kafe', zh: '咖啡馆'}],
+  'lorong-sunday': ['Lorong 8, Sunday Light', {en: 'Café', ms: 'Kafe', zh: '咖啡馆'}],
+  'harbour-lane': ['Harbour Lane', {en: 'Property', ms: 'Hartanah', zh: '房地产'}],
+  'forge-field': ['Forge & Field', {en: 'Coffee roaster', ms: 'Pemanggang kopi', zh: '咖啡烘焙'}],
+  'masjid': ['Masjid Al-Ihsan', {en: 'Mosque', ms: 'Masjid', zh: '清真寺'}],
+  'northbeam': ['Northbeam', {en: 'Logistics', ms: 'Logistik', zh: '物流'}],
+  'cohort': ['Cohort', {en: 'Learning studio', ms: 'Studio pembelajaran', zh: '学习工作室'}],
+  'facilitators-table': ['The Facilitator’s Table', {en: 'Trainer', ms: 'Jurulatih', zh: '培训师'}],
+  'nova-cut': ['NOVA/CUT', {en: 'Video creator', ms: 'Pencipta video', zh: '视频创作者'}],
+  'low-frequency': ['Low Frequency', {en: 'Podcast', ms: 'Podcast', zh: '播客'}],
+  'sabai': ['Sabai', {en: 'Yoga', ms: 'Yoga', zh: '瑜伽'}],
+  'mira-os': ['MIRA.OS', {en: 'Designer', ms: 'Pereka', zh: '设计师'}],
+  'kai-dev': ['kai@dev', {en: 'Developer', ms: 'Pembangun perisian', zh: '软件开发者'}]
+};
 const FITEMS = [...FUSION.filter(f => f.grp !== 'ind'), ...FUSION.filter(f => f.grp === 'ind')].map(f => ({kind:'fusion', href:'fusion/' + f.slug + '.html', id:f.slug, name:f.name, type:`${f.a} × ${f.b}`, cat:'Fusion Lab', no:'EXH ' + f.no, f, swatch:`linear-gradient(135deg,${f.c[0]} 50%,${f.c[2]} 50%)`}));
-const ALL = [...FITEMS, ...ITEMS];
-/* collection cards use the Signature pattern: name first, then "type · category"; the whole card is one link, one Tab stop */
-ITEMS.forEach(it => {
-  const cap = $('.design-caption', it.el), box = cap && cap.firstElementChild, p = box && $('p', box), h = box && $('h3', box), lab = $('.category-label', cap), pv = $('.design-preview', it.el);
-  if (!p || !h) return;
-  p.textContent = [it.type, it.cat].filter(Boolean).join(' · '); box.prepend(h); lab?.remove();
-  pv.tabIndex = -1; pv.setAttribute('aria-hidden', 'true'); pv.removeAttribute('aria-label');
-});
+const SIGS = FITEMS.filter(it => it.f.grp !== 'ind');
+const ITEMS = [], ALL = [...FITEMS];
+/* CARDS = every design in the collection grid: the signature designs first, then the rest */
+const CARDS = [];
+const cards = [];
+const imgGuard = root => $$('.mini-design>img', root).forEach(img => img.addEventListener('error', () => { img.hidden = true; img.parentElement.classList.add('image-unavailable'); }));
+const addCards = list => {
+  list.forEach((card, i) => {
+    const a = $('.design-preview', card), mini = $('.mini-design', card), href = a.getAttribute('href');
+    const no = 'EXH ' + String(i + 1).padStart(3, '0');
+    const tag = document.createElement('span'); tag.className = 'exh-no'; tag.textContent = no; card.prepend(tag);
+    const sw = mini?.style.getPropertyValue('--paper') || '', acc = mini?.style.getPropertyValue('--accent') || '';
+    const it = {kind:'card', el:card, href, id:idOf(href), name:$('h3', card).textContent.trim(), type:$('.design-caption p', card)?.textContent.trim() || '',
+            cat:card.dataset.category, no, swatch: sw && acc ? `linear-gradient(135deg,${sw} 50%,${acc} 50%)` : 'linear-gradient(135deg,#2a2a2a,#f7a531)'};
+    if (!onHome) it.detached = true;
+    ITEMS.push(it); ALL.push(it);
+    /* collection cards: name first, then "type · category"; the whole card is one link, one Tab stop */
+    const cap = $('.design-caption', card), box = cap && cap.firstElementChild, p = box && $('p', box), h = box && $('h3', box), lab = $('.category-label', cap);
+    if (p && h) { p.textContent = [it.type, it.cat].filter(Boolean).join(' · '); box.prepend(h); lab?.remove(); a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); a.removeAttribute('aria-label'); }
+    imgGuard(card); CARDS.push(it); cards.push(card);
+  });
+};
+/* signature designs: the first cards of the same grid, as still thumbnails (no live frames) */
+const addSignature = () => {
+  const frag = document.createDocumentFragment();
+  SIGS.forEach((it, i) => {
+    const el = document.createElement('article'); el.className = 'design-card sig-card'; el.dataset.category = 'Signature';
+    el.innerHTML = `<span class="exh-no">${esc(it.no)}</span><a class="design-preview" href="${it.href}" tabindex="-1" aria-hidden="true"><img src="fusion/thumbs/${it.id}.webp" alt="" width="1200" height="750" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></a><div class="design-caption"><div><h3><a href="${it.href}">${esc(it.name)}</a></h3><p></p></div></div>`;
+    it.el = el; frag.appendChild(el); CARDS.push(it); cards.push(el);
+  });
+  grid.prepend(frag);
+};
+const sigCaptions = () => SIGS.forEach(it => { const p = it.el && $('.design-caption p', it.el); if (p) p.textContent = `${L(FXM[it.id][1])} · ${it.f.a} × ${it.f.b}`; });
+if (onHome) { const own = $$('.design-card', grid); addSignature(); addCards(own); }
 const byHref = h => ALL.find(it => it.href === h);
 const byId = id => ALL.find(it => it.id === id);
-$$('.mini-design>img').forEach(img => img.addEventListener('error', () => { img.hidden = true; img.parentElement.classList.add('image-unavailable'); }));
 
 /* live, scaled iframe */
 const liveFrame = (box, src, w = 1440, eager = false) => {
@@ -357,114 +370,6 @@ if (cmp) {
   }
 }
 
-/* ---------- Signature: one screen, tabs + a snap row. It never moves by itself. ---------- */
-const FXM = {
-  'lorong-noir': ['Lorong 8, After Dark', {en: 'Café', ms: 'Kafe', zh: '咖啡馆'}],
-  'lorong-sunday': ['Lorong 8, Sunday Light', {en: 'Café', ms: 'Kafe', zh: '咖啡馆'}],
-  'harbour-lane': ['Harbour Lane', {en: 'Property', ms: 'Hartanah', zh: '房地产'}],
-  'forge-field': ['Forge & Field', {en: 'Coffee roaster', ms: 'Pemanggang kopi', zh: '咖啡烘焙'}],
-  'masjid': ['Masjid Al-Ihsan', {en: 'Mosque', ms: 'Masjid', zh: '清真寺'}],
-  'northbeam': ['Northbeam', {en: 'Logistics', ms: 'Logistik', zh: '物流'}],
-  'cohort': ['Cohort', {en: 'Learning studio', ms: 'Studio pembelajaran', zh: '学习工作室'}],
-  'facilitators-table': ['The Facilitator’s Table', {en: 'Trainer', ms: 'Jurulatih', zh: '培训师'}],
-  'nova-cut': ['NOVA/CUT', {en: 'Video creator', ms: 'Pencipta video', zh: '视频创作者'}],
-  'low-frequency': ['Low Frequency', {en: 'Podcast', ms: 'Podcast', zh: '播客'}],
-  'sabai': ['Sabai', {en: 'Yoga', ms: 'Yoga', zh: '瑜伽'}],
-  'mira-os': ['MIRA.OS', {en: 'Designer', ms: 'Pereka', zh: '设计师'}],
-  'kai-dev': ['kai@dev', {en: 'Developer', ms: 'Pembangun perisian', zh: '软件开发者'}]
-};
-const row = $('.fx-row'), tabsEl = $('.fx-tabs'), fcount = $('.fx-count b'), fxTot = $('.fx-count i'), fxLive = $('.fx-live');
-const fxPrevs = $$('.fx-prev'), fxNexts = $$('.fx-next');
-const fxList = FUSION.filter(f => f.grp !== 'ind');
-const fxItems = fxList.map(x => FITEMS.find(it => it.f === x));
-const FXN = fxList.length;
-tabsEl.innerHTML = fxList.map((f, i) => `<button type="button" role="tab" class="fx-tab" id="fx-tab-${i}" data-i="${i}" aria-controls="fx-row" aria-selected="false" tabindex="-1"><b></b> <span></span></button>`).join('')
-  + `<button type="button" role="tab" class="fx-tab fx-tab-all" id="fx-tab-${FXN}" data-i="${FXN}" aria-controls="fx-row" aria-selected="false" tabindex="-1"><span data-i18n="fx.all">All designs</span></button>`;
-row.innerHTML = fxList.map((f, i) => `
-  <article class="fx" data-i="${i}" style="--c1:${f.c[0]};--c4:${f.c[3]}">
-    <div class="fx-screen" aria-hidden="true"><img src="fusion/thumbs/${f.slug}.webp" alt="" width="1200" height="750" draggable="false" ${i < 3 ? '' : 'loading="lazy"'}></div>
-    <div class="fx-cap"><div class="fx-who"><h3></h3><p></p></div><a class="fx-open ex-btn" href="fusion/${f.slug}.html" tabindex="-1"><span data-i18n="fx.open">Open this design</span></a></div>
-  </article>`).join('') + `<article class="fx fx-end" data-i="${FXN}"><div class="fx-screen"><div class="fx-allbox"><span class="mono" data-i18n="fx.allKick">Collection</span><strong></strong></div></div><div class="fx-cap"><div class="fx-who"><h3 data-i18n="fx.all">All designs</h3></div><a class="fx-open ex-btn" href="#collection" tabindex="-1"><span></span></a></div></article>`;
-const fxEls = $$('.fx', row);
-fxTot.textContent = String(FXN).padStart(2, '0');
-let fxCur = 0;
-/* while the row is still gliding, fxWant is where it is heading: quick clicks count on from there, so none is lost */
-let fxWant = null, fxWantT = 0;
-const fxFree = () => { fxWant = null; clearTimeout(fxWantT); }, fxHold = () => { clearTimeout(fxWantT); fxWantT = setTimeout(fxFree, 250); }, fxAt = () => fxWant ?? fxCur;
-function renderFusion() {
-  const total = ITEMS.length;
-  fxList.forEach((f, i) => {
-    const m = FXM[f.slug], ty = L(m[1]), el = fxEls[i];
-    const tb = tabsEl.children[i]; $('b', tb).textContent = ty; $('span', tb).textContent = m[0];
-    $('h3', el).textContent = f.name; $('p', el).textContent = `${ty} · ${f.a} × ${f.b}`;
-    $('.fx-open', el).setAttribute('aria-label', `${t('fx.open')}: ${f.name}`);
-  });
-  const end = fxEls[FXN];
-  $('.fx-allbox strong', end).textContent = t('fx.seeAll', {n: total}); $('.fx-open span', end).textContent = t('fx.seeAll', {n: total});
-  $$('.fx-skip [data-n]').forEach(e => { e.dataset.n = total; e.textContent = t('fx.skip', {n: total}); });
-  fxUpd(true);
-}
-const fxMax = () => Math.max(0, row.scrollWidth - row.clientWidth);
-const fxX = i => { const el = fxEls[clamp(i, 0, FXN)]; return el ? clamp(el.offsetLeft + el.offsetWidth / 2 - row.clientWidth / 2, 0, fxMax()) : 0; };
-const fxNearest = () => { const x = row.scrollLeft; let best = 0, bd = 1e9; fxEls.forEach((el, k) => { const d = Math.abs(fxX(k) - x); if (d < bd) { bd = d; best = k; } }); return best; };
-function fxUpd(force) {
-  const i = fxNearest(); const changed = i !== fxCur; fxCur = i;
-  fxEls.forEach((el, k) => { const on = k === i; el.classList.toggle('on', on); const a = $('.fx-open', el); if (a) a.tabIndex = on ? 0 : -1; });
-  $$('.fx-tab', tabsEl).forEach((tb, k) => { const on = k === i; tb.setAttribute('aria-selected', on); tb.tabIndex = on ? 0 : -1; tb.classList.toggle('on', on); });
-  row.setAttribute('aria-labelledby', 'fx-tab-' + i);
-  fcount.textContent = String(Math.min(i, FXN - 1) + 1).padStart(2, '0');
-  fxPrevs.forEach(b => b.setAttribute('aria-disabled', i <= 0)); fxNexts.forEach(b => b.setAttribute('aria-disabled', i >= FXN));
-  if (changed || force) { /* the current tab slides into view inside its own row only: the page never moves */
-    const tb = tabsEl.children[i]; if (tb) { const w = tabsEl.clientWidth; tabsEl.scrollTo({left: clamp(tb.offsetLeft + tb.offsetWidth / 2 - w / 2, 0, tabsEl.scrollWidth - w), behavior: force ? 'auto' : smooth()}); }
-  }
-}
-const fxName = i => i >= FXN ? t('fx.all') : fxList[i].name;
-const fxGo = (i, o = {}) => { i = clamp(i, 0, FXN); fxWant = i; fxHold(); row.scrollTo({left: fxX(i), behavior: o.instant ? 'auto' : smooth()}); if (o.say) announce(fxLive, i >= FXN ? fxName(i) : t('fx.live', {n: i + 1, total: FXN, name: fxName(i)})); };
-const fxStep = d => { const i = clamp(fxAt() + d, 0, FXN); if (i === fxAt()) return; fxGo(i, {say: true}); };
-let fxRaf = 0; const fxReq = () => { if (!fxRaf) fxRaf = requestAnimationFrame(() => { fxRaf = 0; fxUpd(); }); };
-row.addEventListener('scroll', () => { if (fxWant != null) fxHold(); fxReq(); }, {passive: true}); ['pointerdown', 'wheel', 'touchstart'].forEach(n => row.addEventListener(n, fxFree, {passive: true})); addEventListener('resize', () => { fxReq(); }); addEventListener('load', () => fxUpd(true));
-fxPrevs.forEach(b => b.addEventListener('click', () => fxStep(-1))); fxNexts.forEach(b => b.addEventListener('click', () => fxStep(1)));
-tabsEl.addEventListener('click', e => { const b = e.target.closest('.fx-tab'); if (b) fxGo(+b.dataset.i, {say: true}); });
-/* keys: arrows in the tabs and the row; Home and End in the tabs */
-$('.fx-wrap').addEventListener('keydown', e => {
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
-  const inTabs = !!e.target.closest('.fx-tabs'), inRow = !!e.target.closest('.fx-stage');
-  if (!inTabs && !inRow) return;
-  let d = 0, abs = null;
-  if (e.key === 'ArrowRight') d = 1; else if (e.key === 'ArrowLeft') d = -1; else if (inTabs && e.key === 'Home') abs = 0; else if (inTabs && e.key === 'End') abs = FXN; else return;
-  e.preventDefault(); const to = abs != null ? abs : clamp(fxAt() + d, 0, FXN); if (to === fxAt()) return;
-  fxGo(to, {say: true}); if (inTabs) tabsEl.children[to]?.focus({preventScroll: true});
-});
-/* open: the caption button is a real link (plain click opens the viewer; modifier or middle click is native) */
-row.addEventListener('click', e => {
-  if (fxDragged) { e.preventDefault(); e.stopPropagation(); return; }
-  const a = e.target.closest('a.fx-open'); const el = e.target.closest('.fx'); if (!el) return;
-  const i = +el.dataset.i;
-  if (a) {
-    if (isMod(e) || i >= FXN) { if (i >= FXN && !isMod(e)) { e.preventDefault(); $('#collection').scrollIntoView({behavior: smooth()}); } return; }
-    e.preventDefault(); openViewer(ALL, i, {opener: a}); return;
-  }
-  if (e.target.closest('.fx-screen')) { if (i !== fxCur) fxGo(i, {say: true}); else if (i < FXN) openViewer(ALL, i, {opener: $('.fx-open', el)}); else $('#collection').scrollIntoView({behavior: smooth()}); }
-});
-/* mouse drag: 6px threshold, a drag never opens anything, a quick flick moves one design */
-let fxDragged = false;
-row.addEventListener('dragstart', e => e.preventDefault());
-row.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'mouse' || e.button !== 0) return;
-  const x0 = e.clientX, s0 = row.scrollLeft, t0 = performance.now(); let on = false;
-  const mv = ev => { const dx = ev.clientX - x0; if (!on && Math.abs(dx) > 6) { on = true; fxDragged = true; row.classList.add('drag'); } if (on) row.scrollLeft = s0 - dx; };
-  const up = ev => {
-    removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
-    if (!on) return;
-    const dx = ev.clientX - x0, dt = performance.now() - t0; let i = fxNearest(); const start = fxNearestAt(s0);
-    if (i === start && (Math.abs(dx) > 80 || (Math.abs(dx) > 40 && dt < 300))) i = clamp(start + (dx < 0 ? 1 : -1), 0, FXN);
-    row.classList.remove('drag'); fxGo(i, {say: true}); setTimeout(() => { fxDragged = false; }, 60);
-  };
-  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
-});
-const fxNearestAt = x => { let best = 0, bd = 1e9; fxEls.forEach((el, k) => { const d = Math.abs(fxX(k) - x); if (d < bd) { bd = d; best = k; } }); return best; };
-renderFusion();
-
 /* ---------- FAQ card spotlight ---------- */
 if (fine) $$('.faq-c').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
 
@@ -494,6 +399,7 @@ if (w2) {
 const calc = $('.calc');
 let lift = 1;
 const calcUpd = () => {
+  if (!calc) return;
   const v = +$('#c-vis').value, val = +$('#c-val').value;
   $('#c-vis-o').textContent = fmt(v); $('#c-val-o').textContent = 'RM ' + fmt(val);
   const cust = v * lift / 100, month = cust * val;
@@ -506,18 +412,19 @@ const calcUpd = () => {
   $('.calc-out .ex-btn').href = waLink(t('wa.msg'));
   const pay = $('.calc-pay'); if (pay) { const days = month > 0 ? 6000 / (month / 30.4) : 0; pay.hidden = !month; pay.innerHTML = t('calc.pay', {d: days < 1 ? '&lt;1' : fmt(Math.ceil(days))}); }
 };
-$$('#c-vis,#c-val', calc).forEach(i => i.addEventListener('input', calcUpd));
-$$('.calc-lift button', calc).forEach(b => b.addEventListener('click', () => { lift = +b.dataset.l; $$('.calc-lift button', calc).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); calcUpd(); }));
+if (calc) $$('#c-vis,#c-val', calc).forEach(i => i.addEventListener('input', calcUpd));
+if (calc) $$('.calc-lift button', calc).forEach(b => b.addEventListener('click', () => { lift = +b.dataset.l; $$('.calc-lift button', calc).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); calcUpd(); }));
 
 /* ---------- SME picker ---------- */
 const chips = $('.sme-chips'), panel = $('.sme-panel');
 let curSme = 'fnb';
 const thumbFor = (box, href) => {
   const it = byHref(href);
-  if (it?.kind === 'card') box.append(...[...$('.design-preview', it.el).children].filter(n => !n.classList.contains('preview-link')).map(n => n.cloneNode(true)));
+  if (it?.kind === 'card' && it.el) box.append(...[...$('.design-preview', it.el).children].filter(n => !n.classList.contains('preview-link')).map(n => n.cloneNode(true)));
   else media(box, href, 1440);
 };
 const showSme = (k, anim = true) => {
+  if (!chips || !panel) return;
   curSme = k; const s = SME.find(x => x.k === k) || SME[0];
   chips.innerHTML = SME.map(x => `<button type="button" class="sme-chip${x.k === s.k ? ' on' : ''}" data-k="${x.k}" aria-pressed="${x.k === s.k}">${esc(L(x.label))}</button>`).join('');
   panel.innerHTML = `<div><div class="moment"><span class="mono">${esc(t('pick.moment'))}</span><p>${esc(L(s.pain))}</p></div><h4 class="mono">${esc(t('pick.build'))}</h4><ul>${L(s.feats).map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>
@@ -526,12 +433,13 @@ const showSme = (k, anim = true) => {
   $$('.sme-ex button', panel).forEach(b => thumbFor($('.sme-thumb', b), b.dataset.href));
   if (anim) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
 };
-chips.addEventListener('click', e => { const c = e.target.closest('.sme-chip'); if (c) { showSme(c.dataset.k); rewatch(); } });
-panel.addEventListener('click', e => { const b = e.target.closest('[data-href]'); if (!b) return; const list = $$('[data-href]', panel).map(x => byHref(x.dataset.href)).filter(Boolean); openViewer(list, list.findIndex(it => it.href === b.dataset.href), {opener: b}); });
+chips?.addEventListener('click', e => { const c = e.target.closest('.sme-chip'); if (c) { showSme(c.dataset.k); rewatch(); } });
+panel?.addEventListener('click', e => { const b = e.target.closest('[data-href]'); if (!b) return; const list = $$('[data-href]', panel).map(x => byHref(x.dataset.href)).filter(Boolean); openViewer(list, list.findIndex(it => it.href === b.dataset.href), {opener: b}); });
 
 /* ---------- Pricing ---------- */
 const tiersEl = $('.tiers');
 const renderPricing = () => {
+  if (!tiersEl) return;
   tiersEl.innerHTML = TIERS.map(x => `<article class="tier${x.feat ? ' feat' : ''}"><span class="tier-tag">${esc(L(x.k === 'landing' && Date.now() <= END ? {en:'Heavyweight deal', zh:'Heavyweight 优惠', ms:'Tawaran Heavyweight'} : x.tag))}</span>
     <div><span class="sub">${esc(L(x.sub))}</span><h3>${esc(L(x.name))}</h3></div>
     <div class="tier-price"><b><small>RM</small>${fmt(x.now)}</b><s>${esc(t('price.was'))} RM${fmt(x.was)}</s></div>
@@ -548,8 +456,8 @@ const parts = () => { const ms = Math.max(0, END - Date.now()); return {ms, d: M
 const pad = n => String(n).padStart(2, '0');
 const tick = () => {
   const p = parts();
-  if (p.ms <= 0) { cd.textContent = t('price.over'); document.documentElement.classList.remove('has-bar'); return; }
-  cd.innerHTML = `<span class="lbl">${esc(t('price.ends'))}</span><div class="cd-cells">${[['d', p.d], ['h', pad(p.h)], ['m', pad(p.m)], ['s', pad(p.s)]].map(([k, v]) => `<div><b>${v}</b><small>${esc(t('cd.' + k))}</small></div>`).join('')}</div>`;
+  if (p.ms <= 0) { if (cd) cd.textContent = t('price.over'); document.documentElement.classList.remove('has-bar'); return; }
+  if (cd) cd.innerHTML = `<span class="lbl">${esc(t('price.ends'))}</span><div class="cd-cells">${[['d', p.d], ['h', pad(p.h)], ['m', pad(p.m)], ['s', pad(p.s)]].map(([k, v]) => `<div><b>${v}</b><small>${esc(t('cd.' + k))}</small></div>`).join('')}</div>`;
   if (barCd) barCd.textContent = `${t('bar.ends')} ${p.d}${lang === 'en' ? 'd' : (lang === 'zh' ? t('cd.d') : ' ' + t('cd.d'))} ${pad(p.h)}:${pad(p.m)}${p.d ? "" : ":" + pad(p.s)}`;
 };
 setInterval(tick, 1000);
@@ -560,10 +468,11 @@ const buttons = $$('.filter[data-category]'), countEl = $('#gallery-count'), emp
 const match = (card, c) => c === 'all' || card.dataset.category === c || card.dataset.mood === c || card.dataset.style === c;
 buttons.forEach(b => { const n = b.dataset.category === 'all' ? cards.length : cards.filter(c => match(c, b.dataset.category)).length; b.dataset.orig = b.firstChild.textContent.trim(); b.insertAdjacentHTML('beforeend', ` <sup>${n}</sup>`); });
 let category = 'all', expanded = false;
-const visible = () => ITEMS.filter(it => it.el._m !== false); /* every design that matches, even ones the cap keeps folded */
-const CAP = 12, moreBtn = $('.col-more-btn');
+const visible = () => CARDS.filter(it => it.el._m !== false); /* every design that matches, even ones the cap keeps folded */
+const CAP = 15, moreBtn = $('.col-more-btn');
 const filterLabel = b => DICT.en['f.' + b.dataset.category] ? t('f.' + b.dataset.category) : b.dataset.orig;
 function filterDesigns(animate = true) {
+  if (!onHome) return;
   let shown = 0;
   /* the first CAP cards only while browsing everything; any filter shows all matches */
   const capped = category === 'all' && !expanded;
@@ -613,7 +522,13 @@ const shareLink = async (link, title, el, host) => {
   if (!fine && navigator.share) { try { await navigator.share({url: link, title}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   flash(el, t((await copyText(link, host)) ? 'link.copied' : 'link.fail'));
 };
-$('.tb-copy').addEventListener('click', () => shareLink(location.origin + withLang(stateUrl()) + '#collection', document.title, toastEl));
+/* ---------- Grid ---------- */
+grid?.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a || isMod(e)) return;
+  const card = a.closest('.design-card'); if (!card) return;
+  e.preventDefault(); const v = visible(); openViewer(v, v.findIndex(it => it.el === card), {opener: a});
+});
+
 /* ---------- Custom cursor ---------- */
 const cur = $('.ex-cursor');
 if (fine && !reduce) {
@@ -626,19 +541,6 @@ if (fine && !reduce) {
   (function loop() { cx += (kx - cx) * .2; cy += (ky - cy) * .2; cur.style.left = cx + 'px'; cur.style.top = cy + 'px'; requestAnimationFrame(loop); })();
 } else cur.remove();
 
-/* ---------- View toggle + surprise ---------- */
-$$('.ex-viewset button').forEach(b => b.addEventListener('click', () => {
-  $$('.ex-viewset button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-  grid.classList.toggle('compact', b.dataset.view === 'compact'); store.set('ex-view', b.dataset.view);
-}));
-if (store.get('ex-view') === 'compact') $('.ex-viewset [data-view="compact"]').click();
-$('.ex-surprise').addEventListener('click', e => { const v = visible(); if (v.length) openViewer(v, Math.floor(Math.random() * v.length), {opener: e.currentTarget}); });
-grid.addEventListener('click', e => {
-  const a = e.target.closest('a'); if (!a || isMod(e)) return;
-  const card = a.closest('.design-card'); if (!card) return;
-  e.preventDefault(); const v = visible(); openViewer(v, v.findIndex(it => it.el === card), {opener: a});
-});
-
 /* ---------- Viewer ---------- */
 /* open = ONE pushState to ?design=<id>; Next / Previous replace it. Back, Esc, the close button and a click outside all end on the entry before it.
    Samples load with location.replace so the sample itself never adds Back steps. */
@@ -648,9 +550,9 @@ let vList = [], vI = 0, vIfr = null, closeT = 0, pendingNav = null;
 const vOpen = () => vw.classList.contains('open');
 const absUrl = h => new URL(h, document.baseURI).href;
 const vUrl = it => stateUrl({design: it.id}) + location.hash;
-const listFor = it => (it.kind === 'card' && category !== 'all' && visible().includes(it)) ? visible() : ALL;
-const focusFor = it => !it ? null : it.kind === 'card' ? ($('h3 a', it.el) || $('.design-preview', it.el)) : fxItems.includes(it) ? $('.fx-open', fxEls[fxItems.indexOf(it)]) : null;
-const listLabel = () => vList === ALL ? 'All' : (vList.every(x => x.kind === 'card') ? (category === 'all' ? 'Collection' : category) : 'Samples');
+const listFor = it => (it.el && !it.detached && category !== 'all' && visible().includes(it)) ? visible() : ALL;
+const focusFor = it => it?.el && !it.detached ? ($('h3 a', it.el) || $('.design-preview', it.el)) : null;
+const listLabel = () => vList === ALL ? 'All' : (vList.every(x => x.el) ? (category === 'all' ? 'Collection' : category) : 'Samples');
 function openViewer(list, i, o = {}) {
   if (!list.length || i < 0 || i >= list.length) return;
   if (vOpen()) { vList = list; showV(i); return; }
@@ -687,7 +589,10 @@ function onFrameLoad() {
   let doc, win; try { win = vIfr.contentWindow; doc = vIfr.contentDocument; } catch (_) { return; }
   if (!doc || !vOpen()) return;
   const isShowcase = u => u.origin === location.origin && /^\/website\/?(index\.html)?$/.test(u.pathname);
-  if (isShowcase(new URL(doc.location.href))) { requestCloseViewer(); return; }
+  const isPage = u => u.origin === location.origin && /^\/website\/(finder|pricing|why)\/(index\.html)?$/.test(u.pathname);
+  const now = new URL(doc.location.href);
+  if (isPage(now) || (isShowcase(now) && (now.search || now.hash))) { location.href = now.href; return; }
+  if (isShowcase(now)) { requestCloseViewer(); return; }
   /* a sample that pushes history (the immersive worlds) must not add Back steps inside the viewer */
   try { win.history.pushState = function (s, ti, u) { return win.history.replaceState(s, ti, u); }; } catch (_) {}
   doc.addEventListener('click', e => {
@@ -697,7 +602,8 @@ function onFrameLoad() {
       /* same-page anchor: scroll, do not add a history entry */
       e.preventDefault(); const id = decodeURIComponent(u.hash.slice(1)); const tgt = id ? doc.getElementById(id) || doc.getElementsByName(id)[0] : null;
       if (tgt) tgt.scrollIntoView({behavior: smooth()}); else if (!id) win.scrollTo({top: 0, behavior: smooth()});
-    } else if (isShowcase(u)) { e.preventDefault(); if (u.search) location.href = u.pathname + u.search + u.hash; else { requestCloseViewer(); if (u.hash) setTimeout(() => document.querySelector(u.hash)?.scrollIntoView({behavior: smooth()}), 120); } }
+    } else if (isPage(u)) { e.preventDefault(); location.href = u.href; }
+    else if (isShowcase(u)) { e.preventDefault(); if (u.search || (u.hash && u.hash !== '#collection') || !onHome) location.href = u.pathname + u.search + u.hash; else { requestCloseViewer(); if (u.hash) setTimeout(() => $('#collection')?.scrollIntoView({behavior: smooth()}), 120); } }
     else if (u.origin === location.origin && /^\/contact(\.html)?$/.test(u.pathname)) { e.preventDefault(); window.open(waLink(t('vw.like', {n: vList[vI]?.name || ''})), '_blank', 'noopener'); }
   }, true);
   doc.addEventListener('keydown', e => {
@@ -711,11 +617,6 @@ function closeViewerUI() {
   if (!vOpen()) return;
   clearTimeout(closeT);
   const f = vIfr; vIfr = null; Layers.release(vw);
-  const last = vList[vI], fi = fxItems.indexOf(last);
-  if (fi >= 0) { /* centre the design last shown and put focus on its button (re-applied once the page has settled: the browser drops focus while the scroll position is restored) */
-    const back = () => { fxGo(fi, {instant: true}); fxUpd(); $('.fx-open', fxEls[fi])?.focus({preventScroll: true}); };
-    back(); setTimeout(() => { if (!vOpen() && !Layers.count() && document.activeElement !== $('.fx-open', fxEls[fi])) back(); }, 120);
-  }
   setTimeout(() => { f?.remove(); }, 380);
 }
 function requestCloseViewer() {
@@ -756,11 +657,11 @@ const pal = $('.ex-pal'), pIn = $('#pal-in'), pList = $('#pal-list'), pCount = $
 Layers.add(pal);
 let pRes = [], pSel = 0, palOpener = null;
 const SECT = [
-  {k:'finder', id:'finder', lab:'nav.finder', kw:'find my site finder quiz match recommend start cari laman saya pencari padan 找我的网站 找网站 网站找寻器 推荐 开始'},
-  {k:'designs', id:'fusion', lab:'nav.designs', kw:'designs samples signature live samples reka bentuk sampel istimewa 设计 样本 样本网站 招牌 作品'},
-  {k:'collection', id:'collection', lab:'nav.collection', kw:'collection gallery all designs browse filter koleksi galeri semua reka bentuk 全部作品 作品集 全部设计 浏览 筛选'},
-  {k:'why', id:'smes', lab:'nav.why', kw:'why us for smes sme builder freelancer compare faq calculator kenapa kami untuk pks bandingkan 为什么选我们 为什么 中小企业 对比 常见问题 计算器'},
-  {k:'prices', id:'pricing', lab:'nav.prices', kw:'price prices pricing cost package packages how much rm fee harga kos pakej berapa bayaran 价格 价钱 套餐 配套 费用 多少钱 报价'},
+  {k:'finder', url:'/website/finder/', lab:'nav.finder', kw:'find my site finder quiz match recommend start cari laman saya pencari padan 找我的网站 找网站 网站找寻器 推荐 开始'},
+  {k:'designs', url:'/website/?category=Signature', cat:'Signature', lab:'f.Signature', kw:'designs samples signature live samples reka bentuk sampel istimewa 设计 样本 样本网站 招牌 作品'},
+  {k:'collection', url:'/website/#collection', cat:'all', lab:'nav.collection', kw:'collection gallery all designs browse filter koleksi galeri semua reka bentuk 全部作品 作品集 全部设计 浏览 筛选'},
+  {k:'why', url:'/website/why/', lab:'nav.why', kw:'why us for smes sme builder freelancer compare faq calculator kenapa kami untuk pks bandingkan 为什么选我们 为什么 中小企业 对比 常见问题 计算器'},
+  {k:'prices', url:'/website/pricing/', lab:'nav.prices', kw:'price prices pricing cost package packages how much rm fee harga kos pakej berapa bayaran 价格 价钱 套餐 配套 费用 多少钱 报价'},
   {k:'wa', wa: true, lab:'nav.cta', kw:'whatsapp contact chat message quote talk hubungi hubungan mesej sebut harga bual 联系 联络 微信 报价 咨询 聊天'},
 ];
 const PAL_IC = {finder:'<path d="M5 5h14v14H5z"/><path d="M9 12l2 2 4-4"/>', designs:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/>', collection:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>', why:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>', prices:'<path d="M4 12V4h8l8 8-8 8z"/><circle cx="8.5" cy="8.5" r="1.2"/>', wa:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-5 4v-4.2A1.5 1.5 0 0 1 4 14.5z"/>'};
@@ -799,7 +700,11 @@ const openPal = opener => {
 const pickPal = i => {
   const r = pRes[i]; if (!r) return;
   closePal();
-  if (r.sect) { if (r.wa) window.open(waLink(t('wa.msg')), '_blank', 'noopener'); else location.hash = '#' + r.id; }
+  if (r.sect) {
+    if (r.wa) window.open(waLink(t('wa.msg')), '_blank', 'noopener');
+    else if (r.cat && onHome) showCat(r.cat);
+    else location.href = r.url;
+  }
   else { openViewer(ALL, ALL.indexOf(r), {opener: palOpener}); }
 };
 $$('[data-open-pal]').forEach(b => b.addEventListener('click', e => openPal(e.currentTarget)));
@@ -828,8 +733,16 @@ document.addEventListener('keydown', e => {
   }
 });
 
+/* show one filter and bring the grid to the top (search palette, old #fusion links) */
+function showCat(c) {
+  category = c; expanded = false; paintCat(); filterDesigns();
+  pushUrl(stateUrl() + '#collection');
+  $('#collection').scrollIntoView({behavior: smooth()});
+}
+addEventListener('hashchange', () => { if (onHome && location.hash === '#fusion') showCat('Signature'); });
+
 /* ---------- Urgency: offer bar, phone bottom bar, exit intent ---------- */
-if (END > Date.now() && !ss.get('ex-bar-x')) document.documentElement.classList.add('has-bar');
+if ($('.ex-bar') && END > Date.now() && !ss.get('ex-bar-x')) document.documentElement.classList.add('has-bar');
 $('.ex-bar button')?.addEventListener('click', () => { document.documentElement.classList.remove('has-bar'); ss.set('ex-bar-x', '1'); $('.ex-logo')?.focus({preventScroll: true}); });
 /* WhatsApp must always be reachable: the floating button (desktop) and the bottom bar (phone) step aside only while a big WhatsApp button or link is really on screen */
 const fab = $('.wa-fab'), waSeen = new Set();
@@ -854,7 +767,7 @@ if (exitEl) {
   const openExit = () => { if (exitEl.classList.contains('open') || Layers.count() || store.get('ex-exit') || END <= Date.now()) return; store.set('ex-exit', '1'); $('.exit-box h3').innerHTML = t('exit.h', {d: parts().d}); Layers.open(exitEl, {opener: document.activeElement, close: closeExit, focus: $('.exit-box .ex-btn')}); };
   const armedAt = Date.now() + 12000;
   if (fine) document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 4 && Date.now() > armedAt) openExit(); });
-  exitEl.addEventListener('click', e => { if (e.target === exitEl || e.target.closest('.x,.no,[href="#pricing"]')) closeExit(); });
+  exitEl.addEventListener('click', e => { if (e.target === exitEl || e.target.closest('.x,.no,[href$="#pricing"]')) closeExit(); });
 }
 
 /* ---------- Apply language ---------- */
@@ -870,7 +783,7 @@ function applyLang(l) {
   buttons.forEach(b => { b.firstChild.textContent = filterLabel(b) + ' '; });
   setBurger(menu.classList.contains('open'));
   setTheme(document.documentElement.dataset.theme || 'dark');
-  renderFusion(); renderWhy(); showSme(curSme, false); renderPricing(); calcUpd(); tick(); filterDesigns(false);
+  sigCaptions(); renderWhy(); showSme(curSme, false); renderPricing(); calcUpd(); tick(); filterDesigns(false);
   if (pal.classList.contains('open')) renderPal();
   if (vOpen()) showV(vI, {noHistory: true});
   cmpLang?.();
@@ -898,11 +811,15 @@ addEventListener('popstate', e => {
 addEventListener('pageshow', e => { if (e.persisted) { pendingNav = null; applyFromUrl(null); } });
 
 /* ---------- Boot ---------- */
-/* counts come from the data: total designs, the next free exhibit number, the collection size */
-$('[data-i18n="hero.meta1"]')?.setAttribute('data-n', ALL.length);
-$('[data-i18n-html="close.label"]')?.setAttribute('data-n', ALL.length + 1);
-$('.col-more-btn')?.setAttribute('data-n', ITEMS.length);
-$('#pal-in')?.setAttribute('data-n', ALL.length);
+/* counts come from the data: the collection size and the next free exhibit number */
+const setCounts = () => {
+  if (!ITEMS.length) return;
+  $('[data-i18n="hero.meta1"]')?.setAttribute('data-n', CARDS.length || SIGS.length + ITEMS.length);
+  $('[data-i18n-html="close.label"]')?.setAttribute('data-n', ALL.length + 1);
+  $('.col-more-btn')?.setAttribute('data-n', CARDS.length);
+  $('#pal-in')?.setAttribute('data-n', ALL.length);
+};
+setCounts();
 applyLang(lang);
 history.scrollRestoration = 'auto';
 {
@@ -912,7 +829,8 @@ history.scrollRestoration = 'auto';
   const P2 = new URLSearchParams(location.search);
   category = canonCat(P2.get('category')); expanded = category === 'all' && P2.get('show') === 'all';
   paintCat(); filterDesigns(false);
-  const reqCat = category !== 'all';
+  const reqCat = onHome && category !== 'all';
+  if (onHome && location.hash === '#fusion') { category = 'Signature'; paintCat(); filterDesigns(false); try { history.replaceState(history.state, '', stateUrl() + '#collection'); } catch (_) {} }
   /* old links: #view=demos%2Fforma.html -> ?design=forma */
   let design = P2.get('design');
   const vh = location.hash.match(/^#view=(.+)$/);
@@ -924,14 +842,9 @@ history.scrollRestoration = 'auto';
   if (it) {
     /* a direct link to one design: the viewer opens over the page, and the page behind sits on that design's card */
     if (it.el && it.el.hidden && it.el._m !== false) { expanded = true; filterDesigns(false); }
-    const card = it.el && !it.el.hidden ? it.el : (fxItems.includes(it) ? fxEls[fxItems.indexOf(it)] : null);
-    const place = () => {
-      if (it.el && !it.el.hidden) Layers.rescroll(centre(it.el));
-      else if (card) { Layers.rescroll(centre(card)); fxGo(fxItems.indexOf(it), {instant: true}); }
-      else Layers.rescroll(centre($('#collection')) + 0);
-      saveY();
-    };
-    jump(card ? centre(card) : $('#collection').getBoundingClientRect().top + scrollY);
+        const shownCard = () => it.el && !it.el.hidden ? it.el : null;
+    const place = () => { const c = shownCard(); if (c) Layers.rescroll(centre(c)); saveY(); };
+    if (shownCard()) jump(centre(it.el));
     const list = listFor(it);
     openViewer(list, list.indexOf(it), {fromUrl: true, opener: focusFor(it)});
     place(); addEventListener('load', () => { if (vOpen()) place(); }, {once: true});
@@ -947,9 +860,9 @@ history.scrollRestoration = 'auto';
     back(); ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { touched = true; done(); }, {once: true, passive: true}));
     addEventListener('load', () => { back(); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { back(); setTimeout(() => { back(); done(); }, 400); }))); }, {once: true});
     const tgt = focusFor(byId(ret.id)); if (tgt) tgt.focus({preventScroll: true});
-  } else if (reqCat || /^#(fusion|collection|smes|why|pricing)$/.test(location.hash)) {
+  } else if (reqCat || (/^#(collection|smes|why|pricing)$/.test(location.hash) && $(location.hash))) {
     /* shared section links: land again once fonts and layout have settled, unless the visitor has moved */
-    const sec = (!reqCat && document.getElementById(location.hash.slice(1))) || $('#collection');
+    const sec = reqCat ? $('#collection') : $(location.hash);
     const go = () => { document.documentElement.style.scrollBehavior = 'auto'; sec.scrollIntoView(); document.documentElement.style.scrollBehavior = ''; };
     let touched = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { touched = true; }, {once:true, passive:true}));
     const again = () => { if (!touched && !Layers.count()) go(); };
@@ -957,4 +870,17 @@ history.scrollRestoration = 'auto';
   }
 }
 Layers.sync();
+/* back to top stays on this page */
+$$('a[data-i18n="foot.top"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({top: 0, behavior: smooth()}); }));
+/* pages without the grid read the card list from the front page, so search and the industry picker can open every design */
+if (!onHome) fetch('/website/', {credentials: 'same-origin'}).then(r => { if (!r.ok) throw 0; return r.text(); }).then(html => {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  addCards($$('.design-grid .design-card', doc).map(n => document.adoptNode(n)));
+  /* none of these belong to a grid on this page */
+  CARDS.length = 0; cards.length = 0;
+  setCounts();
+  $$('[data-i18n="hero.meta1"]').forEach(el => el.setAttribute('data-n', SIGS.length + ITEMS.length));
+  applyLang(lang);
+  const d = new URLSearchParams(location.search).get('design'); if (d && !vOpen()) applyFromUrl(null);
+}).catch(() => {});
 })();
