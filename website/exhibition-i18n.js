@@ -322,3 +322,20 @@ Object.assign(window.EX_I18N.ms, {"gs.name": "Tawaran Giant Slayer", "gs.cond": 
 Object.assign(window.EX_I18N.en, {"f.Signature":"Signature","f.Hong Kong":"Hong Kong style","f.Taiwan":"Taiwan style","f.Blue Spring":"Blue Spring","f.Modern Mix":"Modern Mix","page.see":"See the collection","page.skip":"Skip to content","nx.finder":"Answer two questions, see your homepage.","nx.prices":"Every package and what it includes.","nx.why":"Us vs website builders and freelancers."});
 Object.assign(window.EX_I18N.zh, {"f.Signature":"招牌作品","f.Hong Kong":"香港风格","f.Taiwan":"台湾风格","f.Blue Spring":"蓝色春日","f.Modern Mix":"摩登组合","page.see":"看看全部作品","page.skip":"跳到内容","nx.finder":"回答两个问题，看到你的首页。","nx.prices":"每个配套，包含什么。","nx.why":"对比自助建站和自由接案者。"});
 Object.assign(window.EX_I18N.ms, {"f.Signature":"Istimewa","f.Hong Kong":"Gaya Hong Kong","f.Taiwan":"Gaya Taiwan","f.Blue Spring":"Musim Bunga Biru","f.Modern Mix":"Gabungan Moden","page.see":"Lihat koleksi","page.skip":"Terus ke kandungan","nx.finder":"Jawab dua soalan, lihat laman utama anda.","nx.prices":"Setiap pakej dan apa yang termasuk.","nx.why":"Kami berbanding pembina laman web dan pekerja bebas."});
+
+/* Short pages (2 Jan 2027): page buttons and short labels */
+Object.assign(window.EX_I18N.en, {
+  "pg.prev": "Previous", "pg.next": "Next", "pg.label": "Pages of the collection",
+  "price.year1": "First year of domain and hosting included; yearly renewal from year 2", "price.extrasBtn": "Extras, renewal and conditions",
+  "why.b1": "What is it worth?", "why.b2": "Owners’ questions", "why.b3": "Your industry", "why.b4": "Compare your options", "why.th": "Side by <em>side.</em>"
+});
+Object.assign(window.EX_I18N.zh, {
+  "pg.prev": "上一页", "pg.next": "下一页", "pg.label": "作品分页",
+  "price.year1": "首年包含域名与托管；第二年起每年续费", "price.extrasBtn": "附加项目、续费与条款",
+  "why.b1": "值多少钱？", "why.b2": "老板常问的问题", "why.b3": "你的行业", "why.b4": "比较三种做法", "why.th": "逐项<em>对比。</em>"
+});
+Object.assign(window.EX_I18N.ms, {
+  "pg.prev": "Sebelum", "pg.next": "Seterusnya", "pg.label": "Halaman koleksi",
+  "price.year1": "Domain dan pengehosan tahun pertama termasuk; pembaharuan tahunan dari tahun ke-2", "price.extrasBtn": "Tambahan, pembaharuan dan syarat",
+  "why.b1": "Berapa nilainya?", "why.b2": "Soalan pemilik", "why.b3": "Industri anda", "why.b4": "Banding pilihan anda", "why.th": "Satu per <em>satu.</em>"
+});

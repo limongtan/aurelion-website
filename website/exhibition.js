@@ -133,13 +133,13 @@ const SME = [
 ];
 
 const TIERS = [
-  {k:'landing', name:{en:'Landing Page', zh:'单页网站', ms:'Halaman Pendaratan'}, sub:{en:'1 page', zh:'1 页', ms:'1 halaman'}, was:3500, now:2500,
+  {k:'landing', slug:'landing-page', name:{en:'Landing Page', zh:'单页网站', ms:'Halaman Pendaratan'}, sub:{en:'1 page', zh:'1 页', ms:'1 halaman'}, was:3500, now:2500,
    tag:{en:'Fastest way online', zh:'最快上线', ms:'Cara terpantas ke dalam talian'},
    feats:{en:['One page that tells customers who you are and what you offer','WhatsApp / call button','Great for a new business, promotion or event'], zh:['一页说清楚你是谁、提供什么','WhatsApp / 来电按钮','适合新生意、促销或活动'], ms:['Satu halaman yang beritahu pelanggan siapa anda dan apa yang anda tawarkan','Butang WhatsApp / panggilan','Sesuai untuk perniagaan baharu, promosi atau acara']}},
-  {k:'business', name:{en:'Business Website', zh:'企业网站', ms:'Laman Web Perniagaan'}, sub:{en:'5–8 pages', zh:'5–8 页', ms:'5–8 halaman'}, was:7500, now:6000, feat:true,
+  {k:'business', slug:'business-website', name:{en:'Business Website', zh:'企业网站', ms:'Laman Web Perniagaan'}, sub:{en:'5–8 pages', zh:'5–8 页', ms:'5–8 halaman'}, was:7500, now:6000, feat:true,
    tag:{en:'Recommended for most SMEs', zh:'推荐给大多数中小企业', ms:'Disyorkan untuk kebanyakan PKS'},
    feats:{en:['Home, About, Services, Gallery, Contact and more','Enquiry form sent to your email','Google Maps and opening hours','Photo gallery'], zh:['首页、关于、服务、图库、联系等','询问表格直达你的邮箱','Google 地图与营业时间','照片图库'], ms:['Utama, Tentang, Perkhidmatan, Galeri, Hubungi dan lain-lain','Borang pertanyaan terus ke e-mel anda','Google Maps dan waktu operasi','Galeri foto']}},
-  {k:'shop', name:{en:'Online Shop', zh:'网店', ms:'Kedai Dalam Talian'}, sub:{en:'Card · FPX · GrabPay', zh:'银行卡 · FPX · GrabPay', ms:'Kad · FPX · GrabPay'}, was:13800, now:10000,
+  {k:'shop', slug:'online-shop', name:{en:'Online Shop', zh:'网店', ms:'Kedai Dalam Talian'}, sub:{en:'Card · FPX · GrabPay', zh:'银行卡 · FPX · GrabPay', ms:'Kad · FPX · GrabPay'}, was:13800, now:10000,
    tag:{en:'Biggest saving', zh:'省最多', ms:'Penjimatan terbesar'},
    feats:{en:['Sell online and get paid by card, FPX or GrabPay','Easy admin panel and phone app to add products and manage orders yourself','Product pages, cart and checkout'], zh:['在线销售，支持银行卡、FPX、GrabPay 收款','简单后台和手机应用，自己上架产品、管理订单','产品页、购物车与结账'], ms:['Jual dalam talian dan terima bayaran kad, FPX atau GrabPay','Panel admin dan aplikasi telefon yang mudah untuk tambah produk dan urus pesanan sendiri','Halaman produk, troli dan pembayaran']}},
 ];
@@ -280,9 +280,9 @@ const addCards = list => {
             cat:card.dataset.category, no, swatch: sw && acc ? `linear-gradient(135deg,${sw} 50%,${acc} 50%)` : 'linear-gradient(135deg,#2a2a2a,#f7a531)'};
     if (!onHome) it.detached = true;
     ITEMS.push(it); ALL.push(it);
-    /* collection cards: name first, then "type · category"; the whole card is one link, one Tab stop */
+    /* collection cards: name first, then its type; the whole card is one link, one Tab stop */
     const cap = $('.design-caption', card), box = cap && cap.firstElementChild, p = box && $('p', box), h = box && $('h3', box), lab = $('.category-label', cap);
-    if (p && h) { p.textContent = [it.type, it.cat].filter(Boolean).join(' · '); box.prepend(h); lab?.remove(); a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); a.removeAttribute('aria-label'); }
+    if (p && h) { p.textContent = it.type || it.cat; box.prepend(h); lab?.remove(); a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); a.removeAttribute('aria-label'); }
     imgGuard(card); CARDS.push(it); cards.push(card);
   });
 };
@@ -296,7 +296,7 @@ const addSignature = () => {
   });
   grid.prepend(frag);
 };
-const sigCaptions = () => SIGS.forEach(it => { const p = it.el && $('.design-caption p', it.el); if (p) p.textContent = `${L(FXM[it.id][1])} · ${it.f.a} × ${it.f.b}`; });
+const sigCaptions = () => SIGS.forEach(it => { const p = it.el && $('.design-caption p', it.el); if (p) p.textContent = L(FXM[it.id][1]); });
 if (onHome) { const own = $$('.design-card', grid); addSignature(); addCards(own); }
 const byHref = h => ALL.find(it => it.href === h);
 const byId = id => ALL.find(it => it.id === id);
@@ -437,18 +437,22 @@ chips?.addEventListener('click', e => { const c = e.target.closest('.sme-chip');
 panel?.addEventListener('click', e => { const b = e.target.closest('[data-href]'); if (!b) return; const list = $$('[data-href]', panel).map(x => byHref(x.dataset.href)).filter(Boolean); openViewer(list, list.findIndex(it => it.href === b.dataset.href), {opener: b}); });
 
 /* ---------- Pricing ---------- */
-const tiersEl = $('.tiers');
+const offersEl = $('.offers-tiers'), pkEl = $('[data-tier]');
+const priceHtml = x => `<span class="tier-price"><b><small>RM</small>${fmt(x.now)}</b> <s>${esc(t('price.was'))} RM${fmt(x.was)}</s></span>`;
 const renderPricing = () => {
-  if (!tiersEl) return;
-  tiersEl.innerHTML = TIERS.map(x => `<article class="tier${x.feat ? ' feat' : ''}"><span class="tier-tag">${esc(L(x.k === 'landing' && Date.now() <= END ? {en:'Heavyweight deal', zh:'Heavyweight 优惠', ms:'Tawaran Heavyweight'} : x.tag))}</span>
-    <div><span class="sub">${esc(L(x.sub))}</span><h3>${esc(L(x.name))}</h3></div>
-    <div class="tier-price"><b><small>RM</small>${fmt(x.now)}</b><s>${esc(t('price.was'))} RM${fmt(x.was)}</s></div>
+  if (offersEl) offersEl.innerHTML = TIERS.map(x => `<a class="offer${x.feat ? ' feat' : ''}" href="/website/pricing/${x.slug}/"><span class="offer-n">${esc(L(x.name))} <small>${esc(L(x.sub))}</small></span><span class="offer-p">${priceHtml(x)}</span><span class="offer-c">${esc(t('price.year1'))}</span></a>`).join('');
+  if (pkEl) {
+    const x = TIERS.find(k => k.k === pkEl.dataset.tier);
+    $('#pk-title').textContent = L(x.name);
+    pkEl.innerHTML = `<p class="pk-tag mono">${esc(L(x.k === 'landing' && Date.now() <= END ? {en:'Heavyweight deal', zh:'Heavyweight 优惠', ms:'Tawaran Heavyweight'} : x.tag))} · ${esc(L(x.sub))}</p>
+    ${priceHtml(x)}
     <div class="tier-save"><span>${esc(t('price.save', {x: fmt(x.was - x.now)}))}</span><small>${esc(t('price.day', {d: Math.round(x.now / 365)}))}</small></div>
     <div class="tier-split">${esc(t('price.split', {x: fmt(x.now / 2)}))}</div>
     <ul>${L(x.feats).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-    <a class="ex-btn ${x.feat ? 'wa' : 'solid'}" href="${waLink(t('price.msg', {t: L(x.name), p: 'RM' + fmt(x.now)}))}" target="_blank" rel="noopener">${WA_SVG}${esc(t('price.cta'))}</a></article>`).join('');
-  const cny = $('.price-cny'); if (cny) cny.textContent = t('price.cny');
-  $('.inc-chips').innerHTML = [9,1,2,3,4,5,6,7,8].map(i => `<span>${esc(t('price.inc' + i))}</span>`).join('');
+    <a class="ex-btn wa" href="${waLink(t('price.msg', {t: L(x.name), p: 'RM' + fmt(x.now)}))}" target="_blank" rel="noopener">${WA_SVG}${esc(t('price.cta'))}</a>`;
+  }
+  $$('.price-cny').forEach(el => { el.textContent = t('price.cny'); });
+  const inc = $('.inc-chips'); if (inc) inc.innerHTML = [9,1,2,3,4,5,6,7,8].map(i => `<span>${esc(t('price.inc' + i))}</span>`).join('');
 };
 const END = new Date('2027-02-20T23:59:59+08:00').getTime();
 const cd = $('.cd'), barCd = $('.bar-cd');
@@ -462,38 +466,46 @@ const tick = () => {
 };
 setInterval(tick, 1000);
 
-/* ---------- Filters: the address bar always says what you see ---------- */
-/* choosing a chip pushes ?category=X#collection; "Show all" replaces the entry with ?show=all; Back and Forward re-apply both. */
+/* ---------- Filters and pages: the address bar always says what you see ---------- */
+/* ?cat=X&page=N (or ?page=N) are real links; here they change the grid in place and add one history entry. */
 const buttons = $$('.filter[data-category]'), countEl = $('#gallery-count'), empty = $('.empty-state');
 const match = (card, c) => c === 'all' || card.dataset.category === c || card.dataset.mood === c || card.dataset.style === c;
 buttons.forEach(b => { const n = b.dataset.category === 'all' ? cards.length : cards.filter(c => match(c, b.dataset.category)).length; b.dataset.orig = b.firstChild.textContent.trim(); b.insertAdjacentHTML('beforeend', ` <sup>${n}</sup>`); });
-let category = 'all', expanded = false;
-const visible = () => CARDS.filter(it => it.el._m !== false); /* every design that matches, even ones the cap keeps folded */
-const CAP = 15, moreBtn = $('.col-more-btn');
+const PER = 12;
+let category = 'all', page = 1;
+const visible = () => CARDS.filter(it => it.el._m !== false); /* every design that matches, on any page */
 const filterLabel = b => DICT.en['f.' + b.dataset.category] ? t('f.' + b.dataset.category) : b.dataset.orig;
+const gridQuery = (c, p) => c !== 'all' ? ['cat=' + encodeURIComponent(c), 'page=' + p] : (p > 1 ? ['page=' + p] : []);
+const pagePath = (c, p) => { const q = gridQuery(c, p); return '/website/' + (q.length ? '?' + q.join('&') : ''); };
+const pager = $('.pager');
 function filterDesigns(animate = true) {
   if (!onHome) return;
-  let shown = 0;
-  /* the first CAP cards only while browsing everything; any filter shows all matches */
-  const capped = category === 'all' && !expanded;
+  const total = cards.filter(card => (card._m = match(card, category))).length, pages = Math.max(1, Math.ceil(total / PER));
+  page = clamp(page, 1, pages);
+  let i = 0;
   for (const card of cards) {
-    const m = match(card, category);
-    card._m = m; if (m) shown++;
-    const show = m && !(capped && shown > CAP);
+    const show = card._m && Math.ceil(++i / PER) === page;
     if (card.hidden === show) { card.hidden = !show; if (show && animate) { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = ''; } }
   }
+  grid.classList.add('paged');
   const b = buttons.find(x => x.dataset.category === category);
   const lbl = category === 'all' ? t('col.all') : (b ? filterLabel(b) : category);
-  countEl.innerHTML = t('col.count', {n: shown, l: esc(lbl)});
-  empty.hidden = shown > 0;
-  if (moreBtn) { moreBtn.hidden = !(capped && shown > CAP); moreBtn.dataset.n = shown; moreBtn.textContent = t('col.more', {n: shown}); }
+  countEl.innerHTML = t('col.count', {n: total, l: esc(lbl)});
+  empty.hidden = total > 0;
+  pager.hidden = pages < 2;
+  $('.pg-n', pager).textContent = page + ' / ' + pages;
+  [['.pg-prev', page - 1], ['.pg-next', page + 1]].forEach(([sel, p]) => {
+    const a = $(sel, pager), ok = p >= 1 && p <= pages;
+    if (ok) { a.href = pagePath(category, p); a.removeAttribute('aria-disabled'); a.dataset.page = p; }
+    else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); delete a.dataset.page; }
+  });
 }
 const canonCat = c => { const b = c && buttons.find(x => x.dataset.category.toLowerCase() === String(c).toLowerCase()); return b ? b.dataset.category : 'all'; };
-const paintCat = () => buttons.forEach(x => { const on = x.dataset.category === category; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); if (on) x.parentElement.scrollLeft = x.offsetLeft - x.parentElement.clientWidth / 2 + x.offsetWidth / 2; });
+const paintCat = () => buttons.forEach(x => { const on = x.dataset.category === category; x.classList.toggle('active', on); if (on) { x.setAttribute('aria-current', 'true'); x.parentElement.scrollLeft = x.offsetLeft - x.parentElement.clientWidth / 2 + x.offsetWidth / 2; } else x.removeAttribute('aria-current'); });
 /* the address for what is on screen (never carries lang: that lives in saved settings and in copied links only) */
 const stateUrl = (o = {}) => {
-  const q = [];
-  if (category !== 'all') q.push('category=' + encodeURIComponent(category)); else if (expanded) q.push('show=all');
+  /* pages without the grid keep whatever else is in their address (the finder's answers) */
+  const q = onHome ? gridQuery(category, page) : location.search.slice(1).split('&').filter(x => x && !x.startsWith('design='));
   if (o.design) q.push('design=' + encodeURIComponent(o.design));
   return location.pathname + (q.length ? '?' + q.join('&') : '');
 };
@@ -503,12 +515,20 @@ const pushUrl = (url, extra = {}) => { saveY(); try { history.pushState({...hsta
 const replaceUrl = (url, drop = []) => { const s = {...hstate(), y: Math.round(scrollY)}; drop.forEach(k => delete s[k]); try { history.replaceState(s, '', url); } catch (_) {} };
 let yT = 0; addEventListener('scroll', () => { clearTimeout(yT); yT = setTimeout(() => { if (!Layers.count()) saveY(); }, 200); }, {passive: true});
 addEventListener('pagehide', () => { if (!Layers.count()) saveY(); });
-buttons.forEach(b => b.addEventListener('click', () => {
-  const c = b.dataset.category; if (c === category) return;
-  category = c; expanded = false; paintCat(); filterDesigns();
-  pushUrl(stateUrl() + '#collection');
+/* show one filter and page, and start at the top of the grid */
+const go = (c, p) => {
+  category = c; page = p; paintCat(); filterDesigns();
+  pushUrl(stateUrl());
+  jump(0);
+};
+buttons.forEach(b => b.addEventListener('click', e => {
+  if (isMod(e)) return;
+  e.preventDefault(); const c = b.dataset.category; if (c !== category || page !== 1) go(c, 1);
 }));
-if (moreBtn) moreBtn.addEventListener('click', () => { expanded = true; filterDesigns(false); replaceUrl(stateUrl() + location.hash); });
+pager?.addEventListener('click', e => {
+  const a = e.target.closest('a[data-page]'); if (!a || isMod(e)) return;
+  e.preventDefault(); go(category, +a.dataset.page);
+});
 /* copy / share the link of the current filter set */
 const withLang = u => lang === 'en' ? u : u + (u.includes('?') ? '&' : '?') + 'lang=' + lang;
 const toastEl = document.createElement('div'); toastEl.className = 'ex-toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite'); document.body.appendChild(toastEl);
@@ -589,7 +609,7 @@ function onFrameLoad() {
   let doc, win; try { win = vIfr.contentWindow; doc = vIfr.contentDocument; } catch (_) { return; }
   if (!doc || !vOpen()) return;
   const isShowcase = u => u.origin === location.origin && /^\/website\/?(index\.html)?$/.test(u.pathname);
-  const isPage = u => u.origin === location.origin && /^\/website\/(finder|pricing|why)\/(index\.html)?$/.test(u.pathname);
+  const isPage = u => u.origin === location.origin && /^\/website\/(finder|pricing|why)\/([\w-]+\/)*(index\.html)?$/.test(u.pathname);
   const now = new URL(doc.location.href);
   if (isPage(now) || (isShowcase(now) && (now.search || now.hash))) { location.href = now.href; return; }
   if (isShowcase(now)) { requestCloseViewer(); return; }
@@ -658,7 +678,7 @@ Layers.add(pal);
 let pRes = [], pSel = 0, palOpener = null;
 const SECT = [
   {k:'finder', url:'/website/finder/', lab:'nav.finder', kw:'find my site finder quiz match recommend start cari laman saya pencari padan 找我的网站 找网站 网站找寻器 推荐 开始'},
-  {k:'designs', url:'/website/?category=Signature', cat:'Signature', lab:'f.Signature', kw:'designs samples signature live samples reka bentuk sampel istimewa 设计 样本 样本网站 招牌 作品'},
+  {k:'designs', url:'/website/?cat=Signature&page=1', cat:'Signature', lab:'f.Signature', kw:'designs samples signature live samples reka bentuk sampel istimewa 设计 样本 样本网站 招牌 作品'},
   {k:'collection', url:'/website/#collection', cat:'all', lab:'nav.collection', kw:'collection gallery all designs browse filter koleksi galeri semua reka bentuk 全部作品 作品集 全部设计 浏览 筛选'},
   {k:'why', url:'/website/why/', lab:'nav.why', kw:'why us for smes sme builder freelancer compare faq calculator kenapa kami untuk pks bandingkan 为什么选我们 为什么 中小企业 对比 常见问题 计算器'},
   {k:'prices', url:'/website/pricing/', lab:'nav.prices', kw:'price prices pricing cost package packages how much rm fee harga kos pakej berapa bayaran 价格 价钱 套餐 配套 费用 多少钱 报价'},
@@ -733,12 +753,7 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* show one filter and bring the grid to the top (search palette, old #fusion links) */
-function showCat(c) {
-  category = c; expanded = false; paintCat(); filterDesigns();
-  pushUrl(stateUrl() + '#collection');
-  $('#collection').scrollIntoView({behavior: smooth()});
-}
+const showCat = c => go(c, 1);
 addEventListener('hashchange', () => { if (onHome && location.hash === '#fusion') showCat('Signature'); });
 
 /* ---------- Urgency: offer bar, phone bottom bar, exit intent ---------- */
@@ -794,8 +809,8 @@ $$('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.da
 /* ---------- Address bar -> page (Back, Forward and direct links) ---------- */
 function applyFromUrl(y) {
   const P = new URLSearchParams(location.search);
-  const c = canonCat(P.get('category')), ex = c === 'all' && P.get('show') === 'all';
-  if (c !== category || ex !== expanded) { category = c; expanded = ex; paintCat(); filterDesigns(false); }
+  const c = canonCat(P.get('cat') || P.get('category')), p = Math.max(1, parseInt(P.get('page'), 10) || 1);
+  if (onHome && (c !== category || p !== page)) { category = c; page = p; paintCat(); filterDesigns(false); }
   const d = P.get('design'), it = d && byId(d);
   if (it) {
     const list = vList.includes(it) ? vList : listFor(it);
@@ -816,7 +831,6 @@ const setCounts = () => {
   if (!ITEMS.length) return;
   $('[data-i18n="hero.meta1"]')?.setAttribute('data-n', CARDS.length || SIGS.length + ITEMS.length);
   $('[data-i18n-html="close.label"]')?.setAttribute('data-n', ALL.length + 1);
-  $('.col-more-btn')?.setAttribute('data-n', CARDS.length);
   $('#pal-in')?.setAttribute('data-n', ALL.length);
 };
 setCounts();
@@ -827,10 +841,11 @@ history.scrollRestoration = 'auto';
   /* ?lang= is read once and saved; it stays out of the address bar (copied links add it back) */
   if (P.has('lang')) { P.delete('lang'); const q = [...P.entries()].map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&'); try { history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (_) {} }
   const P2 = new URLSearchParams(location.search);
-  category = canonCat(P2.get('category')); expanded = category === 'all' && P2.get('show') === 'all';
+  category = canonCat(P2.get('cat') || P2.get('category')); page = Math.max(1, parseInt(P2.get('page'), 10) || 1);
   paintCat(); filterDesigns(false);
-  const reqCat = onHome && category !== 'all';
-  if (onHome && location.hash === '#fusion') { category = 'Signature'; paintCat(); filterDesigns(false); try { history.replaceState(history.state, '', stateUrl() + '#collection'); } catch (_) {} }
+  if (onHome && location.hash === '#fusion') { category = 'Signature'; page = 1; paintCat(); filterDesigns(false); try { history.replaceState(history.state, '', stateUrl()); } catch (_) {} }
+  /* an older ?category= link is rewritten to the new form */
+  else if (onHome && (P2.has('category') || P2.has('show'))) { try { history.replaceState(history.state, '', stateUrl(P2.has('design') ? {design: P2.get('design')} : {}) + location.hash); } catch (_) {} }
   /* old links: #view=demos%2Fforma.html -> ?design=forma */
   let design = P2.get('design');
   const vh = location.hash.match(/^#view=(.+)$/);
@@ -841,7 +856,7 @@ history.scrollRestoration = 'auto';
   const here = location.pathname + location.search;
   if (it) {
     /* a direct link to one design: the viewer opens over the page, and the page behind sits on that design's card */
-    if (it.el && it.el.hidden && it.el._m !== false) { expanded = true; filterDesigns(false); }
+    if (onHome && it.el && it.el.hidden && it.el._m !== false) { page = Math.floor(visible().indexOf(it) / PER) + 1; filterDesigns(false); }
         const shownCard = () => it.el && !it.el.hidden ? it.el : null;
     const place = () => { const c = shownCard(); if (c) Layers.rescroll(centre(c)); saveY(); };
     if (shownCard()) jump(centre(it.el));
@@ -860,9 +875,9 @@ history.scrollRestoration = 'auto';
     back(); ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { touched = true; done(); }, {once: true, passive: true}));
     addEventListener('load', () => { back(); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { back(); setTimeout(() => { back(); done(); }, 400); }))); }, {once: true});
     const tgt = focusFor(byId(ret.id)); if (tgt) tgt.focus({preventScroll: true});
-  } else if (reqCat || (/^#(collection|smes|why|pricing)$/.test(location.hash) && $(location.hash))) {
+  } else if (/^#(smes|why|pricing)$/.test(location.hash) && $(location.hash)) {
     /* shared section links: land again once fonts and layout have settled, unless the visitor has moved */
-    const sec = reqCat ? $('#collection') : $(location.hash);
+    const sec = $(location.hash);
     const go = () => { document.documentElement.style.scrollBehavior = 'auto'; sec.scrollIntoView(); document.documentElement.style.scrollBehavior = ''; };
     let touched = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { touched = true; }, {once:true, passive:true}));
     const again = () => { if (!touched && !Layers.count()) go(); };
