@@ -66,7 +66,7 @@
         idx = order.indexOf(item);
       }
     }
-    var backUrl = personal ? '/website/#finder' : (ret && ret.url) ? ret.url : item && item.group === 'collection' ? base + '?category=' + encodeURIComponent(item.category) + '#collection' : base + '#fusion';
+    var backUrl = personal ? '/website/finder/' : (ret && ret.url) ? ret.url : item && item.group === 'collection' ? base + '?category=' + encodeURIComponent(item.category) + '#collection' : base + '#fusion';
     var back = '<a class="sn-back" href="' + esc(backUrl) + '" aria-label="' + esc(personal ? t.edit : t.back) + '"><span aria-hidden="true">←</span><span class="sn-bt">' + esc(personal ? t.edit : t.back) + '</span></a>';
     var mid, nav = '';
     if (order && idx >= 0 && order.length > 1) {
@@ -76,7 +76,7 @@
       nav = arrow('sn-prev', p, t.prev, '‹') + arrow('sn-next', n, t.next, '›');
       mid = '<span class="sn-mid">' + esc(item.name) + ' · ' + esc(t.of.replace('{n}', idx + 1).replace('{total}', order.length)) + '</span>';
     } else mid = '<span class="sn-mid">' + esc(item ? item.name : (d.title || '').split('·')[0].trim()) + '</span>';
-    var ctaHref = personal ? ((window.AFK && h.querySelector('.exh-bar .af-wa')) ? h.querySelector('.exh-bar .af-wa').href : '/website/#finder') : '/website/?t=' + encodeURIComponent(myId) + '#finder';
+    var ctaHref = personal ? ((window.AFK && h.querySelector('.exh-bar .af-wa')) ? h.querySelector('.exh-bar .af-wa').href : '/website/finder/') : '/website/finder/?t=' + encodeURIComponent(myId);
     var cta = '<a class="sn-cta" href="' + esc(ctaHref) + '"><span class="sn-cta-l">' + esc(t.cta) + ' →</span><span class="sn-cta-s">' + esc(t.ctaSh) + '</span></a>';
     bar.innerHTML = back + (nav ? '<span style="display:flex">' + nav + '</span>' : '') + mid + cta;
     bar.addEventListener('click', function (e) {

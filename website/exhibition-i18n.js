@@ -319,3 +319,23 @@ Object.assign(window.EX_I18N.zh, {"fx.tabs":"招牌设计","fx.open":"打开这�
 Object.assign(window.EX_I18N.en, {"gs.name": "The Giant Slayer deal", "gs.cond": "to build, then RM100 a month for 12 months", "gs.t1": "One-page website, hosting included", "gs.no": "Domain name not included", "gs.t2": "WhatsApp button built in", "gs.t3": "Words + hooks written", "gs.t4": "Monthly: 2 small updates, 1 fresh hook, upkeep and fixes", "gs.small": "Hosting is included for the first 12 months, then a yearly renewal, quoted upfront. Domain name not included: use your own, or we help you buy one at extra cost. Founding 13 places, in return for an honest testimonial. Small updates means photos, prices, dates and details; bigger changes are quoted separately. Not for you? Leave within the first 30 days.", "gs.wa": "Claim a Founding 13 place"});
 Object.assign(window.EX_I18N.zh, {"gs.name": "Giant Slayer 优惠", "gs.cond": "为建站费，之后每月 RM100，为期 12 个月", "gs.t1": "单页网站，含主机", "gs.no": "不含域名（网址名字）", "gs.t2": "内置 WhatsApp 按钮", "gs.t3": "文案和吸睛标题由我们撰写", "gs.t4": "每月：2 次小改动、1 个新标题、维护与修复", "gs.small": "首 12 个月含主机，之后按年续费，费用事先报价。不含域名：可用你自己的，或由我们帮你买，费用另计。创始名额 13 个，条件是给我们一则真实的使用评价。小改动指换照片、价钱、日期和资料；较大的改动另外报价。不适合？可在首 30 天内退出。", "gs.wa": "抢创始 13 名额"});
 Object.assign(window.EX_I18N.ms, {"gs.name": "Tawaran Giant Slayer", "gs.cond": "untuk bina, kemudian RM100 sebulan selama 12 bulan", "gs.t1": "Laman web satu halaman, termasuk hosting", "gs.no": "Nama domain tidak termasuk", "gs.t2": "Butang WhatsApp disertakan", "gs.t3": "Ayat dan hook ditulis untuk anda", "gs.t4": "Setiap bulan: 2 kemas kini kecil, 1 hook baharu, penyelenggaraan dan pembaikan", "gs.small": "Hosting termasuk untuk 12 bulan pertama, kemudian yuran pembaharuan tahunan, disebut harga awal. Nama domain tidak termasuk: guna milik anda, atau kami bantu beli dengan kos tambahan. 13 tempat perintis, sebagai balasan testimoni yang jujur. Kemas kini kecil bermaksud foto, harga, tarikh dan butiran; perubahan besar disebut harga berasingan. Tidak sesuai? Boleh berhenti dalam 30 hari pertama.", "gs.wa": "Rebut tempat Founding 13"});
+Object.assign(window.EX_I18N.en, {"f.Signature":"Signature","f.Hong Kong":"Hong Kong style","f.Taiwan":"Taiwan style","f.Blue Spring":"Blue Spring","f.Modern Mix":"Modern Mix","page.see":"See the collection","page.skip":"Skip to content","nx.finder":"Answer two questions, see your homepage.","nx.prices":"Every package and what it includes.","nx.why":"Us vs website builders and freelancers."});
+Object.assign(window.EX_I18N.zh, {"f.Signature":"招牌作品","f.Hong Kong":"香港风格","f.Taiwan":"台湾风格","f.Blue Spring":"蓝色春日","f.Modern Mix":"摩登组合","page.see":"看看全部作品","page.skip":"跳到内容","nx.finder":"回答两个问题，看到你的首页。","nx.prices":"每个配套，包含什么。","nx.why":"对比自助建站和自由接案者。"});
+Object.assign(window.EX_I18N.ms, {"f.Signature":"Istimewa","f.Hong Kong":"Gaya Hong Kong","f.Taiwan":"Gaya Taiwan","f.Blue Spring":"Musim Bunga Biru","f.Modern Mix":"Gabungan Moden","page.see":"Lihat koleksi","page.skip":"Terus ke kandungan","nx.finder":"Jawab dua soalan, lihat laman utama anda.","nx.prices":"Setiap pakej dan apa yang termasuk.","nx.why":"Kami berbanding pembina laman web dan pekerja bebas."});
+
+/* Short pages (2 Jan 2027): page buttons and short labels */
+Object.assign(window.EX_I18N.en, {
+  "pg.prev": "Previous", "pg.next": "Next", "pg.label": "Pages of the collection",
+  "price.year1": "First year of domain and hosting included; yearly renewal from year 2", "price.extrasBtn": "Extras, renewal and conditions",
+  "why.b1": "What is it worth?", "why.b2": "Owners’ questions", "why.b3": "Your industry", "why.b4": "Compare your options", "why.th": "Side by <em>side.</em>"
+});
+Object.assign(window.EX_I18N.zh, {
+  "pg.prev": "上一页", "pg.next": "下一页", "pg.label": "作品分页",
+  "price.year1": "首年包含域名与托管；第二年起每年续费", "price.extrasBtn": "附加项目、续费与条款",
+  "why.b1": "值多少钱？", "why.b2": "老板常问的问题", "why.b3": "你的行业", "why.b4": "比较三种做法", "why.th": "逐项<em>对比。</em>"
+});
+Object.assign(window.EX_I18N.ms, {
+  "pg.prev": "Sebelum", "pg.next": "Seterusnya", "pg.label": "Halaman koleksi",
+  "price.year1": "Domain dan pengehosan tahun pertama termasuk; pembaharuan tahunan dari tahun ke-2", "price.extrasBtn": "Tambahan, pembaharuan dan syarat",
+  "why.b1": "Berapa nilainya?", "why.b2": "Soalan pemilik", "why.b3": "Industri anda", "why.b4": "Banding pilihan anda", "why.th": "Satu per <em>satu.</em>"
+});

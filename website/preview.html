@@ -103,7 +103,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="ab" role="region" aria-label="Aurelion preview bar"><div class="wrap">
   <span class="tag">Aurelion · <span data-t="free">Free preview</span></span>
   <span class="msg" id="abMsg"></span>
-  <a class="ed" id="abEdit" href="/website/#finder" data-t="edit">Edit</a>
+  <a class="ed" id="abEdit" href="/website/finder/" data-t="edit">Edit</a>
   <a class="go" id="abGo" href="#" target="_blank" rel="noopener"><span data-t="get">Get my quote on WhatsApp</span> →</a>
 </div></div>
 
@@ -184,7 +184,7 @@ $('#abMsg').innerHTML = esc(T.bar).replace('{n}', `<b>${esc(name)}</b>`).replace
 const shareUrl = location.origin + location.pathname + '?' + A.toQuery({...c, l});
 const waMsg = `${T.ourMsg}\n\n• ${A.L(I.label, 'en')} · ${A.L(A.GOALS[goal], 'en')}\n• ${name}\n• ${A.L(tier.name, 'en')} RM${A.fmt(A.price(tk))}\n\n${shareUrl}`;
 $('#abGo').href = `https://wa.me/${A.WA}?text=${encodeURIComponent(waMsg)}`;
-$('#abEdit').href = '/website/?' + A.toQuery({...c, l}) + '#finder';
+$('#abEdit').href = '/website/finder/?' + A.toQuery({...c, l});
 
 $('#bname').textContent = name; $('#fname').textContent = name; $('#mono').textContent = (name.match(/[\p{L}\p{N}]/u) || ['A'])[0].toUpperCase();
 $('#farea').textContent = c.a ? T.area.replace('{a}', c.a) : A.L(I.label, l);

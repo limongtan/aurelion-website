@@ -1,7 +1,7 @@
 /* Aurelion website finder (2 taps -> recommended design, price and an instant personalised preview) */
 .fd{padding:clamp(56px,8vw,110px) var(--gut);position:relative}
 .fd-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:28px;margin-bottom:34px}@media(max-width:900px){.fd-head{grid-template-columns:1fr}}
-.fd-head h2{font-size:clamp(34px,5.4vw,72px);line-height:1;letter-spacing:-.035em;font-weight:600;max-width:12em;margin:14px 0 0}
+.fd-head h2,.fd-head h1{font-size:clamp(34px,5.4vw,72px);line-height:1;letter-spacing:-.035em;font-weight:600;max-width:12em;margin:14px 0 0}
 .fd-head p{color:var(--mut);max-width:30em;margin:0}
 .fd-promise{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .fd-promise span{font-size:12.5px;padding:6px 12px;border:1px solid var(--line2);border-radius:99px;color:var(--txt);display:inline-flex;gap:6px;align-items:center}
@@ -132,4 +132,43 @@
 @media(max-width:800px){
   .fd-back,.fd-reset,.fd-change,.fd-chip,.fd-opt,.fd-copy,.fd-open,.fd-wa,.fd-vibes button,.fd-perso summary{min-height:44px}
   .fd-full,.fd-match a{display:inline-flex;align-items:center;min-height:44px}
+}
+/* finder as its own page */
+.pg-finder .fd{padding-top:8px}
+
+/* finder as a short page: every step, and the result, fit */
+.pg-finder .fd{padding-top:4px;padding-bottom:28px}
+.pg-finder .fd-head{margin-bottom:18px;gap:14px}
+.pg-finder .fd-head h1{font-family:var(--sans);font-size:clamp(28px,3.4vw,48px);margin-top:8px;max-width:18em}
+.pg-finder .fd-head .ex-lead{font-size:15.5px}
+.pg-finder .fd-promise{margin-top:10px}
+.pg-finder .fd-panel{min-height:0;padding:clamp(14px,1.8vw,22px)}
+.pg-finder .fd-nav{gap:8px;margin-bottom:12px}
+.pg-finder .fd-sub{margin-bottom:12px}
+.pg-finder .fd-opt{min-height:48px;padding:10px 12px}
+.pg-finder .fd-goal{padding:10px 12px}
+.pg-finder .fd-hint{margin-top:10px}
+.pg-finder .fd-dev{top:calc(var(--nav) + 16px)}
+.pg-finder .fd-view{aspect-ratio:4/3}
+.fd-perso-t{margin:0;font-size:14px;font-weight:600}
+.pg-finder .fd-perso{padding-top:10px;margin-bottom:12px}
+.pg-finder .fd-fields{grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pg-finder .fd-fields label:last-child{grid-column:1/-1}
+.pg-finder .fd-fields input,.pg-finder .fd-fields select{min-width:0;width:100%}
+.pg-finder .fd-result .fd-head{display:block;margin-bottom:10px}
+.pg-finder .fd-result .fd-head h1{font-size:clamp(20px,2vw,30px);margin:0}
+.pg-finder .fd-result .fd-head .ex-label,.pg-finder .fd-result .fd-head .fd-promise,.pg-finder .fd-result .fd-head .ex-lead{display:none}
+.pg-finder .fd-result .fd-match{margin-bottom:2px}
+.pg-finder .fd-result .fd-q{font-size:21px}
+.pg-finder .fd-result .fd-price{margin:2px 0}
+.pg-finder .fd-result .fd-cd{margin-bottom:8px}
+.pg-finder .fd-result .fd-hooks{margin-bottom:10px;gap:4px;font-size:13px}
+.pg-finder .fd-result .fd-mini{margin-top:8px}
+@media(min-width:901px){.pg-finder .fd-result .fd-hooks{grid-template-columns:1fr 1fr;column-gap:16px}.pg-finder .fd-result .fd-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){
+  .pg-finder .fd-opts:not(.g4){grid-template-columns:1fr 1fr;gap:8px}
+  .pg-finder .fd-opts:not(.g4) .fd-opt{font-size:13px;gap:8px}
+  .pg-finder .fd-acts .fd-row{grid-template-columns:1fr 1fr;gap:8px}
+  .pg-finder .fd-acts .ex-btn{height:46px;padding:0 10px;font-size:13.5px;white-space:normal;text-align:center;line-height:1.25}
+  .pg-finder .fd-gt small{font-size:12px}
 }
