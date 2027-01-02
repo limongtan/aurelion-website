@@ -829,8 +829,6 @@ addEventListener('pageshow', e => { if (e.persisted) { pendingNav = null; applyF
 /* counts come from the data: the collection size and the next free exhibit number */
 const setCounts = () => {
   if (!ITEMS.length) return;
-  $('[data-i18n="hero.meta1"]')?.setAttribute('data-n', CARDS.length || SIGS.length + ITEMS.length);
-  $('[data-i18n-html="close.label"]')?.setAttribute('data-n', ALL.length + 1);
   $('#pal-in')?.setAttribute('data-n', ALL.length);
 };
 setCounts();
@@ -894,7 +892,6 @@ if (!onHome) fetch('/website/', {credentials: 'same-origin'}).then(r => { if (!r
   /* none of these belong to a grid on this page */
   CARDS.length = 0; cards.length = 0;
   setCounts();
-  $$('[data-i18n="hero.meta1"]').forEach(el => el.setAttribute('data-n', SIGS.length + ITEMS.length));
   applyLang(lang);
   const d = new URLSearchParams(location.search).get('design'); if (d && !vOpen()) applyFromUrl(null);
 }).catch(() => {});

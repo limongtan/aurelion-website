@@ -117,8 +117,10 @@ const body = $('.fd-body'), frame = $('.fd-view iframe'), view = $('.fd-view');
 const fit = () => { const w = view.clientWidth, h = view.clientHeight; const vw = w < 560 ? 400 : 1280; const s = w / vw;
   frame.style.width = vw + 'px'; frame.style.height = Math.ceil(h / s) + 'px'; frame.style.transform = `scale(${s})`; };
 let pTimer, lastSrc = '';
+/* replace, never set src again: a new src would add a Back step inside the preview and swallow the visitor's Back */
+const show = src => { if (src === lastSrc) return; const first = !lastSrc; lastSrc = src; if (!first) try { frame.contentWindow.location.replace(src); return; } catch (_) {} frame.src = src; };
 const refresh = (now) => { clearTimeout(pTimer); pTimer = setTimeout(() => {
-  const src = previewUrl(true); if (src !== lastSrc) { lastSrc = src; frame.src = src; }
+  show(previewUrl(true));
   $('.fd-url').textContent = (st.n ? st.n.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'yourbusiness' : 'yourbusiness') + '.com.my';
   $('.fd-full').href = previewUrl(false); }, now ? 0 : 350); };
 let seen = false;
@@ -197,7 +199,7 @@ const peekLbl = $('.fd-peek');
 const peek = (b) => { clearTimeout(peekT); peekT = setTimeout(() => {
   if (!b) { peekLbl.classList.remove('on'); view.classList.remove('peeking'); refresh(true); return; }
   const c = b.dataset.i ? {...cfg(), i: b.dataset.i, g: st.g || A.ind(b.dataset.i).goal} : {...cfg(), g: b.dataset.g};
-  const src = urlFor(c, true); if (src !== lastSrc) { lastSrc = src; frame.src = src; }
+  show(urlFor(c, true));
   const l = langNow(); peekLbl.textContent = T[l].previewing + ': ' + (b.dataset.i ? A.L(A.ind(b.dataset.i).label, l) : A.L(A.GOALS[b.dataset.g], l));
   peekLbl.classList.add('on'); view.classList.add('peeking');
 }, b ? 260 : 160); };

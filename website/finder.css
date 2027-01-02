@@ -140,7 +140,6 @@
 .pg-finder .fd{padding-top:4px;padding-bottom:28px}
 .pg-finder .fd-head{margin-bottom:18px;gap:14px}
 .pg-finder .fd-head h1{font-family:var(--sans);font-size:clamp(28px,3.4vw,48px);margin-top:8px;max-width:18em}
-.pg-finder .fd-head h1 br{display:none}
 .pg-finder .fd-head .ex-lead{font-size:15.5px}
 .pg-finder .fd-promise{margin-top:10px}
 .pg-finder .fd-panel{min-height:0;padding:clamp(14px,1.8vw,22px)}
