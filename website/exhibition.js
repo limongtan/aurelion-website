@@ -291,7 +291,7 @@ const addSignature = () => {
   const frag = document.createDocumentFragment();
   SIGS.forEach((it, i) => {
     const el = document.createElement('article'); el.className = 'design-card sig-card'; el.dataset.category = 'Signature';
-    el.innerHTML = `<span class="exh-no">${esc(it.no)}</span><a class="design-preview" href="${it.href}" tabindex="-1" aria-hidden="true"><img src="fusion/thumbs/${it.id}.webp" alt="" width="1200" height="750" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></a><div class="design-caption"><div><h3><a href="${it.href}">${esc(it.name)}</a></h3><p></p></div></div>`;
+    el.innerHTML = `<span class="exh-no">${esc(it.no)}</span><a class="design-preview" href="${it.href}" tabindex="-1" aria-hidden="true" style="background:${it.f.c[0]}"><img src="fusion/thumbs/${it.id}.webp" alt="" width="1200" height="750" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></a><div class="design-caption"><div><h3><a href="${it.href}">${esc(it.name)}</a></h3><p></p></div></div>`;
     it.el = el; frag.appendChild(el); CARDS.push(it); cards.push(el);
   });
   grid.prepend(frag);

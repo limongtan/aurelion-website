@@ -840,7 +840,9 @@ body.ex .pal-box input:focus-visible{outline:none;box-shadow:inset 0 -2px 0 var(
 .col-head .ex-count{margin:0}
 .pg-home #collection .ex-toolbar{margin-bottom:24px}
 .ex .sig-card .design-preview{display:block;aspect-ratio:1200/890;overflow:hidden}
-.ex .sig-card .design-preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+/* the whole 16:10 thumbnail, never cropped: the design's own page colour fills above and below */
+.ex .sig-card .design-preview img{display:block;width:100%;height:100%;object-fit:contain}
+@media(min-width:801px){.pg-home #collection .filter{padding:0 9px;gap:5px}}
 .next-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 var(--gut) clamp(56px,7vw,96px)}
 .next-row a{display:grid;gap:4px;align-content:start;padding:20px 22px;border:1px solid var(--line2);border-radius:16px;transition:border-color .2s}
 .next-row a:hover{border-color:var(--txt)}
